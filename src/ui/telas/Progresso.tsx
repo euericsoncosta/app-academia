@@ -1,9 +1,11 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import {
   calendarioMes,
   diasTreinados,
   evolucaoExercicio,
   exerciciosComHistorico,
+  minutosExibidosDeMin,
   minutosPorSemana,
   somarMeses,
   volumePorSemana,
@@ -109,11 +111,20 @@ function Calendario({ sessoes }: { sessoes: Sessao[] }) {
 function Evolucao({ sessoes, series }: { sessoes: Sessao[]; series: SerieRegistrada[] }) {
   const { config } = useApp();
   const ids = useMemo(() => exerciciosComHistorico(series), [series]);
-  const [escolhido, setEscolhido] = useState<string | undefined>();
+  // `?ex=<id>` (link do detalhe do exercício na biblioteca) abre já no exercício.
+  const [params] = useSearchParams();
+  const [escolhido, setEscolhido] = useState<string | undefined>(
+    () => params.get('ex') ?? undefined,
+  );
+  const veioDaBiblioteca = params.has('ex');
+  useEffect(() => {
+    if (veioDaBiblioteca) document.getElementById('t-evol')?.scrollIntoView({ block: 'start' });
+  }, [veioDaBiblioteca]);
   const exId = escolhido && ids.includes(escolhido) ? escolhido : ids[0];
   if (!exId) return <Vazio texto="Registre um treino para ver a evolução de cada exercício." />;
   const min = minimoRepsDe(exId, config);
   const pontos = evolucaoExercicio(exId, sessoes, series, min);
+  const inferida = series.some((x) => x.exercicioId === exId && x.faixaInferida);
   const nome = exercicio(exId)?.nome ?? exId;
   const carga: Ponto[] = pontos.map((p) => ({
     rotulo: diaMes(p.inicio),
@@ -150,9 +161,18 @@ function Evolucao({ sessoes, series }: { sessoes: Sessao[]; series: SerieRegistr
           >
             <GraficoLinha
               pontos={carga}
-              resumo={`${nome}: carga de trabalho em ${pontos.length} sessões, de ${fmt(carga[0]?.valor ?? 0)} a ${fmt(ultima?.cargaTrabalho ?? 0)} kg (maior carga em que o mínimo de ${min} repetições foi atingido).`}
+              resumo={`${nome}: carga de trabalho em ${pontos.length} sessões, de ${fmt(carga[0]?.valor ?? 0)} a ${fmt(ultima?.cargaTrabalho ?? 0)} kg (maior carga em que o mínimo da faixa daquela sessão foi atingido).`}
             />
-            <p className="muted xs">Maior carga em que você fez pelo menos {min} repetições.</p>
+            <p className="muted xs">
+              Maior carga em que você atingiu o mínimo da faixa de repetições que valia naquela
+              sessão. Mudar nível ou meta não altera o passado.
+            </p>
+            {inferida && (
+              <p className="muted xs" data-faixa-inferida>
+                Sessões anteriores à versão 0.7.0 usam a faixa da sua divisão na data da
+                atualização.
+              </p>
+            )}
           </BlocoGrafico>
           <BlocoGrafico
             titulo="Volume por sessão"
@@ -193,10 +213,11 @@ export function Progresso({ sessoes, series }: { sessoes: Sessao[]; series: Seri
           pontos={minutos}
           unidade="min"
           rotuloColuna="Semana"
+          formatar={minutosExibidosDeMin}
         >
           <GraficoBarras
             pontos={minutos}
-            resumo={`Minutos de treino por semana nas últimas 8 semanas: total ${fmt(totalMin)} minutos; esta semana ${fmt(minutos[7]?.valor ?? 0)}.`}
+            resumo={`Minutos de treino por semana nas últimas 8 semanas: total ${minutosExibidosDeMin(totalMin)} minutos; esta semana ${minutosExibidosDeMin(minutos[7]?.valor ?? 0)}.`}
           />
         </BlocoGrafico>
         <BlocoGrafico titulo="Volume por semana" pontos={volume} unidade="kg" rotuloColuna="Semana">

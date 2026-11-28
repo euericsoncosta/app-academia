@@ -37,6 +37,19 @@ export const IconePerfil = ({ tamanho = 24 }: P) => (
     <path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" />
   </svg>
 );
+export const IconeExercicios = ({ tamanho = 24 }: P) => (
+  <svg {...base(tamanho)}>
+    <path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5c-.8 0-1.5-.7-1.5-1.5z" />
+    <path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z" />
+    <path d="M6.5 8h2M6.5 11h2M15.5 8h2M15.5 11h2" />
+  </svg>
+);
+export const IconeBusca = ({ tamanho = 20 }: P) => (
+  <svg {...base(tamanho)}>
+    <circle cx="11" cy="11" r="6" />
+    <path d="m20 20-4.5-4.5" />
+  </svg>
+);
 export const IconeFechar = ({ tamanho = 24 }: P) => (
   <svg {...base(tamanho)}>
     <path d="M6 6l12 12M18 6 6 18" />

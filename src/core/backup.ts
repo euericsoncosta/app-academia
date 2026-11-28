@@ -40,11 +40,17 @@ function validarSerie(v: unknown): v is SerieRegistrada {
     isStr(v.exercicioId) &&
     isNum(v.numero) &&
     isNum(v.reps) &&
-    isNum(v.cargaKg)
+    isNum(v.cargaKg) &&
+    (v.repsMin === undefined || isNum(v.repsMin)) &&
+    (v.repsMax === undefined || isNum(v.repsMax))
   );
 }
 
-/** Migra backups de versões antigas para a atual. Hoje só existe a v1. */
+/**
+ * Migra backups de versões antigas para a atual.
+ * v1 → v2: séries sem faixa de reps são aceitas; a faixa é completada no storage ao importar
+ * (`preencherFaixas` com a divisão da config do backup), porque depende do catálogo em `src/data`.
+ */
 function migrar(dados: Record<string, unknown>): Record<string, unknown> {
   return dados;
 }

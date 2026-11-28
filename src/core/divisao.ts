@@ -77,6 +77,20 @@ export function alternativas(
     );
 }
 
+/**
+ * Regra única das alternativas mostradas ao usuário (troca no player e detalhe na biblioteca):
+ * até o nível dele; se não houver nenhuma, aceita qualquer nível.
+ */
+export function alternativasParaUsuario(
+  exercicioId: string,
+  catalogo: readonly Exercicio[],
+  equip: EquipamentoDisponivel,
+  nivelUsuario: Nivel,
+): Exercicio[] {
+  const noNivel = alternativas(exercicioId, catalogo, equip, nivelUsuario);
+  return noNivel.length ? noNivel : alternativas(exercicioId, catalogo, equip);
+}
+
 /** Ajusta um dia ao equipamento: troca o que não está disponível por uma alternativa ou remove. */
 function adaptarDia(
   dia: DiaPrograma,

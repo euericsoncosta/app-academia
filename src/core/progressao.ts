@@ -78,32 +78,35 @@ export function sugerirCarga(
   const c1 = cargaDaSessao(s1!);
   if (c1 <= 0) return null;
 
-  const todasNoTopo = (s: SessaoDoExercicio) => s.series.every((x) => x.reps >= topo);
+  // Histórico estável: cada série é comparada com a faixa GRAVADA nela (a vigente quando foi feita).
+  const topoDe = (x: SerieRegistrada) => x.repsMax ?? topo;
+  const minDe = (x: SerieRegistrada) => x.repsMin ?? min;
+  const todasNoTopo = (s: SessaoDoExercicio) => s.series.every((x) => x.reps >= topoDe(x));
   const mesmaCarga = (s: SessaoDoExercicio, c: number) => s.series.every((x) => x.cargaKg === c);
   if (todasNoTopo(s1!) && todasNoTopo(s2!) && mesmaCarga(s1!, c1) && mesmaCarga(s2!, c1)) {
     return {
       tipo: 'subir',
       cargaKg: arred(c1 + inc),
       cargaAnteriorKg: c1,
-      motivo: `Você fez ${topo} repetições em todas as séries nos 2 últimos treinos com ${c1} kg.`,
+      motivo: `Você completou o topo da faixa (${topoDe(s1!.series[0]!)} repetições) em todas as séries nos 2 últimos treinos com ${c1} kg.`,
     };
   }
 
-  const nenhumaNoMinimo = (s: SessaoDoExercicio) => s.series.every((x) => x.reps < min);
+  const nenhumaNoMinimo = (s: SessaoDoExercicio) => s.series.every((x) => x.reps < minDe(x));
   if (nenhumaNoMinimo(s1!) && nenhumaNoMinimo(s2!)) {
     if (s3 && nenhumaNoMinimo(s3)) {
       return {
         tipo: 'reduzir',
         cargaKg: reduzirDezPorCento(c1, inc),
         cargaAnteriorKg: c1,
-        motivo: `Nos 3 últimos treinos nenhuma série chegou a ${min} repetições. Vale reduzir um pouco e caprichar na técnica.`,
+        motivo: `Nos 3 últimos treinos nenhuma série chegou a ${minDe(s1!.series[0]!)} repetições. Vale reduzir um pouco e caprichar na técnica.`,
       };
     }
     return {
       tipo: 'manter',
       cargaKg: c1,
       cargaAnteriorKg: c1,
-      motivo: `Nos 2 últimos treinos nenhuma série chegou a ${min} repetições. Mantenha a carga e foque em completar a faixa.`,
+      motivo: `Nos 2 últimos treinos nenhuma série chegou a ${minDe(s1!.series[0]!)} repetições. Mantenha a carga e foque em completar a faixa.`,
     };
   }
   return null;

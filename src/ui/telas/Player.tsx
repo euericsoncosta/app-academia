@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   formatarReps,
   itemAtual,
   preenchimento,
   reduzirPlayer,
-  alternativas,
+  alternativasParaUsuario,
   segundosCronometro,
   segundosRestantes,
   sugerirCarga,
@@ -258,17 +258,7 @@ export function Player() {
     : `Exercício ${estado.exIdx - nAquec + 1} de ${forca.length}`;
   const opcoes = item.aquecimento
     ? []
-    : (() => {
-        const noNivel = alternativas(
-          item.exercicioId,
-          exercicios,
-          config.equipamentos,
-          config.nivel,
-        );
-        return noNivel.length
-          ? noNivel
-          : alternativas(item.exercicioId, exercicios, config.equipamentos);
-      })();
+    : alternativasParaUsuario(item.exercicioId, exercicios, config.equipamentos, config.nivel);
   const crono = segundosCronometro(estado, agora);
   const feitas = estado.registradas.length;
   const total = totalSeries(estado);
@@ -399,6 +389,12 @@ export function Player() {
           >
             {mmss(crono)}
           </p>
+          {!estado.itens[estado.exIdx + 1]?.aquecimento && (
+            <p className="pequeno" data-guia-aquecimento>
+              Último passo do aquecimento. Antes das séries, reveja os{' '}
+              <Link to="/guia">sinais para parar no guia de segurança</Link>.
+            </p>
+          )}
           <div className="rodape-fixo pilha" style={{ width: '100%' }}>
             {!estado.cronometroFim ? (
               <button

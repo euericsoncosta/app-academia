@@ -26,6 +26,7 @@ describe('semana', () => {
     expect(r.dias).toEqual([true, false, true, false, false, false, false]);
     expect(r.treinos).toBe(2);
     expect(r.minutos).toBe(75);
+    expect(r.segundos).toBe(75 * 60);
   });
 });
 

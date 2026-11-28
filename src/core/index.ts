@@ -9,3 +9,5 @@ export * from './divisao';
 export * from './config';
 export * from './progressao';
 export * from './estatisticas';
+export * from './faixas';
+export * from './biblioteca';

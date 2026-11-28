@@ -1,6 +1,14 @@
+import { minutosExibidos } from '../core';
+
 export function mmss(seg: number): string {
   const s = Math.max(0, Math.round(seg));
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+}
+
+/** Duração de uma sessão registrada: abaixo de 1 minuto é "<1 min", nunca "0 min". */
+export function duracaoSessao(seg: number): string {
+  if (seg < 60) return `${minutosExibidos(seg)} min`;
+  return duracaoHumana(seg);
 }
 
 export function duracaoHumana(seg: number): string {

@@ -108,12 +108,15 @@ export function BlocoGrafico({
   pontos,
   unidade,
   rotuloColuna,
+  formatar = fmt,
   children,
 }: {
   titulo: string;
   pontos: Ponto[];
   unidade: string;
   rotuloColuna: string;
+  /** Formatação do valor na tabela (ex.: minutos abaixo de 1 viram "<1"). */
+  formatar?: (v: number) => string;
   children: ReactNode;
 }) {
   const [tabela, setTabela] = useState(false);
@@ -145,7 +148,7 @@ export function BlocoGrafico({
             {pontos.map((p, i) => (
               <tr key={i}>
                 <td>{p.rotuloLongo ?? p.rotulo}</td>
-                <td className="num">{p.valor === null ? '—' : fmt(p.valor)}</td>
+                <td className="num">{p.valor === null ? '—' : formatar(p.valor)}</td>
               </tr>
             ))}
           </tbody>

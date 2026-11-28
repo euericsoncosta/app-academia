@@ -12,6 +12,23 @@ export type GrupoMuscular =
   | 'panturrilha'
   | 'abdomen';
 
+/** Músculos citados na biblioteca (os principais coincidem com os destacados na animação). */
+export type Musculo =
+  | 'peitoral'
+  | 'deltoide'
+  | 'triceps'
+  | 'dorsal'
+  | 'trapezio'
+  | 'biceps'
+  | 'antebraco'
+  | 'quadriceps'
+  | 'posterior'
+  | 'gluteos'
+  | 'adutores'
+  | 'panturrilha'
+  | 'abdomen'
+  | 'lombar';
+
 /** Categorias de equipamento que o usuário marca como disponíveis no Perfil. */
 export type Equipamento = 'maquinas' | 'polia' | 'halteres' | 'barra' | 'barraFixa';
 
@@ -36,6 +53,14 @@ export interface Exercicio {
   requer: Equipamento[];
   instrucoes: string[];
   dica: string;
+  /** Músculos principais (os mesmos que a animação destaca). */
+  musculos: Musculo[];
+  /** Músculos que ajudam/estabilizam. */
+  auxiliares: Musculo[];
+  /** Como respirar, em uma frase. */
+  respiracao: string;
+  /** Três erros comuns, em frases curtas. */
+  erros: string[];
   /** Chave da ilustração. Na Fase 1 é o próprio grupo muscular. */
   ilustracao: string;
 }
@@ -84,6 +109,14 @@ export interface SerieRegistrada {
   numero: number;
   reps: number;
   cargaKg: number;
+  /**
+   * Faixa de repetições alvo VIGENTE quando a série foi feita (schema 2). Gráficos e progressão
+   * usam esta faixa, nunca a da divisão atual: mudar nível/meta não altera o passado.
+   */
+  repsMin?: number;
+  repsMax?: number;
+  /** A faixa foi preenchida pela migração (série gravada antes do schema 2), não no treino. */
+  faixaInferida?: boolean;
 }
 
 export interface Config {
@@ -117,7 +150,8 @@ export type Incrementos = Record<CategoriaCarga, number>;
 
 export const INCREMENTOS_PADRAO: Incrementos = { maquina: 5, barra: 2.5, halteres: 2 };
 
-export const VERSAO_SCHEMA = 1;
+/** 1: até a v0.6.0. 2: séries com a faixa de repetições gravada (repsMin/repsMax). */
+export const VERSAO_SCHEMA = 2;
 
 export const CONFIG_PADRAO: Config = {
   versao: VERSAO_SCHEMA,

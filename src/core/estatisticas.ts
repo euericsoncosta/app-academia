@@ -29,10 +29,29 @@ function agruparPorSemana(
   return semanas.map((semana) => ({ semana, valor: Math.round(mapa.get(semana)! * 10) / 10 }));
 }
 
+/**
+ * Texto dos minutos de uma duração: abaixo de 1 minuto é "<1", nunca arredonda para 0
+ * (só é "0" quando não houve tempo nenhum).
+ */
+export function minutosExibidos(seg: number): string {
+  if (seg <= 0) return '0';
+  if (seg < 60) return '<1';
+  return String(Math.round(seg / 60));
+}
+
+/** Mesma regra para um valor já em minutos (gráficos e tabelas). */
+export function minutosExibidosDeMin(min: number): string {
+  return minutosExibidos(min * 60);
+}
+
+/**
+ * Minutos por semana, arredondados ao inteiro. Uma semana com menos de 1 minuto de treino
+ * mantém o valor fracionário (> 0), para a barra aparecer e o texto dizer "<1".
+ */
 export function minutosPorSemana(sessoes: Sessao[], agora: number, n = 8): PontoSemana[] {
   return agruparPorSemana(sessoes, agora, n, (s) => s.duracaoSeg / 60).map((p) => ({
     ...p,
-    valor: Math.round(p.valor),
+    valor: p.valor > 0 && p.valor < 1 ? Math.max(0.1, p.valor) : Math.round(p.valor),
   }));
 }
 
@@ -100,7 +119,8 @@ export function evolucaoExercicio(
     .sort((a, b) => a.inicio - b.inicio)
     .map((s) => {
       const ss = doEx.filter((x) => x.sessaoId === s.id);
-      const validas = ss.filter((x) => x.reps >= minimoReps).map((x) => x.cargaKg);
+      // Histórico estável: usa o mínimo GRAVADO na série; `minimoReps` só vale para séries sem faixa.
+      const validas = ss.filter((x) => x.reps >= (x.repsMin ?? minimoReps)).map((x) => x.cargaKg);
       return {
         sessaoId: s.id,
         inicio: s.inicio,

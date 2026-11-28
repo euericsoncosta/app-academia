@@ -5,6 +5,7 @@
  */
 import type { ItemTreino, SerieRegistrada } from './tipos';
 import { VERSAO_SCHEMA } from './tipos';
+import { faixaDoItem } from './faixas';
 
 export type FasePlayer = 'exercicio' | 'descanso' | 'fim';
 
@@ -123,6 +124,11 @@ export function reduzirPlayer(e: EstadoPlayer, ev: EventoPlayer): EstadoPlayer {
         reps: Math.max(0, Math.round(ev.reps)),
         cargaKg: Math.max(0, ev.cargaKg),
       };
+      const faixa = faixaDoItem(item);
+      if (faixa) {
+        registro.repsMin = faixa[0];
+        registro.repsMax = faixa[1];
+      }
       const comRegistro = { ...e, registradas: [...e.registradas, registro] };
       const prox = proximaPosicao(e);
       if (!prox) return finalizar(comRegistro, ev.agora);

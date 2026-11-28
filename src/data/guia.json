@@ -1,0 +1,69 @@
+{
+  "aviso": "Este guia traz orientações gerais. O FORJA não substitui um médico nem um profissional de educação física. Antes de começar, principalmente se você tem alguma condição de saúde, converse com eles.",
+  "secoes": [
+    {
+      "id": "aquecimento",
+      "titulo": "Aquecimento",
+      "paragrafos": [
+        "Comece cada treino com 5 a 10 minutos de movimento leve: caminhar, pedalar ou os passos de aquecimento do app.",
+        "Antes do primeiro exercício de cada grupo, faça uma série leve, com bem menos carga, só para ensaiar o movimento."
+      ]
+    },
+    {
+      "id": "respiracao",
+      "titulo": "Respiração",
+      "paragrafos": [
+        "Regra simples: solte o ar na parte de mais esforço e puxe o ar na volta.",
+        "Não prenda a respiração durante a série. Se precisar prender para completar a repetição, a carga está alta demais."
+      ]
+    },
+    {
+      "id": "tecnica",
+      "titulo": "Técnica antes de carga",
+      "paragrafos": [
+        "Aprenda o movimento com carga leve. Só aumente quando conseguir repetir a execução do mesmo jeito do começo ao fim da série.",
+        "Movimento controlado: subida firme e descida devagar, sem trancos e sem travar as articulações.",
+        "Se a postura muda para conseguir terminar a repetição, pare a série ali."
+      ]
+    },
+    {
+      "id": "descanso",
+      "titulo": "Descanso",
+      "paragrafos": [
+        "Entre as séries, use o tempo do cronômetro do app. Descanso curto demais faz a técnica piorar.",
+        "Entre os treinos, dê pelo menos um dia para o mesmo grupo muscular se recuperar. A divisão do app já alterna os grupos.",
+        "Sono e alimentação fazem parte do treino. Treinar mais dias do que a sua meta não acelera o resultado."
+      ]
+    },
+    {
+      "id": "progressao",
+      "titulo": "Como progredir",
+      "paragrafos": [
+        "Primeiro aumente as repetições até o topo da faixa. Só depois aumente a carga, em passos pequenos.",
+        "O app só sugere subir a carga quando você completa o topo da faixa em todas as séries por 2 treinos seguidos. Aceitar é sempre opcional.",
+        "Dias piores acontecem. Manter ou reduzir a carga também é progresso quando a técnica melhora."
+      ]
+    },
+    {
+      "id": "parar",
+      "titulo": "Sinais para parar",
+      "paragrafos": ["Interrompa o exercício na hora se sentir:"],
+      "lista": [
+        "Dor aguda ou em pontada, principalmente nas articulações ou na coluna.",
+        "Tontura, visão escurecida ou sensação de desmaio.",
+        "Falta de ar desproporcional ao esforço.",
+        "Dor, aperto ou pressão no peito."
+      ],
+      "destaque": "Dor no peito, falta de ar forte ou desmaio: pare e procure atendimento de emergência (SAMU 192)."
+    },
+    {
+      "id": "profissional",
+      "titulo": "Quando procurar um profissional",
+      "paragrafos": [
+        "Procure um médico antes de começar se você tem doença no coração, pressão alta, diabetes, está grávida, se recupera de cirurgia ou lesão, ou já sentiu algum dos sinais acima.",
+        "Procure um médico também se uma dor continuar por mais de alguns dias ou piorar com o treino.",
+        "Um profissional de educação física pode corrigir sua técnica ao vivo e ajustar o treino para você. Na dúvida sobre um exercício, peça ajuda na academia."
+      ]
+    }
+  ]
+}

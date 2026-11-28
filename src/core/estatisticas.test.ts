@@ -4,6 +4,8 @@ import {
   diasTreinados,
   evolucaoExercicio,
   exerciciosComHistorico,
+  minutosExibidos,
+  minutosExibidosDeMin,
   minutosPorSemana,
   somarMeses,
   ultimasSemanas,
@@ -107,5 +109,27 @@ describe('evolução por exercício', () => {
   });
   it('exercícios com histórico, do mais frequente ao menos', () => {
     expect(exerciciosComHistorico(series)).toEqual(['supino', 'remada']);
+  });
+});
+
+describe('minutos abaixo de 1', () => {
+  it('nunca arredonda uma sessão curta para 0', () => {
+    expect(minutosExibidos(0)).toBe('0');
+    expect(minutosExibidos(1)).toBe('<1');
+    expect(minutosExibidos(29)).toBe('<1');
+    expect(minutosExibidos(59)).toBe('<1');
+    expect(minutosExibidos(60)).toBe('1');
+    expect(minutosExibidos(89)).toBe('1');
+    expect(minutosExibidos(150)).toBe('3');
+    expect(minutosExibidosDeMin(0.4)).toBe('<1');
+    expect(minutosExibidosDeMin(75)).toBe('75');
+  });
+  it('semana com 20 s de treino fica > 0 no gráfico e aparece como "<1"', () => {
+    const agora = new Date(2027, 0, 6, 12).getTime();
+    const m = minutosPorSemana([sessao('curta', new Date(2027, 0, 5, 10), 20)], agora);
+    expect(m[7]!.valor).toBeGreaterThan(0);
+    expect(m[7]!.valor).toBeLessThan(1);
+    expect(minutosExibidosDeMin(m[7]!.valor)).toBe('<1');
+    expect(m[6]!.valor).toBe(0);
   });
 });

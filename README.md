@@ -22,7 +22,7 @@ npm run dev          # http://localhost:5173/app-academia/
 | `npm run build`   | build de produção em `dist/` (gera o service worker)           |
 | `npm run preview` | serve o `dist/` para testar PWA/offline                        |
 | `npm run check`   | `tsc` (app, core e node) + ESLint + checagem de cores + testes |
-| `npm test`        | testes do core e do storage (Vitest)                           |
+| `npm test`        | testes do core, dos dados e do storage (Vitest)                |
 | `npm run icons`   | regenera os ícones PNG do PWA (precisa de Playwright/Chromium) |
 | `npm run format`  | Prettier                                                       |
 
@@ -140,6 +140,31 @@ Tokens em `src/theme/tokens.ts`. Fontes Barlow Condensed e Inter empacotadas via
   - calendário do mês;
   - evolução por exercício: carga de trabalho (a maior carga em que o mínimo da faixa foi atingido) e volume por sessão.
   - Gráficos em SVG próprio (`src/ui/components/Graficos.tsx`), cada um com "Ver como tabela".
+  - Durações abaixo de 1 minuto aparecem como "<1 min", nunca "0 min" (`minutosExibidos`).
+- **Histórico estável** (schema 2): cada série grava a faixa de repetições vigente quando foi feita
+  (`repsMin`/`repsMax`). Progressão e gráficos usam a faixa gravada, então mudar nível ou meta não muda
+  o passado.
+  - Migração (Dexie `version(2).upgrade` e importação de backup de schema 1): séries antigas recebem,
+    uma única vez, a faixa da divisão vigente na migração (ou da config do backup), marcadas como
+    `faixaInferida`. A inferência é injetada no storage (`faixaVigenteDe`, em `src/data`).
+  - Teste: `src/core/historicoEstavel.test.ts` registra sessões pelo player, muda o nível e prova que
+    sugestão e gráficos das sessões antigas não mudam.
+
+## Biblioteca de exercícios e guia de segurança
+
+- **Aba Exercícios** (`src/ui/telas/Exercicios.tsx`; lógica em `src/core/biblioteca.ts`):
+  - lista por grupo muscular, com contagem;
+  - busca pelo nome, sem diferenciar acentos e maiúsculas;
+  - filtros de equipamento e nível (chips com `aria-pressed`);
+  - "Só o que tenho" (ligado por padrão) usa o equipamento do Perfil.
+- **Detalhe do exercício**: animação, músculos (os principais são os mesmos que a animação destaca, verificado
+  em teste), execução, respiração, 3 erros comuns, faixa sugerida por nível (das divisões do app),
+  alternativas (`alternativasParaUsuario`, a mesma regra do Trocar no player) e, com histórico, a carga
+  em mini-gráfico com link para o Progresso (`/historico?ex=<id>`).
+  - Conteúdo em `src/data/exercicios.json` (`musculos`, `auxiliares`, `respiracao`, `erros`).
+- **Guia de segurança** (`/guia`, texto em `src/data/guia.json`): aquecimento, respiração, técnica antes de
+  carga, descanso, como progredir, sinais para parar e quando procurar um profissional. Abre pelo Perfil,
+  pelo onboarding (antes de concluir) e no último passo do aquecimento.
 
 ## Trava de contagem de testes
 
