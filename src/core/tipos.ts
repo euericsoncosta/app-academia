@@ -29,6 +29,26 @@ export type Musculo =
   | 'abdomen'
   | 'lombar';
 
+/** Padrão de movimento: alternativas na variação precisam ter o mesmo grupo E o mesmo padrão. */
+export type PadraoMovimento =
+  | 'empurrar-horizontal'
+  | 'empurrar-vertical'
+  | 'puxar-horizontal'
+  | 'puxar-vertical'
+  | 'agachar'
+  | 'dobradica-quadril'
+  | 'crucifixo'
+  | 'elevacao-lateral'
+  | 'flexao-cotovelo'
+  | 'extensao-cotovelo'
+  | 'extensao-joelho'
+  | 'flexao-joelho'
+  | 'abducao-quadril'
+  | 'aducao-quadril'
+  | 'extensao-quadril'
+  | 'panturrilha'
+  | 'abdominal';
+
 /** Categorias de equipamento que o usuário marca como disponíveis no Perfil. */
 export type Equipamento = 'maquinas' | 'polia' | 'halteres' | 'barra' | 'barraFixa';
 
@@ -51,6 +71,7 @@ export interface Exercicio {
   equipamento: string;
   /** Precisa de QUALQUER um destes; vazio = peso corporal (sempre disponível). */
   requer: Equipamento[];
+  padrao: PadraoMovimento;
   instrucoes: string[];
   dica: string;
   /** Músculos principais (os mesmos que a animação destaca). */
@@ -78,6 +99,10 @@ export interface ItemTreino {
 }
 
 export interface DiaPrograma {
+  /** Dia de corpo inteiro: exceção à regra de não repetir grupo em treinos seguidos. */
+  corpoInteiro?: boolean;
+  /** Variação extra dos acessórios só neste dia (ex.: 2ª metade do empurrar/puxar/pernas ×2). */
+  variar?: number;
   titulo: string;
   foco: string;
   /** Frase curta para a tela inicial, ex.: "Hoje é dia de perna." */
@@ -185,7 +210,22 @@ export interface Config {
   guiaSinaisVistoEm: number | null;
   /** Exercícios cujo detalhe foi aberto na biblioteca (ids únicos). */
   exerciciosVistos: string[];
+  /** Divisão escolhida (null = a recomendada para a meta). */
+  divisao: TipoDivisao | null;
+  /** Início da divisão atual: a rotação conta só treinos a partir daqui (null = todos). */
+  divisaoDesde: number | null;
+  /** Variação dos acessórios (0 = a original). */
+  variacao: number;
+  /** Início do ciclo de variação atual (null = desde o início da divisão). */
+  cicloDesde: number | null;
 }
+
+/**
+ * Divisões. ab = corpo inteiro A/B (A/B/A na meta 3); abc = empurrar/puxar/pernas (ABC, e ABC ×2
+ * na meta 6); ul = superior/inferior ×2; ulf = superior/inferior/corpo inteiro; abcd = 4 treinos;
+ * ulppl = superior/inferior + empurrar/puxar/pernas; ppl2 = empurrar/puxar/pernas ×2 (6 treinos).
+ */
+export type TipoDivisao = 'ab' | 'abc' | 'ul' | 'ulf' | 'abcd' | 'ulppl' | 'ppl2';
 
 /** Categoria de carga de um exercício, para a progressão. */
 export type CategoriaCarga = 'maquina' | 'barra' | 'halteres';
@@ -218,4 +258,8 @@ export const CONFIG_PADRAO: Config = {
   comemorar: [],
   guiaSinaisVistoEm: null,
   exerciciosVistos: [],
+  divisao: null,
+  divisaoDesde: null,
+  variacao: 0,
+  cicloDesde: null,
 };

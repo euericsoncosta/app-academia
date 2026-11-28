@@ -1582,6 +1582,120 @@ it('gera 17 animações', () => {
       }),
     );
   }
+  // ======================= BLOCO 2e: variações =======================
+  {
+    // Cadeira flexora (sentado): mesma cadeira da extensora, rolo atrás dos tornozelos.
+    const H: Vec = [80, 112],
+      T = -95;
+    const knee: Vec = [124, 112];
+    const perna = (k: number): Perna => ({ quadril: r1(0 - T), joelho: k, tornozelo: -90 });
+    const braco = poseL(H, T, 0, { alvo: [86, 114], abs: 60 }, perna(10)).bracoProx;
+    const p = (k: number): Pose => ({
+      raiz: H,
+      tronco: T,
+      cabeca: 0,
+      bracoProx: braco,
+      bracoDist: { ...braco },
+      pernaProx: perna(k),
+      pernaDist: { ...perna(k) },
+    });
+    out.push(
+      anim({
+        id: 'cadeira-flexora',
+        descricao:
+          'Cadeira flexora: sentado com as costas apoiadas, coxas presas pelo rolo de cima e o rolo de baixo atrás dos tornozelos, flexiona os joelhos levando os pés para trás e volta devagar até quase esticar.',
+        musculos: ['posterior'],
+        equipamento: [
+          P.estofado([
+            [H[0] - 14, 125.5],
+            [knee[0] - 3, 125.5],
+          ]),
+          P.estrutura([
+            [H[0] + 8, 130],
+            [H[0] + 8, PISO],
+          ]),
+          P.estrutura([
+            [H[0] - 10, PISO],
+            [H[0] + 30, PISO],
+          ]),
+          P.estofado([
+            somar(somar(H, costas(T), 14), dirT(T), -4),
+            somar(somar(somar(H, costas(T), 14), dirT(T), -4), dirT(T), 60),
+          ]),
+          // rolo de cima, sobre as coxas perto dos joelhos
+          P.estofado(
+            [
+              [knee[0] - 24, 102.5],
+              [knee[0] - 6, 102.5],
+            ],
+            7,
+            true,
+          ),
+          P.estrutura(
+            [
+              [44, PISO],
+              [44, 60],
+              [60, 60],
+            ],
+            3.5,
+          ),
+          P.pilha(24, 110, 'peProx', 0.45),
+          P.alavanca(knee, 'peProx', { ao: -4, perp: 9 }, 3.5),
+          P.disco(knee, 4, 1, true),
+          P.pegada(5, 'peProx', { ao: -4, perp: 9 }, true),
+        ],
+        poses: [p(15), p(95)],
+        trilhos: [],
+        colisores: [colisorAssento(121, 50, 120)],
+        setaLado: -1,
+        setaEfetor: 'peProx',
+      }),
+    );
+  }
+  {
+    // Crucifixo na polia (crossover), visto de frente, em pé
+    const perna: Perna = { quadril: 180, joelho: 4, tornozelo: -94, proj: [1, 1, 0.35] };
+    const bracoIni: Braco = { ombro: 82, cotovelo: -15, punho: 0, proj: [1, 1, 1] };
+    const bracoFim: Braco = { ombro: 200, cotovelo: -15, punho: 0, proj: [0.55, 0.55, 0.6] };
+    const p = (b: Braco): Pose => ({
+      raiz: [120, 72],
+      tronco: -90,
+      cabeca: 0,
+      bracoProx: b,
+      bracoDist: { ...b },
+      pernaProx: perna,
+      pernaDist: { ...perna },
+    });
+    out.push(
+      anim({
+        id: 'crossover-polia',
+        vista: 'frontal',
+        enquadramento: EM_PE,
+        descricao:
+          'Crucifixo na polia visto de frente: em pé entre as polias altas, traz as mãos em arco, de cima e de fora, até se encontrarem à frente do corpo, com os cotovelos levemente flexionados, e abre devagar até a linha dos ombros.',
+        musculos: ['peitoral'],
+        equipamento: [
+          P.estrutura([
+            [214, PISO],
+            [214, -6],
+          ]),
+          P.estrutura([
+            [26, PISO],
+            [26, -6],
+          ]),
+          P.disco([208, -2], 4, 1),
+          P.disco([32, -2], 4, 1),
+          P.cabo([208, -2], 'maoProx', { ao: 3 }),
+          P.cabo([32, -2], 'maoDist', { ao: 3 }),
+          P.pegada(0, 'maoProx', { ao: 3 }),
+          P.pegada(0, 'maoDist', { ao: 3 }),
+        ],
+        poses: [p(bracoIni), p(bracoFim)],
+        trilhos: [],
+        setaLado: -1,
+      }),
+    );
+  }
   const dir = fileURLToPath(new URL('../../src/data/animacoes/', import.meta.url));
   for (const a of out) writeFileSync(`${dir}${a.id}.json`, JSON.stringify(a));
   console.log('gerados', out.length);

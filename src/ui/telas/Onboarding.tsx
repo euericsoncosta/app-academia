@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { tipoDivisao, type Nivel } from '../../core';
-import { modelos } from '../../data';
+import { divisaoEfetiva, type Nivel, type TipoDivisao } from '../../core';
 import { useApp } from '../contexto';
 import { Bigorna } from '../svg/Bigorna';
+import { EscolhaDivisao } from '../components/EscolhaDivisao';
 
 const NIVEIS: { id: Nivel; nome: string; desc: string }[] = [
   {
@@ -24,6 +24,7 @@ interface Rascunho {
   passo: number;
   nivel?: Nivel;
   meta?: number;
+  divisao?: TipoDivisao;
   ciente: boolean;
 }
 const rascunho: Rascunho = { passo: 0, ciente: false };
@@ -43,6 +44,13 @@ export function Onboarding() {
   const [nivel, setNivelLocal] = useState<Nivel>(rascunho.nivel ?? config.nivel);
   const [meta, setMetaLocal] = useState(rascunho.meta ?? config.metaSemanal);
   const [ciente, setCienteLocal] = useState(rascunho.ciente);
+  const [escolhida, setEscolhidaLocal] = useState<TipoDivisao | undefined>(rascunho.divisao);
+  // Padrão já marcado: a recomendada da meta (ou a escolhida, se existir para a meta).
+  const divisao = divisaoEfetiva({ divisao: escolhida ?? null, metaSemanal: meta });
+  const setDivisao = (v: TipoDivisao) => {
+    guardar({ divisao: v });
+    setEscolhidaLocal(v);
+  };
   const setPasso = (v: number) => {
     guardar({ passo: v });
     setPassoLocal(v);
@@ -61,7 +69,16 @@ export function Onboarding() {
   };
 
   async function concluir() {
-    await salvarConfig({ nivel, metaSemanal: meta, onboardingConcluido: true });
+    const agora = Date.now();
+    await salvarConfig({
+      nivel,
+      metaSemanal: meta,
+      divisao,
+      divisaoDesde: agora,
+      cicloDesde: agora,
+      variacao: 0,
+      onboardingConcluido: true,
+    });
     zerarRascunho();
     nav('/', { replace: true });
   }
@@ -135,10 +152,20 @@ export function Onboarding() {
               </button>
             ))}
           </div>
-          <p className="pequeno" aria-live="polite">
-            Sua divisão: <strong>{modelos[nivel][tipoDivisao(meta)].nome}</strong>. O próximo treino
-            é sempre o seguinte da rotação, em qualquer dia.
+          <h2 id="t-divisao-onb" className="h3">
+            Sua divisão
+          </h2>
+          <p className="muted pequeno">
+            Opcional: a recomendada já está marcada. Dá para mudar depois no Perfil. O próximo
+            treino é sempre o seguinte da rotação, em qualquer dia.
           </p>
+          <EscolhaDivisao
+            meta={meta}
+            nivel={nivel}
+            valor={divisao}
+            rotuloId="t-divisao-onb"
+            onEscolher={setDivisao}
+          />
           <div className="aviso" role="note">
             <p>
               <strong>Aviso de saúde.</strong> O FORJA não substitui avaliação médica ou de um

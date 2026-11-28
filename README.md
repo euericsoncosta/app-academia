@@ -113,13 +113,33 @@ Tokens em `src/theme/tokens.ts`. Fontes Barlow Condensed e Inter empacotadas via
 
 ## Divisões, equipamento e aquecimento
 
-- **Divisão pela meta semanal**: `gerarDivisao(nivel, meta, modelos, catalogo, equipamento)` em `src/core/divisao.ts`.
+- **Divisões à escolha** (`src/core/divisao.ts`; textos em `src/data/divisoes-catalogo.json`):
   - Meta 2: corpo inteiro A/B.
-  - Metas 3, 5 e 6: ABC (empurrar, puxar, pernas); com 5 ou 6 dias, a rotação simplesmente recomeça.
-  - Meta 4: superior/inferior ×2.
-  - Nunca há mais treinos distintos que a meta.
-  - O próximo treino é sempre o seguinte ao último feito, em qualquer dia da semana.
-- **Modelos**: `src/data/divisoes.json`, com 3 níveis × 3 tipos de divisão e texto próprio. Ids estáveis: `iniciante-abc` continua igual ao da versão anterior, então o histórico antigo segue funcionando.
+  - Meta 3: corpo inteiro A/B/A (recomendada), ABC (empurrar/puxar/pernas), superior/inferior/corpo inteiro.
+  - Meta 4: superior/inferior ×2 (recomendada), ABCD.
+  - Meta 5: superior/inferior + empurrar/puxar/pernas (recomendada), ABC em rotação.
+  - Meta 6: empurrar/puxar/pernas ×2 (recomendada), ABC ×2.
+  - Escolha no onboarding (a recomendada já marcada) e no Perfil. Cada opção mostra para quem serve e
+    quantas vezes por semana os grupos principais são treinados.
+  - Mudar de divisão não apaga o histórico. A rotação recomeça no 1º treino (`divisaoDesde`).
+  - Quem já usava o app continua na divisão que usava até escolher outra.
+- **Divisões novas** = treinos já existentes do nível recombinados (`compostas` no catálogo): mesmos
+  exercícios, faixas e descansos.
+- **Volume semanal** (`volumeSemanal`, `FAIXAS_VOLUME`, `ajustarVolume`):
+  - teto por nível nos grupos principais: iniciante 10, intermediário 14, avançado 18 (mínimo 3);
+  - nos demais grupos, teto de 6, 9 e 12;
+  - acima do teto, as séries caem (até 2), depois saem acessórios. Mais dias por semana significa sessões
+    mais curtas, não mais volume;
+  - tabela completa gerada em [`docs/volume-semanal.md`](docs/volume-semanal.md) (`npm run docs:volume`).
+- **Variação por ciclo:**
+  - exercícios principais (multiarticulares) são fixos;
+  - acessórios trocam por alternativas do mesmo grupo e do mesmo padrão de movimento
+    (`variarExercicio`, com `alternativasParaUsuario`);
+  - a cada 6 semanas concluídas com treino na divisão, o Início oferece "Nova variação" (aceitar ou
+    manter); também é possível pedir no Perfil.
+- **Modelos-base:** `src/data/divisoes.json`, com 3 níveis × 3 tipos de divisão e texto próprio. Ids
+  estáveis: `iniciante-abc` continua igual ao da versão anterior, então o histórico antigo segue
+  funcionando.
 - **Equipamento disponível** (Perfil): máquinas, polia, halteres, barra livre e barra fixa.
   - Cada exercício declara `requer` em `src/data/exercicios.json`: basta qualquer um dos itens listados; vazio significa peso corporal.
   - Na geração da divisão, o que não está disponível é trocado por uma alternativa do mesmo grupo (no máximo um nível acima) ou removido.
@@ -202,7 +222,7 @@ Se um teste precisar sair, explique no PR.
 
 ## Animações dos exercícios (rig 2D)
 
-Todos os exercícios do catálogo (33) são animados por um rig 2D em SVG. Cada exercício é um JSON em
+Todos os exercícios do catálogo (35) são animados por um rig 2D em SVG. Cada exercício é um JSON em
 `src/data/animacoes/` interpretado pelo mesmo motor; nada é desenhado quadro a quadro.
 
 - **`src/core/animacao/`** (TypeScript puro, testado):

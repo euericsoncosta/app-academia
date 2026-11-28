@@ -6,6 +6,8 @@ import barraFixa from './barra-fixa.json';
 import cadeiraAbdutora from './cadeira-abdutora.json';
 import cadeiraAdutora from './cadeira-adutora.json';
 import cadeiraExtensora from './cadeira-extensora.json';
+import cadeiraFlexora from './cadeira-flexora.json';
+import crossoverPolia from './crossover-polia.json';
 import desenvolvimentoHalteres from './desenvolvimento-halteres.json';
 import desenvolvimentoMaquina from './desenvolvimento-maquina.json';
 import elevacaoLateralHalteres from './elevacao-lateral-halteres.json';
@@ -44,6 +46,8 @@ export const animacoes: Record<string, AnimacaoExercicio> = Object.fromEntries(
       cadeiraAbdutora,
       cadeiraAdutora,
       cadeiraExtensora,
+      cadeiraFlexora,
+      crossoverPolia,
       desenvolvimentoHalteres,
       desenvolvimentoMaquina,
       elevacaoLateralHalteres,

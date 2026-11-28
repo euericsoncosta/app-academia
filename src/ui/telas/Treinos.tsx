@@ -1,20 +1,23 @@
 import { Link } from 'react-router-dom';
-import { duracaoEstimadaSeg, indiceTreinoDoDia, tipoDivisao } from '../../core';
-import { modelos, programaAtual } from '../../data';
+import { divisaoEfetiva, duracaoEstimadaSeg, indiceTreinoDoDia } from '../../core';
+import { explicacaoDivisao, nomeDivisao, programaAtual } from '../../data';
 import { useApp } from '../contexto';
 import { duracaoHumana } from '../formato';
 
 export function Treinos() {
   const { config, sessoes } = useApp();
   const programa = programaAtual(config);
-  const modelo = modelos[config.nivel][tipoDivisao(config.metaSemanal)];
-  const proximo = indiceTreinoDoDia(programa, sessoes);
+  const tipo = divisaoEfetiva(config);
+  const proximo = indiceTreinoDoDia(programa, sessoes, config.divisaoDesde);
   return (
     <main className="tela">
       <header className="pilha" style={{ gap: 'var(--sp-1)' }}>
         <p className="rotulo">Seu programa</p>
-        <h1>{programa.nome}</h1>
-        <p className="muted pequeno">{modelo.descricao}</p>
+        <h1>{nomeDivisao(tipo, config.metaSemanal)}</h1>
+        <p className="muted pequeno">{explicacaoDivisao(tipo, config.metaSemanal, config.nivel)}</p>
+        {config.variacao > 0 && (
+          <p className="muted xs">Variação {config.variacao + 1} dos acessórios.</p>
+        )}
         <p className="muted pequeno">
           Meta: {config.metaSemanal} treinos por semana. A rotação segue a ordem abaixo, em qualquer
           dia: o próximo treino é sempre o seguinte ao último que você fez.

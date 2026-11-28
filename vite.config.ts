@@ -79,7 +79,8 @@ export default defineConfig({
     }),
   ],
   test: {
-    include: ['src/**/*.test.ts'],
+    // scripts/docs: o teste que confere docs/volume-semanal.md (precisa de tipos do Node).
+    include: ['src/**/*.test.ts', 'scripts/docs/**/*.test.ts'],
     environment: 'node',
   },
 });

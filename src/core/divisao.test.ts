@@ -27,9 +27,12 @@ describe('divisão a partir da meta semanal', () => {
       for (const m of METAS) {
         const p = gerarDivisao(n, m, modelos, exercicios);
         expect(p.dias.length).toBeLessThanOrEqual(m);
-        expect(p.dias.length).toBe({ ab: 2, abc: 3, ul: 4 }[tipoDivisao(m)]);
+        expect(p.dias.length).toBe(
+          ({ ab: 2, abc: 3, ul: 4 } as Record<string, number>)[tipoDivisao(m)],
+        );
         expect(p.diasPorSemana).toBe(m);
-        for (const d of p.dias) expect(d.itens.length).toBeGreaterThanOrEqual(4);
+        // Metas 5 e 6: o teto de volume (v0.9.0) encurta as sessões; até a meta 4, 4 exercícios ou mais.
+        for (const d of p.dias) expect(d.itens.length).toBeGreaterThanOrEqual(m >= 5 ? 3 : 4);
       }
   });
 
