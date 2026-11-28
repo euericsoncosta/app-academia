@@ -1,6 +1,6 @@
 import { COMPRIMENTOS as L } from './rig';
 import { ik2, membroDoEfetor, normalizar, pontosDaPose, sinalDobra } from './cinematica';
-import type { AnimacaoExercicio, Braco, Efetor, Perna, Pose, Vec } from './tipos';
+import type { AnimacaoExercicio, Braco, Efetor, Perna, Pose, Projecao, Vec } from './tipos';
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 /** Interpola ângulos pelo caminho mais curto. */
@@ -13,18 +13,33 @@ export function suavizar(t: number): number {
   return 0.5 - 0.5 * Math.cos(Math.PI * x);
 }
 
+function lerpProj(
+  a: Projecao | undefined,
+  b: Projecao | undefined,
+  t: number,
+): Projecao | undefined {
+  if (!a && !b) return undefined;
+  const x = a ?? [1, 1, 1];
+  const y = b ?? [1, 1, 1];
+  return [lerp(x[0], y[0], t), lerp(x[1], y[1], t), lerp(x[2], y[2], t)];
+}
+
 function lerpBraco(a: Braco, b: Braco, t: number): Braco {
+  const proj = lerpProj(a.proj, b.proj, t);
   return {
     ombro: lerpAng(a.ombro, b.ombro, t),
     cotovelo: lerpAng(a.cotovelo, b.cotovelo, t),
     punho: lerpAng(a.punho, b.punho, t),
+    ...(proj ? { proj } : {}),
   };
 }
 function lerpPerna(a: Perna, b: Perna, t: number): Perna {
+  const proj = lerpProj(a.proj, b.proj, t);
   return {
     quadril: lerpAng(a.quadril, b.quadril, t),
     joelho: lerpAng(a.joelho, b.joelho, t),
     tornozelo: lerpAng(a.tornozelo, b.tornozelo, t),
+    ...(proj ? { proj } : {}),
   };
 }
 
@@ -66,6 +81,7 @@ function aplicarTrilho(p: Pose, e: Efetor, ini: Pose, fim: Pose, t: number): Pos
 /**
  * Pose no progresso `u` (0 = primeira pose, 1 = última) ao longo da sequência de poses,
  * com os efetores dos trilhos em linha reta entre a primeira e a última pose.
+ * Trilhos valem só na vista lateral, sem projeção (validado em `verificarAnimacao`).
  */
 export function poseNoProgresso(
   anim: Pick<AnimacaoExercicio, 'poses' | 'trilhos'>,

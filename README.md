@@ -113,23 +113,44 @@ Tokens em `src/theme/tokens.ts`. Fontes Barlow Condensed e Inter empacotadas via
 
 ## Animações dos exercícios (rig 2D)
 
-Cada exercício animado é um JSON em `src/data/animacoes/` interpretado por um rig 2D em SVG
-(vista lateral). Nada é desenhado quadro a quadro.
+Os 17 exercícios são animados por um rig 2D em SVG. Cada exercício é um JSON em
+`src/data/animacoes/` interpretado pelo mesmo motor; nada é desenhado quadro a quadro.
 
-- **`src/core/animacao/`** (TypeScript puro, testado): proporções e limites articulares (`rig.ts`),
-  cinemática direta e inversa de dois ossos (`cinematica.ts`), interpolação de poses com easing e
-  trilhos (`interpolacao.ts`), linha do tempo concêntrica 1,2 s / pausa 0,3 s / excêntrica 2 s /
-  pausa 0,5 s (`linhaDoTempo.ts`) e validação biomecânica (`validacao.ts`).
-- **JSON**: `poses` (início → fim da concêntrica, com ângulos por articulação), `trilhos` (mãos/pés
-  que andam em linha reta, resolvidos por IK), `equipamento` (peças SVG e qual efetor elas seguem),
-  `musculos` destacados, `colisores` (semiplanos que nenhuma articulação pode cruzar), `tempos` e
-  `descricao` (vira o `aria-label`).
-- **UI**: `src/ui/animacao/` tem o personagem, as peças de equipamento e o `<ExercicioAnimado id>`,
-  que atualiza só os atributos `transform` a cada quadro (sem re-render do React). Carregado sob
-  demanda; respeita `prefers-reduced-motion` (pose final estática com seta).
-- **Pré-visualização**: `/#/lab/animacoes` (use `?t=1.3` para congelar num instante do ciclo).
+- **`src/core/animacao/`** (TypeScript puro, testado):
+  - `rig.ts`: proporções e limites articulares.
+  - `cinematica.ts`: cinemática direta, IK de dois ossos, vista frontal espelhada, projeção por segmento e âncoras locais.
+  - `interpolacao.ts`: interpolação de poses com easing e trilhos.
+  - `linhaDoTempo.ts`: concêntrica 1,2 s, pausa 0,3 s, excêntrica 2 s, pausa 0,5 s.
+  - `validacao.ts`: validação biomecânica.
+- **JSON de cada exercício:**
+  - `vista`: lateral ou frontal.
+  - `poses`: início → fim da concêntrica, com ângulos por articulação e `proj` opcional, a projeção de cada segmento no plano da tela.
+  - `trilhos`: mãos/pés que andam em linha reta.
+  - `equipamento`: primitivas e o ponto do antebraço/canela que cada parte móvel segue.
+  - `musculos`, `colisores` e `tempos`.
+  - `setaLado`/`setaEfetor`: seta usada no modo de movimento reduzido.
+  - `enquadramento`, para exercícios em pé.
+  - `colunaMovel`: só no abdominal, com justificativa.
+  - `descricao`: vira o `aria-label`.
+- **Primitivas de equipamento** (`src/ui/animacao/equipamentos.tsx`): estrutura, estofado, disco, pilha de anilhas, cabo com polia, alavanca, pegadas (vertical, horizontal, corda, triângulo, barra, rolo, almofada, anilha), assento frontal e carrinho de trilho.
+- **Validação** (`verificarAnimacao`, roda no `npm test` em 80 quadros de cada exercício): limites articulares, colisores do equipamento, piso, mãos fora da cabeça, joelho fora do tronco, coluna neutra (±5°) e trilhos só na vista lateral.
+- **UI**: `<ExercicioAnimado id>` atualiza só os `transform` a cada quadro (sem re-render do React), carrega sob demanda, pausa fora da tela e respeita `prefers-reduced-motion`.
+- **Pré-visualização**: `/#/lab/animacoes`, agrupada por treino (fora da navegação do app). Use `?t=1.3` para congelar todas num instante do ciclo.
 
-Convenção de ângulos: `tronco` é absoluto (−90 = vertical para cima); as demais articulações são
-relativas ao segmento pai. O joelho flexiona com valores positivos e o cotovelo com negativos.
-Para adicionar um exercício, crie o JSON, inclua o id em `src/data/animacoes/index.ts` e `ids.ts`
-e rode `npm test`: a validação biomecânica roda em todas as animações.
+### Como criar ou ajustar uma animação
+
+As poses são geradas a partir de alvos biomecânicos em `scripts/animacoes/gerar.test.ts` (por exemplo: quadril em (88, 128), tronco a −155°, pé no trilho a 45°). Depois de editar:
+
+```bash
+npm run animacoes:gerar
+npm test
+```
+
+O primeiro comando regrava os JSON; o segundo valida a biomecânica de todos. Para um exercício novo, inclua o id em `src/data/animacoes/index.ts` e `ids.ts`.
+
+**Convenção de ângulos:**
+
+- `tronco` é absoluto (−90 = vertical para cima); as demais articulações são relativas ao segmento pai.
+- Joelho flexiona com valores positivos; cotovelo, com negativos.
+- Tornozelo: −90 é neutro; limite de 22° de dorsiflexão e 50° de flexão plantar.
+- Na vista frontal, o lado "Dist" é espelhado automaticamente.

@@ -1,88 +1,117 @@
 {
   "id": "leg-press-45",
-  "descricao": "Leg press: deitado no encosto, empurra a plataforma estendendo os joelhos sem travar e volta devagar até cerca de 90 graus, com o quadril apoiado.",
+  "descricao": "Leg press 45°: com as costas e o quadril apoiados no encosto, empurra a plataforma estendendo os joelhos sem travar e volta devagar até um pouco antes de 90 graus.",
   "musculos": ["quadriceps", "gluteos"],
   "equipamento": [
     {
-      "peca": "legPressBase",
-      "x": 96,
-      "y": 130
+      "peca": "estrutura",
+      "pontos": [
+        [14, 164],
+        [214, 164]
+      ],
+      "params": { "l": 4 }
     },
     {
-      "peca": "legPressCarro",
-      "x": 124.08,
-      "y": 73.13,
-      "params": {
-        "angulo": -39,
-        "pe": -129.1
-      },
-      "segue": "peProx"
-    }
+      "peca": "estrutura",
+      "pontos": [
+        [30, 121.4],
+        [30, 164]
+      ],
+      "params": { "l": 4 }
+    },
+    {
+      "peca": "estrutura",
+      "pontos": [
+        [78, 143.8],
+        [78, 164]
+      ],
+      "params": { "l": 4 }
+    },
+    {
+      "peca": "estrutura",
+      "pontos": [
+        [30, 142],
+        [78, 146.8]
+      ],
+      "params": { "l": 3 }
+    },
+    {
+      "peca": "estrutura",
+      "pontos": [
+        [116.2, 109.8],
+        [116.2, 164]
+      ],
+      "params": { "l": 4 }
+    },
+    {
+      "peca": "estrutura",
+      "pontos": [
+        [192.5, 33.4],
+        [192.5, 164]
+      ],
+      "params": { "l": 4 }
+    },
+    {
+      "peca": "estrutura",
+      "pontos": [
+        [84, 147.6],
+        [116.2, 109.8]
+      ],
+      "params": { "l": 3.5 }
+    },
+    {
+      "peca": "estrutura",
+      "pontos": [
+        [116.2, 109.8],
+        [192.5, 33.4]
+      ],
+      "params": { "l": 3 }
+    },
+    {
+      "peca": "estrutura",
+      "pontos": [
+        [119.7, 113.3],
+        [196.1, 37]
+      ],
+      "params": { "l": 3 }
+    },
+    {
+      "peca": "estofado",
+      "pontos": [
+        [89.3, 144.1],
+        [11.4, 107.7]
+      ],
+      "params": { "l": 10 }
+    },
+    { "peca": "disco", "x": 97, "y": 132, "params": { "r": 3, "estilo": 1 } },
+    { "peca": "carroTrilho", "segue": "peProx", "params": { "angulo": -45, "trilho": 30 } }
   ],
   "poses": [
     {
-      "raiz": [96, 130],
-      "tronco": -170,
+      "raiz": [88, 128],
+      "tronco": -155,
       "cabeca": 8,
-      "bracoProx": {
-        "ombro": -170.5,
-        "cotovelo": -15.1,
-        "punho": 10.7
-      },
-      "bracoDist": {
-        "ombro": -170.5,
-        "cotovelo": -15.1,
-        "punho": 10.7
-      },
-      "pernaProx": {
-        "quadril": 65,
-        "joelho": 85,
-        "tornozelo": -109.1
-      },
-      "pernaDist": {
-        "quadril": 65,
-        "joelho": 85,
-        "tornozelo": -109.1
-      }
+      "bracoProx": { "ombro": 179, "cotovelo": 0, "punho": -14 },
+      "bracoDist": { "ombro": 179, "cotovelo": 0, "punho": -14 },
+      "pernaProx": { "quadril": 52, "joelho": 78, "tornozelo": -110 },
+      "pernaDist": { "quadril": 52, "joelho": 78, "tornozelo": -110 }
     },
     {
-      "raiz": [96, 130],
-      "tronco": -170,
+      "raiz": [88, 128],
+      "tronco": -155,
       "cabeca": 8,
-      "bracoProx": {
-        "ombro": -170.5,
-        "cotovelo": -15.1,
-        "punho": 10.7
-      },
-      "bracoDist": {
-        "ombro": -170.5,
-        "cotovelo": -15.1,
-        "punho": 10.7
-      },
-      "pernaProx": {
-        "quadril": 104,
-        "joelho": 18,
-        "tornozelo": -81.1
-      },
-      "pernaDist": {
-        "quadril": 104,
-        "joelho": 18,
-        "tornozelo": -81.1
-      }
+      "bracoProx": { "ombro": 179, "cotovelo": 0, "punho": -14 },
+      "bracoDist": { "ombro": 179, "cotovelo": 0, "punho": -14 },
+      "pernaProx": { "quadril": 85.5, "joelho": 18, "tornozelo": -83.5 },
+      "pernaDist": { "quadril": 85.5, "joelho": 18, "tornozelo": -83.5 }
     }
   ],
   "trilhos": ["peProx", "peDist"],
-  "tempos": {
-    "concentrica": 1.2,
-    "pausaFim": 0.3,
-    "excentrica": 2,
-    "pausaInicio": 0.5
-  },
   "colisores": [
     {
       "nome": "encosto",
-      "a": [96.4, 139.4],
-      "b": [11.3, 124.4],
+      "a": [94.9, 141.7],
+      "b": [11.5, 102.8],
       "ladoProibido": -1,
       "pontos": [
         "quadril",
@@ -93,6 +122,16 @@
         "cotoveloProx",
         "cotoveloDist"
       ]
+    },
+    {
+      "nome": "plataforma",
+      "a": [135.6, 76.2],
+      "b": [100.3, 40.9],
+      "ladoProibido": 1,
+      "segue": "peProx",
+      "pontos": ["quadril", "joelhoProx", "joelhoDist", "maoProx", "cabeca"]
     }
-  ]
+  ],
+  "setaLado": 1,
+  "tempos": { "concentrica": 1.2, "pausaFim": 0.3, "excentrica": 2, "pausaInicio": 0.5 }
 }

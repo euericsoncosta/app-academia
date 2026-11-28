@@ -1,0 +1,57 @@
+{
+  "id": "voador-peck-deck",
+  "vista": "frontal",
+  "descricao": "Voador visto de frente: sentado com as costas apoiadas, fecha os braços à frente do peito na altura dos ombros, sem bater as mãos, e abre devagar até a linha do corpo.",
+  "musculos": ["peitoral"],
+  "equipamento": [
+    { "peca": "assentoFrontal", "x": 120, "y": 125, "params": { "topo": 52 } },
+    {
+      "peca": "estrutura",
+      "pontos": [
+        [44, 164],
+        [44, 30],
+        [196, 30],
+        [196, 164]
+      ],
+      "params": { "l": 4 }
+    },
+    { "peca": "pilha", "x": 22, "y": 104, "segue": "maoProx", "params": { "fator": 0.35 } },
+    {
+      "peca": "alavanca",
+      "segue": "maoProx",
+      "params": { "px": 132, "py": 33, "l": 3.5 },
+      "ancora": { "ao": 3 }
+    },
+    {
+      "peca": "alavanca",
+      "segue": "maoDist",
+      "params": { "px": 108, "py": 33, "l": 3.5 },
+      "ancora": { "ao": 3 }
+    },
+    { "peca": "pegada", "segue": "maoProx", "params": { "tipo": 0 }, "ancora": { "ao": 3 } },
+    { "peca": "pegada", "segue": "maoDist", "params": { "tipo": 0 }, "ancora": { "ao": 3 } }
+  ],
+  "poses": [
+    {
+      "raiz": [120, 116],
+      "tronco": -90,
+      "cabeca": 0,
+      "bracoProx": { "ombro": 95, "cotovelo": -10, "punho": 0, "proj": [1, 1, 1] },
+      "bracoDist": { "ombro": 95, "cotovelo": -10, "punho": 0, "proj": [1, 1, 1] },
+      "pernaProx": { "quadril": 90, "joelho": 90, "tornozelo": -90, "proj": [0.22, 1, 0.35] },
+      "pernaDist": { "quadril": 90, "joelho": 90, "tornozelo": -90, "proj": [0.22, 1, 0.35] }
+    },
+    {
+      "raiz": [120, 116],
+      "tronco": -90,
+      "cabeca": 0,
+      "bracoProx": { "ombro": 95, "cotovelo": -10, "punho": 0, "proj": [-0.25, -0.25, -0.3] },
+      "bracoDist": { "ombro": 95, "cotovelo": -10, "punho": 0, "proj": [-0.25, -0.25, -0.3] },
+      "pernaProx": { "quadril": 90, "joelho": 90, "tornozelo": -90, "proj": [0.22, 1, 0.35] },
+      "pernaDist": { "quadril": 90, "joelho": 90, "tornozelo": -90, "proj": [0.22, 1, 0.35] }
+    }
+  ],
+  "trilhos": [],
+  "setaLado": -1,
+  "tempos": { "concentrica": 1.2, "pausaFim": 0.3, "excentrica": 2, "pausaInicio": 0.5 }
+}

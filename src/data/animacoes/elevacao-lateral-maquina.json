@@ -1,0 +1,59 @@
+{
+  "id": "elevacao-lateral-maquina",
+  "vista": "frontal",
+  "descricao": "Elevação lateral vista de frente: sentado, eleva os braços pelos lados até a linha dos ombros, empurrando as almofadas com os cotovelos, e desce devagar.",
+  "musculos": ["deltoide"],
+  "equipamento": [
+    { "peca": "assentoFrontal", "x": 120, "y": 125, "params": { "topo": 60 } },
+    { "peca": "pilha", "x": 22, "y": 104, "segue": "maoProx", "params": { "fator": 0.35 } },
+    {
+      "peca": "alavanca",
+      "segue": "maoProx",
+      "params": { "px": 138, "py": 66, "l": 3 },
+      "ancora": { "ao": -2 }
+    },
+    {
+      "peca": "alavanca",
+      "segue": "maoDist",
+      "params": { "px": 102, "py": 66, "l": 3 },
+      "ancora": { "ao": -2 }
+    },
+    {
+      "peca": "pegada",
+      "segue": "maoProx",
+      "params": { "tipo": 6 },
+      "ancora": { "ao": -3, "perp": -6 },
+      "frente": true
+    },
+    {
+      "peca": "pegada",
+      "segue": "maoDist",
+      "params": { "tipo": 6 },
+      "ancora": { "ao": -3, "perp": 6 },
+      "frente": true
+    }
+  ],
+  "poses": [
+    {
+      "raiz": [120, 116],
+      "tronco": -90,
+      "cabeca": 0,
+      "bracoProx": { "ombro": 165, "cotovelo": -15, "punho": 0, "proj": [1, 0.45, 0.6] },
+      "bracoDist": { "ombro": 165, "cotovelo": -15, "punho": 0, "proj": [1, 0.45, 0.6] },
+      "pernaProx": { "quadril": 90, "joelho": 90, "tornozelo": -90, "proj": [0.22, 1, 0.35] },
+      "pernaDist": { "quadril": 90, "joelho": 90, "tornozelo": -90, "proj": [0.22, 1, 0.35] }
+    },
+    {
+      "raiz": [120, 116],
+      "tronco": -90,
+      "cabeca": 0,
+      "bracoProx": { "ombro": 95, "cotovelo": -15, "punho": 0, "proj": [1, 0.45, 0.6] },
+      "bracoDist": { "ombro": 95, "cotovelo": -15, "punho": 0, "proj": [1, 0.45, 0.6] },
+      "pernaProx": { "quadril": 90, "joelho": 90, "tornozelo": -90, "proj": [0.22, 1, 0.35] },
+      "pernaDist": { "quadril": 90, "joelho": 90, "tornozelo": -90, "proj": [0.22, 1, 0.35] }
+    }
+  ],
+  "trilhos": [],
+  "setaLado": 1,
+  "tempos": { "concentrica": 1.2, "pausaFim": 0.3, "excentrica": 2, "pausaInicio": 0.5 }
+}

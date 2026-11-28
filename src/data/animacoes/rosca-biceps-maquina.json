@@ -1,0 +1,98 @@
+{
+  "id": "rosca-biceps-maquina",
+  "descricao": "Rosca na máquina (Scott): sentado com os braços apoiados na almofada inclinada, flexiona os cotovelos trazendo as pegadas em direção aos ombros e desce devagar sem estender de forma brusca.",
+  "musculos": ["biceps"],
+  "equipamento": [
+    {
+      "peca": "estofado",
+      "pontos": [
+        [56, 129.5],
+        [98, 129.5]
+      ],
+      "params": { "l": 9 }
+    },
+    {
+      "peca": "estrutura",
+      "pontos": [
+        [74, 134.5],
+        [74, 164]
+      ],
+      "params": { "l": 4 }
+    },
+    {
+      "peca": "estrutura",
+      "pontos": [
+        [58, 164],
+        [90, 164]
+      ],
+      "params": { "l": 4 }
+    },
+    {
+      "peca": "estofado",
+      "pontos": [
+        [81, 78.9],
+        [98, 95.9]
+      ],
+      "params": { "l": 9 },
+      "frente": true
+    },
+    {
+      "peca": "estrutura",
+      "pontos": [
+        [93.8, 100.1],
+        [99.8, 164]
+      ],
+      "params": { "l": 4 }
+    },
+    {
+      "peca": "estrutura",
+      "pontos": [
+        [83.8, 164],
+        [115.8, 164]
+      ],
+      "params": { "l": 4 }
+    },
+    {
+      "peca": "alavanca",
+      "segue": "maoProx",
+      "params": { "px": 102.2, "py": 86, "l": 3 },
+      "ancora": { "ao": 3 }
+    },
+    { "peca": "disco", "x": 102.2, "y": 86, "params": { "r": 3.5, "estilo": 1 } },
+    { "peca": "pegada", "segue": "maoProx", "params": { "tipo": 1 }, "ancora": { "ao": 3 } },
+    { "peca": "pilha", "x": 212, "y": 112, "segue": "maoProx", "params": { "fator": 0.4 } }
+  ],
+  "poses": [
+    {
+      "raiz": [72, 116],
+      "tronco": -80,
+      "cabeca": 0,
+      "bracoProx": { "ombro": 125, "cotovelo": -20, "punho": 0 },
+      "bracoDist": { "ombro": 125, "cotovelo": -20, "punho": 0 },
+      "pernaProx": { "quadril": 80.1, "joelho": 87.2, "tornozelo": -87.3 },
+      "pernaDist": { "quadril": 80.1, "joelho": 87.2, "tornozelo": -87.3 }
+    },
+    {
+      "raiz": [72, 116],
+      "tronco": -80,
+      "cabeca": 0,
+      "bracoProx": { "ombro": 125, "cotovelo": -125, "punho": 0 },
+      "bracoDist": { "ombro": 125, "cotovelo": -125, "punho": 0 },
+      "pernaProx": { "quadril": 80.1, "joelho": 87.2, "tornozelo": -87.3 },
+      "pernaDist": { "quadril": 80.1, "joelho": 87.2, "tornozelo": -87.3 }
+    }
+  ],
+  "trilhos": [],
+  "colisores": [
+    {
+      "nome": "almofada",
+      "a": [84.2, 75.8],
+      "b": [101.2, 92.7],
+      "ladoProibido": 1,
+      "pontos": ["maoProx", "maoDist", "cotoveloProx", "ombro"]
+    }
+  ],
+  "setaLado": 1,
+  "setaEfetor": "maoProx",
+  "tempos": { "concentrica": 1.2, "pausaFim": 0.3, "excentrica": 2, "pausaInicio": 0.5 }
+}

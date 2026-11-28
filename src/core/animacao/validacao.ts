@@ -1,10 +1,10 @@
 import { COMPRIMENTOS, LIMITES, PALCO } from './rig';
-import { distancia, membroDoEfetor, pontosDaPose } from './cinematica';
+import { distancia, pontosDaPose, posicaoEfetor } from './cinematica';
 import { poseNoProgresso } from './interpolacao';
-import type { AnimacaoExercicio, Pose, PontoRig, Vec } from './tipos';
+import type { AnimacaoExercicio, Pose, PontoRig, Vec, Vista } from './tipos';
 
-export function pontosNomeados(p: Pose): Record<PontoRig, Vec> {
-  const k = pontosDaPose(p);
+export function pontosNomeados(p: Pose, vista: Vista = 'lateral'): Record<PontoRig, Vec> {
+  const k = pontosDaPose(p, vista);
   return {
     quadril: k.quadril,
     ombro: k.ombro,
@@ -36,25 +36,36 @@ function distPontoSegmento(p: Vec, a: Vec, b: Vec): number {
   return distancia(p, [a[0] + t * dx, a[1] + t * dy]);
 }
 
+const temProjecao = (p: Pose) =>
+  [p.bracoProx, p.bracoDist, p.pernaProx, p.pernaDist].some((m) => m.proj?.some((x) => x !== 1));
+
 /**
  * Verifica a animação em `amostras` pontos do movimento. Devolve a lista de problemas
- * (vazia = biomecânica coerente dentro das regras do rig).
+ * (vazia = biomecânica coerente dentro das regras do rig):
+ * limites articulares, coluna neutra (ou móvel com justificativa), piso, mãos fora da cabeça,
+ * joelho fora do tronco (vista lateral), colisores do equipamento e coerência dos trilhos.
  */
-export function verificarAnimacao(anim: AnimacaoExercicio, amostras = 60): string[] {
+export function verificarAnimacao(anim: AnimacaoExercicio, amostras = 80): string[] {
   const erros = new Set<string>();
+  const vista = anim.vista ?? 'lateral';
   const ini = anim.poses[0]!;
-  const troncoIni = ini.tronco;
+
+  if (anim.setaLado !== 1 && anim.setaLado !== -1) erros.add('setaLado ausente');
+  if (anim.trilhos.length && (vista !== 'lateral' || anim.poses.some(temProjecao)))
+    erros.add('trilhos só valem na vista lateral sem projeção');
+  if (anim.colunaMovel && !anim.colunaMovel.justificativa.trim())
+    erros.add('colunaMovel exige justificativa');
+  const maxTronco = anim.colunaMovel?.maxGraus ?? 5;
   for (const p of anim.poses) {
-    if (Math.abs(p.tronco - troncoIni) > 5)
-      erros.add('coluna: tronco varia mais de 5° entre as poses');
+    if (Math.abs(p.tronco - ini.tronco) > maxTronco)
+      erros.add(`coluna: tronco varia mais de ${maxTronco}° entre as poses`);
     if (Math.abs(p.cabeca) > 15) erros.add('coluna: cabeça fora do neutro (±15°)');
   }
-  const efetoresIni = anim.trilhos.map((e) => pontosDaPose(ini)[membroDoEfetor(e)].ponta);
 
   for (let i = 0; i <= amostras; i++) {
     const u = i / amostras;
     const p = poseNoProgresso(anim, u);
-    const pts = pontosNomeados(p);
+    const pts = pontosNomeados(p, vista);
     const ctx = `${anim.id} u=${u.toFixed(2)}`;
 
     const membros = [
@@ -79,19 +90,20 @@ export function verificarAnimacao(anim: AnimacaoExercicio, amostras = 60): strin
       if (distancia(mao, pts.cabeca) < COMPRIMENTOS.raioCabeca + 3)
         erros.add(`${ctx}: mão atravessa a cabeça`);
     }
-    for (const joelho of [pts.joelhoProx, pts.joelhoDist]) {
-      if (distPontoSegmento(joelho, pts.quadril, pts.ombro) < 12)
-        erros.add(`${ctx}: joelho bate no tronco`);
+    if (vista === 'lateral') {
+      for (const joelho of [pts.joelhoProx, pts.joelhoDist]) {
+        if (distPontoSegmento(joelho, pts.quadril, pts.ombro) < 12)
+          erros.add(`${ctx}: joelho bate no tronco`);
+      }
     }
 
-    // Colisores: semiplanos proibidos (podem acompanhar um efetor).
+    // Colisores: semiplanos proibidos (podem acompanhar o deslocamento de um efetor).
     for (const c of anim.colisores ?? []) {
       let { a, b } = c;
-      const seg = (c as { segue?: string }).segue;
-      const idx = seg ? anim.trilhos.indexOf(seg as never) : -1;
-      if (idx >= 0) {
-        const atual = pontosDaPose(p)[membroDoEfetor(anim.trilhos[idx]!)].ponta;
-        const d: Vec = [atual[0] - efetoresIni[idx]![0], atual[1] - efetoresIni[idx]![1]];
+      if (c.segue) {
+        const atual = posicaoEfetor(p, c.segue, vista);
+        const ref = posicaoEfetor(ini, c.segue, vista);
+        const d: Vec = [atual[0] - ref[0], atual[1] - ref[1]];
         a = [a[0] + d[0], a[1] + d[1]];
         b = [b[0] + d[0], b[1] + d[1]];
       }

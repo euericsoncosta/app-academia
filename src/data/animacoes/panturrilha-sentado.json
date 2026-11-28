@@ -1,0 +1,117 @@
+{
+  "id": "panturrilha-sentado",
+  "descricao": "Panturrilha sentado: com a ponta dos pés na plataforma e a almofada sobre as coxas, sobe os calcanhares o máximo possível, segura um instante e desce até alongar.",
+  "musculos": ["panturrilha"],
+  "equipamento": [
+    {
+      "peca": "estofado",
+      "pontos": [
+        [64, 121.5],
+        [106, 121.5]
+      ],
+      "params": { "l": 9 }
+    },
+    {
+      "peca": "estrutura",
+      "pontos": [
+        [82, 126.5],
+        [82, 164]
+      ],
+      "params": { "l": 4 }
+    },
+    {
+      "peca": "estrutura",
+      "pontos": [
+        [66, 164],
+        [98, 164]
+      ],
+      "params": { "l": 4 }
+    },
+    {
+      "peca": "estrutura",
+      "pontos": [
+        [124, 152],
+        [152, 152]
+      ],
+      "params": { "l": 4 }
+    },
+    {
+      "peca": "estrutura",
+      "pontos": [
+        [148, 152],
+        [148, 164]
+      ],
+      "params": { "l": 3 }
+    },
+    {
+      "peca": "estrutura",
+      "pontos": [
+        [160, 164],
+        [160, 92]
+      ],
+      "params": { "l": 4 }
+    },
+    {
+      "peca": "alavanca",
+      "segue": "peProx",
+      "params": { "px": 160, "py": 92, "l": 3.5 },
+      "ancora": { "ao": -52 }
+    },
+    {
+      "peca": "pegada",
+      "segue": "peProx",
+      "params": { "tipo": 6, "horizontal": 1 },
+      "ancora": { "ao": -52, "perp": 0 },
+      "frente": true
+    },
+    {
+      "peca": "pegada",
+      "segue": "peProx",
+      "params": { "tipo": 7, "dx": 26 },
+      "ancora": { "ao": -52 },
+      "frente": true
+    }
+  ],
+  "poses": [
+    {
+      "raiz": [80, 108],
+      "tronco": -90,
+      "cabeca": 0,
+      "bracoProx": { "ombro": 154.3, "cotovelo": -25.4, "punho": -18.9 },
+      "bracoDist": { "ombro": 154.3, "cotovelo": -25.4, "punho": -18.9 },
+      "pernaProx": { "quadril": 90.6, "joelho": 90.4, "tornozelo": -111 },
+      "pernaDist": { "quadril": 90.6, "joelho": 90.4, "tornozelo": -111 }
+    },
+    {
+      "raiz": [80, 108],
+      "tronco": -90,
+      "cabeca": 0,
+      "bracoProx": { "ombro": 154.3, "cotovelo": -25.4, "punho": -18.9 },
+      "bracoDist": { "ombro": 154.3, "cotovelo": -25.4, "punho": -18.9 },
+      "pernaProx": { "quadril": 83.2, "joelho": 96.1, "tornozelo": -86.8 },
+      "pernaDist": { "quadril": 83.2, "joelho": 96.1, "tornozelo": -86.8 }
+    },
+    {
+      "raiz": [80, 108],
+      "tronco": -90,
+      "cabeca": 0,
+      "bracoProx": { "ombro": 154.3, "cotovelo": -25.4, "punho": -18.9 },
+      "bracoDist": { "ombro": 154.3, "cotovelo": -25.4, "punho": -18.9 },
+      "pernaProx": { "quadril": 77.1, "joelho": 97, "tornozelo": -59 },
+      "pernaDist": { "quadril": 77.1, "joelho": 97, "tornozelo": -59 }
+    }
+  ],
+  "trilhos": [],
+  "colisores": [
+    {
+      "nome": "assento",
+      "a": [50, 117],
+      "b": [104, 117],
+      "ladoProibido": 1,
+      "pontos": ["quadril", "ombro", "cabeca", "cotoveloProx", "cotoveloDist", "maoProx", "maoDist"]
+    }
+  ],
+  "setaLado": -1,
+  "setaEfetor": "peProx",
+  "tempos": { "concentrica": 1.2, "pausaFim": 0.3, "excentrica": 2, "pausaInicio": 0.5 }
+}

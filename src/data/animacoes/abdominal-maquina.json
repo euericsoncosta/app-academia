@@ -1,0 +1,94 @@
+{
+  "id": "abdominal-maquina",
+  "descricao": "Abdominal na máquina: sentado segurando as pegadas, enrola o tronco à frente soltando o ar e volta devagar sem soltar a tensão.",
+  "musculos": ["abdomen"],
+  "equipamento": [
+    {
+      "peca": "estofado",
+      "pontos": [
+        [64, 129.5],
+        [106, 129.5]
+      ],
+      "params": { "l": 9 }
+    },
+    {
+      "peca": "estrutura",
+      "pontos": [
+        [82, 134.5],
+        [82, 164]
+      ],
+      "params": { "l": 4 }
+    },
+    {
+      "peca": "estrutura",
+      "pontos": [
+        [66, 164],
+        [98, 164]
+      ],
+      "params": { "l": 4 }
+    },
+    {
+      "peca": "estofado",
+      "pontos": [
+        [66.4, 121.2],
+        [62.9, 81.4]
+      ],
+      "params": { "l": 9 }
+    },
+    {
+      "peca": "estrutura",
+      "pontos": [
+        [44, 164],
+        [44, 70],
+        [58, 70]
+      ],
+      "params": { "l": 4 }
+    },
+    { "peca": "disco", "x": 58, "y": 70, "params": { "r": 4, "estilo": 1 } },
+    {
+      "peca": "alavanca",
+      "segue": "maoProx",
+      "params": { "px": 58, "py": 70, "l": 3.5 },
+      "ancora": { "ao": 2 }
+    },
+    { "peca": "pegada", "segue": "maoProx", "params": { "tipo": 1 }, "ancora": { "ao": 2 } },
+    { "peca": "pilha", "x": 20, "y": 112, "segue": "maoProx", "params": { "fator": 0.5 } }
+  ],
+  "poses": [
+    {
+      "raiz": [80, 116],
+      "tronco": -95,
+      "cabeca": 0,
+      "bracoProx": { "ombro": 155, "cotovelo": -120, "punho": 0 },
+      "bracoDist": { "ombro": 155, "cotovelo": -120, "punho": 0 },
+      "pernaProx": { "quadril": 95.6, "joelho": 81.2, "tornozelo": -81.8 },
+      "pernaDist": { "quadril": 95.6, "joelho": 81.2, "tornozelo": -81.8 }
+    },
+    {
+      "raiz": [80, 116],
+      "tronco": -67,
+      "cabeca": 0,
+      "bracoProx": { "ombro": 155, "cotovelo": -120, "punho": 0 },
+      "bracoDist": { "ombro": 155, "cotovelo": -120, "punho": 0 },
+      "pernaProx": { "quadril": 67.6, "joelho": 81.2, "tornozelo": -81.8 },
+      "pernaDist": { "quadril": 67.6, "joelho": 81.2, "tornozelo": -81.8 }
+    }
+  ],
+  "trilhos": [],
+  "colunaMovel": {
+    "maxGraus": 30,
+    "justificativa": "A flexão do tronco é o próprio movimento. O rig tem um só segmento de tronco, então a flexão da coluna aparece como rotação do tronco sobre o quadril, limitada a 28°."
+  },
+  "colisores": [
+    {
+      "nome": "assento",
+      "a": [40, 125],
+      "b": [110, 125],
+      "ladoProibido": 1,
+      "pontos": ["quadril", "ombro", "cabeca", "cotoveloProx", "cotoveloDist", "maoProx", "maoDist"]
+    }
+  ],
+  "setaLado": -1,
+  "setaEfetor": "maoProx",
+  "tempos": { "concentrica": 1.2, "pausaFim": 0.3, "excentrica": 2, "pausaInicio": 0.5 }
+}

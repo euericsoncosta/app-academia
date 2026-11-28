@@ -1,0 +1,65 @@
+{
+  "id": "triceps-polia-corda",
+  "enquadramento": [-20, -24, 280, 210],
+  "descricao": "Tríceps na polia com corda: em pé, tronco levemente inclinado e cotovelos colados ao corpo, estende os braços até embaixo abrindo a corda e volta até a altura do peito.",
+  "musculos": ["triceps"],
+  "equipamento": [
+    {
+      "peca": "estrutura",
+      "pontos": [
+        [176, 164],
+        [176, -20],
+        [140, -20]
+      ],
+      "params": { "l": 4 }
+    },
+    { "peca": "disco", "x": 146, "y": -14, "params": { "r": 4, "estilo": 1 } },
+    { "peca": "disco", "x": 196, "y": -16, "params": { "r": 4, "estilo": 1 } },
+    {
+      "peca": "estrutura",
+      "pontos": [
+        [166, 164],
+        [208, 164]
+      ],
+      "params": { "l": 4 }
+    },
+    {
+      "peca": "pilha",
+      "x": 196,
+      "y": 100,
+      "segue": "maoProx",
+      "params": { "fator": 1, "ox": 146, "oy": -14 },
+      "ancora": { "ao": 4 }
+    },
+    {
+      "peca": "cabo",
+      "segue": "maoProx",
+      "params": { "ox": 146, "oy": -14 },
+      "ancora": { "ao": 4 }
+    },
+    { "peca": "pegada", "segue": "maoProx", "params": { "tipo": 2 }, "ancora": { "ao": 4 } }
+  ],
+  "poses": [
+    {
+      "raiz": [98.2, 73.1],
+      "tronco": -82,
+      "cabeca": 0,
+      "bracoProx": { "ombro": 177, "cotovelo": -100, "punho": 0 },
+      "bracoDist": { "ombro": 177, "cotovelo": -100, "punho": 0 },
+      "pernaProx": { "quadril": 162, "joelho": 18, "tornozelo": -98 },
+      "pernaDist": { "quadril": 162, "joelho": 18, "tornozelo": -98 }
+    },
+    {
+      "raiz": [98.2, 73.1],
+      "tronco": -82,
+      "cabeca": 0,
+      "bracoProx": { "ombro": 177, "cotovelo": -12, "punho": 0 },
+      "bracoDist": { "ombro": 177, "cotovelo": -12, "punho": 0 },
+      "pernaProx": { "quadril": 162, "joelho": 18, "tornozelo": -98 },
+      "pernaDist": { "quadril": 162, "joelho": 18, "tornozelo": -98 }
+    }
+  ],
+  "trilhos": [],
+  "setaLado": -1,
+  "tempos": { "concentrica": 1.2, "pausaFim": 0.3, "excentrica": 2, "pausaInicio": 0.5 }
+}
