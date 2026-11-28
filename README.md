@@ -110,3 +110,26 @@ migra pelo `src/core/backup.ts`.
 
 Tokens em `src/theme/tokens.ts`. Fontes Barlow Condensed e Inter empacotadas via `@fontsource`
 (funcionam offline). Mascote, ilustrações e ícones são SVG próprios em `src/ui/svg/`.
+
+## Animações dos exercícios (rig 2D)
+
+Cada exercício animado é um JSON em `src/data/animacoes/` interpretado por um rig 2D em SVG
+(vista lateral). Nada é desenhado quadro a quadro.
+
+- **`src/core/animacao/`** (TypeScript puro, testado): proporções e limites articulares (`rig.ts`),
+  cinemática direta e inversa de dois ossos (`cinematica.ts`), interpolação de poses com easing e
+  trilhos (`interpolacao.ts`), linha do tempo concêntrica 1,2 s / pausa 0,3 s / excêntrica 2 s /
+  pausa 0,5 s (`linhaDoTempo.ts`) e validação biomecânica (`validacao.ts`).
+- **JSON**: `poses` (início → fim da concêntrica, com ângulos por articulação), `trilhos` (mãos/pés
+  que andam em linha reta, resolvidos por IK), `equipamento` (peças SVG e qual efetor elas seguem),
+  `musculos` destacados, `colisores` (semiplanos que nenhuma articulação pode cruzar), `tempos` e
+  `descricao` (vira o `aria-label`).
+- **UI**: `src/ui/animacao/` tem o personagem, as peças de equipamento e o `<ExercicioAnimado id>`,
+  que atualiza só os atributos `transform` a cada quadro (sem re-render do React). Carregado sob
+  demanda; respeita `prefers-reduced-motion` (pose final estática com seta).
+- **Pré-visualização**: `/#/lab/animacoes` (use `?t=1.3` para congelar num instante do ciclo).
+
+Convenção de ângulos: `tronco` é absoluto (−90 = vertical para cima); as demais articulações são
+relativas ao segmento pai. O joelho flexiona com valores positivos e o cotovelo com negativos.
+Para adicionar um exercício, crie o JSON, inclua o id em `src/data/animacoes/index.ts` e `ids.ts`
+e rode `npm test`: a validação biomecânica roda em todas as animações.

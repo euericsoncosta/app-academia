@@ -434,7 +434,7 @@ details ol {
 }
 .anel {
   position: relative;
-  width: min(72vw, 280px);
+  width: min(60vw, 240px);
   aspect-ratio: 1;
   margin: 0 auto;
 }
@@ -669,4 +669,43 @@ dialog::backdrop {
   min-height: 44px;
   font-size: var(--fs-md);
   padding: 0 var(--sp-4);
+}
+
+/* Animação de exercício */
+.animacao {
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+}
+.animacao__palco {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-card);
+  --pulso: 0.35;
+}
+.animacao__palco .musculo {
+  fill: var(--color-primary);
+  opacity: var(--pulso);
+}
+.animacao__botao {
+  position: absolute;
+  right: var(--sp-2);
+  bottom: var(--sp-2);
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+  color: var(--color-text);
+  cursor: pointer;
+}
+.animacao-reserva {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  margin: 0 auto;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
 }

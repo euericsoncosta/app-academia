@@ -1,0 +1,102 @@
+{
+  "id": "supino-maquina",
+  "descricao": "Supino na máquina: sentado com as costas apoiadas, empurra as pegadas à frente na altura do peito até quase estender os cotovelos e volta devagar.",
+  "musculos": ["peitoral", "triceps"],
+  "equipamento": [
+    {
+      "peca": "supinoMaquina",
+      "x": 70,
+      "y": 116,
+      "params": {
+        "tronco": -98
+      }
+    },
+    {
+      "peca": "pegadaAlavanca",
+      "x": 90,
+      "y": 78,
+      "params": {
+        "pivoX": 104,
+        "pivoY": 20,
+        "maoX": 3.5,
+        "maoY": 0
+      },
+      "segue": "maoProx"
+    }
+  ],
+  "poses": [
+    {
+      "raiz": [70, 116],
+      "tronco": -98,
+      "cabeca": 0,
+      "bracoProx": {
+        "ombro": 177.5,
+        "cotovelo": -115.8,
+        "punho": 28.3
+      },
+      "bracoDist": {
+        "ombro": 177.5,
+        "cotovelo": -115.8,
+        "punho": 28.3
+      },
+      "pernaProx": {
+        "quadril": 99,
+        "joelho": 78,
+        "tornozelo": -79
+      },
+      "pernaDist": {
+        "quadril": 99,
+        "joelho": 78,
+        "tornozelo": -79
+      }
+    },
+    {
+      "raiz": [70, 116],
+      "tronco": -98,
+      "cabeca": 0,
+      "bracoProx": {
+        "ombro": 122.7,
+        "cotovelo": -22.7,
+        "punho": -4
+      },
+      "bracoDist": {
+        "ombro": 122.7,
+        "cotovelo": -22.7,
+        "punho": -4
+      },
+      "pernaProx": {
+        "quadril": 99,
+        "joelho": 78,
+        "tornozelo": -79
+      },
+      "pernaDist": {
+        "quadril": 99,
+        "joelho": 78,
+        "tornozelo": -79
+      }
+    }
+  ],
+  "trilhos": ["maoProx", "maoDist"],
+  "tempos": {
+    "concentrica": 1.2,
+    "pausaFim": 0.3,
+    "excentrica": 2,
+    "pausaInicio": 0.5
+  },
+  "colisores": [
+    {
+      "nome": "encosto",
+      "a": [60.6, 117.3],
+      "b": [50.9, 48.0],
+      "ladoProibido": -1,
+      "pontos": ["quadril", "ombro", "cabeca", "maoProx", "maoDist"]
+    },
+    {
+      "nome": "assento",
+      "a": [40, 125],
+      "b": [110, 125],
+      "ladoProibido": 1,
+      "pontos": ["quadril", "ombro", "cabeca", "cotoveloProx", "cotoveloDist", "maoProx", "maoDist"]
+    }
+  ]
+}

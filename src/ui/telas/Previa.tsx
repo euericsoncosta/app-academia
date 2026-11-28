@@ -6,6 +6,8 @@ import { useApp } from '../contexto';
 import { duracaoHumana } from '../formato';
 import { iniciarTreino } from '../iniciarTreino';
 import { IlustracaoGrupo } from '../svg/IlustracaoGrupo';
+import { FiguraExercicio } from '../animacao/FiguraExercicio';
+import { temAnimacao } from '../../data/animacoes/ids';
 import { IconeVoltar } from '../svg/Icones';
 import { Dialogo } from '../components/Dialogo';
 import { repo } from '../../storage';
@@ -47,11 +49,16 @@ export function Previa() {
           const ex = exercicio(item.exercicioId);
           if (!ex) return null;
           return (
-            <li key={item.exercicioId} className="card">
+            <li key={item.exercicioId} className="card pilha">
+              {temAnimacao(ex.id) && (
+                <FiguraExercicio exercicioId={ex.id} grupo={ex.grupo} largura={320} />
+              )}
               <div className="item-ex">
-                <div className="item-ex__fig">
-                  <IlustracaoGrupo grupo={ex.grupo} tamanho={48} />
-                </div>
+                {!temAnimacao(ex.id) && (
+                  <div className="item-ex__fig">
+                    <IlustracaoGrupo grupo={ex.grupo} tamanho={48} />
+                  </div>
+                )}
                 <div className="pilha cresce" style={{ gap: 2 }}>
                   <span className="rotulo">
                     {i + 1}. {ex.grupo}
