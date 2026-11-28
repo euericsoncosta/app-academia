@@ -1,0 +1,11 @@
+{
+  "chunkPrincipalKb": 441.1,
+  "chunkPrincipalGzipKb": 134.7,
+  "precacheKb": 751.4,
+  "folga": "2%",
+  "medido": {
+    "chunkPrincipalKb": 432.4,
+    "chunkPrincipalGzipKb": 132,
+    "precacheKb": 736.6
+  }
+}

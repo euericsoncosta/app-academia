@@ -1,6 +1,11 @@
 /** Conteúdo da biblioteca e do guia: completo, curto e coerente com a animação. */
 import { describe, expect, it } from 'vitest';
-import { exercicios, faixasPorNivel, guia } from './index';
+import { exercicios as base, faixasPorNivel } from './index';
+import { guia } from './guia';
+import { textosDe } from './textos';
+
+// Os textos longos ficam num JSON à parte (fora do chunk principal); aqui os dois se juntam.
+const exercicios = base.map((e) => ({ ...e, ...textosDe(e.id) }));
 import { animacaoDe } from './animacoes';
 import { normalizarBusca } from '../core/biblioteca';
 

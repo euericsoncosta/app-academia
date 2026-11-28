@@ -16,6 +16,7 @@ import {
 } from '../../core';
 import { exercicio, exercicios, faixasPorNivel, minimoRepsDe } from '../../data';
 import { repo } from '../../storage';
+import { textosDe } from '../../data/textos';
 import { useApp } from '../contexto';
 import { FiguraExercicio } from '../animacao/FiguraExercicio';
 import { GraficoLinha, type Ponto } from '../components/Graficos';
@@ -289,18 +290,18 @@ export function ExercicioDetalhe() {
           Execução
         </h2>
         <ol className="texto-lista">
-          {ex.instrucoes.map((p) => (
+          {textosDe(ex.id).instrucoes.map((p) => (
             <li key={p}>{p}</li>
           ))}
         </ol>
-        <p className="muted pequeno">{ex.dica}</p>
+        <p className="muted pequeno">{textosDe(ex.id).dica}</p>
       </section>
 
       <section className="card pilha" aria-labelledby="d-resp">
         <h2 id="d-resp" className="h3">
           Respiração
         </h2>
-        <p>{ex.respiracao} Não prenda a respiração.</p>
+        <p>{textosDe(ex.id).respiracao} Não prenda a respiração.</p>
       </section>
 
       <section className="card pilha" aria-labelledby="d-erros">
@@ -308,7 +309,7 @@ export function ExercicioDetalhe() {
           Erros comuns
         </h2>
         <ul className="texto-lista">
-          {ex.erros.map((e) => (
+          {textosDe(ex.id).erros.map((e) => (
             <li key={e}>{e}</li>
           ))}
         </ul>

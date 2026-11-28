@@ -1,7 +1,7 @@
 {
   "name": "forja",
   "private": true,
-  "version": "0.9.0",
+  "version": "0.10.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -17,7 +17,9 @@
     "check": "npm run typecheck && npm run lint && npm run check:colors && npm run test:contagem",
     "icons": "node scripts/gen-icons.ts",
     "animacoes:gerar": "vitest run --config scripts/animacoes/vitest.config.ts && prettier --write src/data/animacoes",
-    "docs:volume": "ATUALIZAR_DOCS=1 vitest run scripts/docs/volume.test.ts"
+    "docs:volume": "ATUALIZAR_DOCS=1 vitest run scripts/docs/volume.test.ts",
+    "bundle:contagem": "node scripts/checar-bundle.mjs",
+    "bundle:registrar": "node scripts/checar-bundle.mjs --registrar"
   },
   "dependencies": {
     "@fontsource/barlow-condensed": "^5.3.0",

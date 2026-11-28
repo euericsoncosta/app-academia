@@ -46,7 +46,9 @@ export default defineConfig({
       // O SW novo espera; o app mostra "Nova versão disponível" (fora de treino ativo).
       registerType: 'prompt',
       injectRegister: false,
-      includeAssets: ['icons/*.png', 'icons/*.svg'],
+      // Os ícones de public/icons já entram pelo globPatterns; sem includeAssets e sem
+      // includeManifestIcons, cada arquivo aparece uma vez só no manifesto do precache.
+      includeManifestIcons: false,
       manifest: {
         id: BASE,
         name: 'FORJA — Treino guiado',

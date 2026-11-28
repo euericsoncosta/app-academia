@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { aquecimentoAtivo, normalizarConfig } from './config';
+import { aquecimentoAtivo, avisoMetaAlta, normalizarConfig } from './config';
 import { CONFIG_PADRAO, INCREMENTOS_PADRAO } from './tipos';
 
 describe('aquecimento por nível', () => {
@@ -34,5 +34,15 @@ describe('aquecimento por nível', () => {
     expect(c.incrementos).toEqual({ ...INCREMENTOS_PADRAO, maquina: 10 });
     expect(c.equipamentos.halteres).toBe(false);
     expect(c.equipamentos.maquinas).toBe(true);
+  });
+});
+
+describe('aviso de meta alta', () => {
+  it('só para iniciante com 5 ou 6 dias; nunca bloqueia (só texto)', () => {
+    expect(avisoMetaAlta('iniciante', 6)).toMatch(/3 a 4 dias/);
+    expect(avisoMetaAlta('iniciante', 5)).toMatch(/3 a 4 dias/);
+    for (const m of [2, 3, 4]) expect(avisoMetaAlta('iniciante', m)).toBeNull();
+    for (const n of ['intermediario', 'avancado'] as const)
+      for (const m of [2, 3, 4, 5, 6]) expect(avisoMetaAlta(n, m)).toBeNull();
   });
 });

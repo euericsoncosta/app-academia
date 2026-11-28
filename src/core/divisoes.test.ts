@@ -1,6 +1,7 @@
 /** Bloco 2e: divisões à escolha, volume semanal, variação por ciclo e rotação. */
 import { describe, expect, it } from 'vitest';
 import {
+  ajustarVolume,
   DIVISOES_POR_META,
   divisaoEfetiva,
   divisaoRecomendada,
@@ -91,7 +92,7 @@ describe('treinos válidos em todas as combinações meta × divisão × nível 
           }
           // o teto de volume vale com qualquer equipamento (o ajuste roda depois da adaptação)
           const v = volumeSemanal(p.dias, meta, grupoDe);
-          for (const g of GRUPOS) expect(v[g]).toBeLessThanOrEqual(faixaVolume(nivel, g)[1]);
+          for (const g of GRUPOS) expect(v[g]).toBeLessThanOrEqual(faixaVolume(nivel, g, meta)[1]);
           n++;
         }
     expect(n).toBe(3 * COMBOS.length * 32);
@@ -104,16 +105,19 @@ describe('volume semanal equivalente', () => {
       for (const { meta, tipo } of COMBOS) {
         const v = volumeSemanal(gerar(nivel, meta, tipo).dias, meta, grupoDe);
         for (const g of GRUPOS) {
-          const [min, max] = faixaVolume(nivel, g);
+          const [min, max] = faixaVolume(nivel, g, meta);
           expect(v[g], `${nivel} meta ${meta} ${tipo} ${g}`).toBeGreaterThanOrEqual(min);
           expect(v[g], `${nivel} meta ${meta} ${tipo} ${g}`).toBeLessThanOrEqual(max);
         }
       }
   });
   it('faixas conservadoras: iniciante com teto menor', () => {
-    expect(faixaVolume('iniciante', 'peito')).toEqual([3, 10]);
-    expect(faixaVolume('intermediario', 'peito')).toEqual([3, 14]);
-    expect(faixaVolume('avancado', 'peito')).toEqual([3, 18]);
+    // meta ≥ 3: piso 6 / 8 / 10; meta 2: piso 3; tetos 10 / 14 / 18
+    expect(faixaVolume('iniciante', 'peito', 3)).toEqual([6, 10]);
+    expect(faixaVolume('intermediario', 'peito', 4)).toEqual([8, 14]);
+    expect(faixaVolume('avancado', 'peito', 6)).toEqual([10, 18]);
+    for (const n of NIVEIS) expect(faixaVolume(n, 'costas', 2)[0]).toBe(3);
+    expect(faixaVolume('avancado', 'biceps', 3)).toEqual([0, 12]);
     expect(faixaVolume('iniciante', 'biceps')[1]).toBeLessThan(
       faixaVolume('avancado', 'biceps')[1],
     );
@@ -330,5 +334,84 @@ describe('mudar nível, meta ou divisão', () => {
       variacao: 0,
       cicloDesde: 99,
     });
+  });
+});
+
+describe('piso de volume (sentido inverso do ajuste)', () => {
+  const ex = (id: string) => exercicio(id)!;
+  const dia = (titulo: string, itens: [string, number][]) => ({
+    titulo,
+    foco: '',
+    chamada: '',
+    itens: itens.map(([exercicioId, series]) => ({
+      exercicioId,
+      series,
+      reps: [10, 12] as [number, number],
+      descansoSeg: 60,
+    })),
+  });
+  const vol = (dias: Parameters<typeof volumeSemanal>[0], meta: number) =>
+    volumeSemanal(dias, meta, grupoDe);
+
+  it('primeiro sobe séries (até 4 por exercício), sem adicionar exercício se isso bastar', () => {
+    // posterior: 1 exercício de 2 séries, 3 treinos, meta 3 → 2/semana; piso do iniciante = 6
+    const dias = [
+      dia('A', [['mesa-flexora', 2]]),
+      dia('B', [['supino-maquina', 3]]),
+      dia('C', [['puxada-frontal', 3]]),
+    ];
+    const r = ajustarVolume(dias, 3, 'iniciante', exercicios);
+    const posterior = r[0]!.itens.filter((i) => ex(i.exercicioId).grupo === 'posterior');
+    expect(posterior[0]).toMatchObject({ exercicioId: 'mesa-flexora', series: 4 });
+    expect(vol(r, 3).posterior).toBeGreaterThanOrEqual(6);
+    expect(posterior.length).toBe(2); // 4 séries não bastam (4/sem): entra um acessório
+    expect(ehPrincipal(ex(posterior[1]!.exercicioId))).toBe(false);
+    expect(posterior[1]!.exercicioId).toBe('cadeira-flexora'); // mesmo grupo, nível ≤ iniciante
+  });
+
+  it('o acessório entra num dia que já treina o grupo (não cria grupo em treino seguido)', () => {
+    const dias = [
+      dia('A', [['mesa-flexora', 2]]),
+      dia('B', [['supino-maquina', 4]]),
+      dia('C', [['puxada-frontal', 4]]),
+    ];
+    const r = ajustarVolume(dias, 3, 'iniciante', exercicios);
+    expect(r[1]!.itens.every((i) => ex(i.exercicioId).grupo === 'peito')).toBe(true);
+    expect(r[2]!.itens.every((i) => ex(i.exercicioId).grupo === 'costas')).toBe(true);
+  });
+
+  it('respeita o equipamento: sem máquinas, o acessório de posterior não é de máquina', () => {
+    const soHalteres = {
+      maquinas: false,
+      polia: false,
+      halteres: true,
+      barra: false,
+      barraFixa: false,
+    };
+    const dias = [
+      dia('A', [['stiff', 2]]),
+      dia('B', [['supino-reto-halteres', 4]]),
+      dia('C', [['remada-curvada-halteres', 4]]),
+    ];
+    const r = ajustarVolume(dias, 3, 'avancado', exercicios, soHalteres);
+    for (const d of r)
+      for (const i of d.itens) expect(disponivel(ex(i.exercicioId), soHalteres)).toBe(true);
+  });
+
+  it('nunca passa do teto ao subir', () => {
+    for (const nivel of NIVEIS)
+      for (const { meta, tipo } of COMBOS)
+        for (const equip of todasCombinacoesDeEquipamento()) {
+          const v = vol(gerar(nivel, meta, tipo, 0, equip).dias, meta);
+          for (const g of GRUPOS) expect(v[g]).toBeLessThanOrEqual(faixaVolume(nivel, g, meta)[1]);
+        }
+  });
+
+  it('usuário existente (iniciante, ABC, meta 3): mesma divisão e id, posterior sobe ao piso de 6', () => {
+    const p = gerar('iniciante', 3, 'abc');
+    expect(p.id).toBe('iniciante-abc');
+    const c = p.dias[2]!.itens.map((i) => `${i.exercicioId}×${i.series}`);
+    expect(c).toContain('mesa-flexora×4');
+    expect(vol(p.dias, 3).posterior).toBeGreaterThanOrEqual(6);
   });
 });

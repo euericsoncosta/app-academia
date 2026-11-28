@@ -4,12 +4,8 @@ import { ProvedorApp } from './estado';
 import { useApp } from './contexto';
 import { NavInferior } from './components/NavInferior';
 import { AvisoAtualizacao } from './components/AvisoAtualizacao';
-import { Onboarding } from './telas/Onboarding';
 import { Inicio } from './telas/Inicio';
 import { Treinos } from './telas/Treinos';
-import { Previa } from './telas/Previa';
-import { Player } from './telas/Player';
-import { Fim } from './telas/Fim';
 // Telas de consulta carregadas sob demanda (ficam no precache do PWA, funcionam offline).
 const Exercicios = lazy(() =>
   import('./telas/Exercicios').then((m) => ({ default: m.Exercicios })),
@@ -17,6 +13,13 @@ const Exercicios = lazy(() =>
 const ExercicioDetalhe = lazy(() =>
   import('./telas/Exercicios').then((m) => ({ default: m.ExercicioDetalhe })),
 );
+// Onboarding (1º uso), prévia, player e fim também sob demanda: fora do chunk principal.
+const Onboarding = lazy(() =>
+  import('./telas/Onboarding').then((m) => ({ default: m.Onboarding })),
+);
+const Previa = lazy(() => import('./telas/Previa').then((m) => ({ default: m.Previa })));
+const Player = lazy(() => import('./telas/Player').then((m) => ({ default: m.Player })));
+const Fim = lazy(() => import('./telas/Fim').then((m) => ({ default: m.Fim })));
 const Historico = lazy(() => import('./telas/Historico').then((m) => ({ default: m.Historico })));
 const HistoricoDetalhe = lazy(() =>
   import('./telas/Historico').then((m) => ({ default: m.HistoricoDetalhe })),
@@ -56,12 +59,40 @@ function Rotas() {
   return (
     <>
       <Routes>
-        <Route path="/onboarding" element={<Onboarding />} />
+        <Route
+          path="/onboarding"
+          element={
+            <Suspense fallback={null}>
+              <Onboarding />
+            </Suspense>
+          }
+        />
         <Route path="/" element={<Inicio />} />
         <Route path="/treinos" element={<Treinos />} />
-        <Route path="/treino/:dia" element={<Previa />} />
-        <Route path="/player" element={<Player />} />
-        <Route path="/fim/:id" element={<Fim />} />
+        <Route
+          path="/treino/:dia"
+          element={
+            <Suspense fallback={null}>
+              <Previa />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/player"
+          element={
+            <Suspense fallback={null}>
+              <Player />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/fim/:id"
+          element={
+            <Suspense fallback={null}>
+              <Fim />
+            </Suspense>
+          }
+        />
         <Route
           path="/historico"
           element={

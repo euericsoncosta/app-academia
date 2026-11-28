@@ -72,18 +72,25 @@ export interface Exercicio {
   /** Precisa de QUALQUER um destes; vazio = peso corporal (sempre disponível). */
   requer: Equipamento[];
   padrao: PadraoMovimento;
-  instrucoes: string[];
-  dica: string;
   /** Músculos principais (os mesmos que a animação destaca). */
   musculos: Musculo[];
   /** Músculos que ajudam/estabilizam. */
   auxiliares: Musculo[];
+  /** Chave da ilustração. Na Fase 1 é o próprio grupo muscular. */
+  ilustracao: string;
+}
+
+/**
+ * Textos longos do exercício (src/data/exercicios-textos.json, carregado só pelas telas que os
+ * mostram: prévia, player e biblioteca), fora do chunk principal.
+ */
+export interface TextosExercicio {
+  instrucoes: string[];
+  dica: string;
   /** Como respirar, em uma frase. */
   respiracao: string;
   /** Três erros comuns, em frases curtas. */
   erros: string[];
-  /** Chave da ilustração. Na Fase 1 é o próprio grupo muscular. */
-  ilustracao: string;
 }
 
 export interface ItemTreino {

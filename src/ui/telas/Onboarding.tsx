@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { divisaoEfetiva, type Nivel, type TipoDivisao } from '../../core';
+import { avisoMetaAlta, divisaoEfetiva, type Nivel, type TipoDivisao } from '../../core';
 import { useApp } from '../contexto';
 import { Bigorna } from '../svg/Bigorna';
 import { EscolhaDivisao } from '../components/EscolhaDivisao';
@@ -152,6 +152,11 @@ export function Onboarding() {
               </button>
             ))}
           </div>
+          {avisoMetaAlta(nivel, meta) && (
+            <p className="aviso-discreto" role="note" data-aviso-meta-alta>
+              {avisoMetaAlta(nivel, meta)}
+            </p>
+          )}
           <h2 id="t-divisao-onb" className="h3">
             Sua divisão
           </h2>

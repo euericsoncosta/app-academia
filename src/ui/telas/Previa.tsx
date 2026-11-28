@@ -11,6 +11,7 @@ import { temAnimacao } from '../../data/animacoes/ids';
 import { IconeVoltar } from '../svg/Icones';
 import { Dialogo } from '../components/Dialogo';
 import { repo } from '../../storage';
+import { textosDe } from '../../data/textos';
 
 export function Previa() {
   const { dia: diaParam } = useParams();
@@ -98,11 +99,11 @@ export function Previa() {
               <details>
                 <summary>Como fazer</summary>
                 <ol>
-                  {ex.instrucoes.map((t) => (
+                  {textosDe(ex.id).instrucoes.map((t) => (
                     <li key={t}>{t}</li>
                   ))}
                 </ol>
-                <p className="dica">{ex.dica}</p>
+                <p className="dica">{textosDe(ex.id).dica}</p>
               </details>
             </li>
           );

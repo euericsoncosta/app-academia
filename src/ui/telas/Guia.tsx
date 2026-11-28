@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { guia } from '../../data';
+import { guia } from '../../data/guia';
 import { useApp } from '../contexto';
 
 /** "Leitor atento": a seção precisa ficar visível na tela por este tempo, sem sair. */

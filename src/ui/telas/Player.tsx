@@ -21,6 +21,7 @@ import {
 } from '../../core';
 import { exercicio, exercicios, passoAquecimento, programaDaSessao } from '../../data';
 import { repo } from '../../storage';
+import { textosDe } from '../../data/textos';
 import { criarTelaLigada, som, vibracao, voz } from '../../platform';
 import { useApp } from '../contexto';
 import { kg, mmss, numero } from '../formato';
@@ -602,11 +603,11 @@ export function Player() {
             <details className="card">
               <summary>Como fazer</summary>
               <ol>
-                {ex.instrucoes.map((t) => (
+                {textosDe(ex.id).instrucoes.map((t) => (
                   <li key={t}>{t}</li>
                 ))}
               </ol>
-              <p className="dica">{ex.dica}</p>
+              <p className="dica">{textosDe(ex.id).dica}</p>
             </details>
           )}
 

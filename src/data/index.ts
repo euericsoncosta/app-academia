@@ -21,7 +21,6 @@ import exerciciosJson from './exercicios.json';
 import divisoesJson from './divisoes.json';
 import catalogoJson from './divisoes-catalogo.json';
 import aquecimentoJson from './aquecimento.json';
-import guiaJson from './guia.json';
 
 export const exercicios = exerciciosJson as Exercicio[];
 const porId = new Map(exercicios.map((e) => [e.id, e]));
@@ -226,12 +225,3 @@ export function faixasPorNivel(exercicioId: string, tipoPreferido: TipoDivisao):
     return { nivel, faixa: [a, b] as Faixa, origem: 'grupo' as const };
   });
 }
-
-export interface SecaoGuia {
-  id: string;
-  titulo: string;
-  paragrafos: string[];
-  lista?: string[];
-  destaque?: string;
-}
-export const guia = guiaJson as { aviso: string; secoes: SecaoGuia[] };
