@@ -4,3 +4,4 @@ export * from './treino';
 export * from './progresso';
 export * from './player';
 export * from './backup';
+export * from './lembreteBackup';

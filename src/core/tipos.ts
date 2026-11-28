@@ -78,6 +78,10 @@ export interface Config {
   voz: boolean;
   /** Segundos somados (ou subtraídos) a todo descanso. */
   ajusteDescanso: number;
+  /** Timestamp do último backup exportado (null = nunca). */
+  ultimoBackup: number | null;
+  /** Lembrete de backup dispensado até este timestamp. */
+  lembreteBackupAdiadoAte: number | null;
 }
 
 export const VERSAO_SCHEMA = 1;
@@ -91,4 +95,6 @@ export const CONFIG_PADRAO: Config = {
   vibracao: true,
   voz: false,
   ajusteDescanso: 0,
+  ultimoBackup: null,
+  lembreteBackupAdiadoAte: null,
 };

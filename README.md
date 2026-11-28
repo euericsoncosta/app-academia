@@ -16,20 +16,30 @@ npm install
 npm run dev          # http://localhost:5173/app-academia/
 ```
 
-| Comando | O que faz |
-| --- | --- |
-| `npm run dev` | servidor de desenvolvimento (sem service worker) |
-| `npm run build` | build de produção em `dist/` (gera o service worker) |
-| `npm run preview` | serve o `dist/` para testar PWA/offline |
-| `npm run check` | `tsc` (app, core e node) + ESLint + checagem de cores + testes |
-| `npm test` | testes do core e do storage (Vitest) |
-| `npm run icons` | regenera os ícones PNG do PWA (precisa de Playwright/Chromium) |
-| `npm run format` | Prettier |
+| Comando           | O que faz                                                      |
+| ----------------- | -------------------------------------------------------------- |
+| `npm run dev`     | servidor de desenvolvimento (sem service worker)               |
+| `npm run build`   | build de produção em `dist/` (gera o service worker)           |
+| `npm run preview` | serve o `dist/` para testar PWA/offline                        |
+| `npm run check`   | `tsc` (app, core e node) + ESLint + checagem de cores + testes |
+| `npm test`        | testes do core e do storage (Vitest)                           |
+| `npm run icons`   | regenera os ícones PNG do PWA (precisa de Playwright/Chromium) |
+| `npm run format`  | Prettier                                                       |
 
 ## Deploy
 
-O workflow `.github/workflows/deploy.yml` roda `npm run check`, faz o build e publica no GitHub Pages
-a cada push em `main` (ou na branch de desenvolvimento configurada).
+O workflow `.github/workflows/deploy.yml` tem dois jobs:
+
+- **verificar**: `tsc --noEmit`, ESLint, Vitest e checagem de cores. Roda em PRs para `main` e em push na `main`.
+- **deploy** (`needs: verificar`): build e publicação no GitHub Pages, só em push na `main` (ou manualmente
+  via _Run workflow_). Se a verificação falhar, nada é publicado.
+
+## Atualizações do app
+
+O service worker usa `registerType: "prompt"`: uma versão nova fica em espera e o app mostra
+"Nova versão disponível" com o botão ATUALIZAR. O aviso nunca aparece durante um treino ativo; ele
+espera o treino terminar. O app procura versão nova ao voltar ao primeiro plano e a cada 30 minutos.
+A versão (package.json + hash do commit) aparece no rodapé do Perfil.
 
 Configuração única no GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 

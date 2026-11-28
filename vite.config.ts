@@ -18,16 +18,33 @@ function themeTokens(): Plugin {
   };
 }
 
+import { execSync } from 'node:child_process';
 import pkg from './package.json' with { type: 'json' };
+
+/** Hash curto do commit: GITHUB_SHA no CI, git local, ou "dev". */
+function commitCurto(): string {
+  if (process.env.GITHUB_SHA) return process.env.GITHUB_SHA.slice(0, 7);
+  try {
+    return execSync('git rev-parse --short=7 HEAD', { stdio: ['ignore', 'pipe', 'ignore'] })
+      .toString()
+      .trim();
+  } catch {
+    return 'dev';
+  }
+}
 
 export default defineConfig({
   base: BASE,
-  define: { __APP_VERSION__: JSON.stringify(pkg.version) },
+  define: {
+    __APP_VERSION__: JSON.stringify(pkg.version),
+    __APP_COMMIT__: JSON.stringify(commitCurto()),
+  },
   plugins: [
     react(),
     themeTokens(),
     VitePWA({
-      registerType: 'autoUpdate',
+      // O SW novo espera; o app mostra "Nova versão disponível" (fora de treino ativo).
+      registerType: 'prompt',
       injectRegister: false,
       includeAssets: ['icons/*.png', 'icons/*.svg'],
       manifest: {
