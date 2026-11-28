@@ -12,6 +12,23 @@ export type GrupoMuscular =
   | 'panturrilha'
   | 'abdomen';
 
+/** Músculos citados na biblioteca (os principais coincidem com os destacados na animação). */
+export type Musculo =
+  | 'peitoral'
+  | 'deltoide'
+  | 'triceps'
+  | 'dorsal'
+  | 'trapezio'
+  | 'biceps'
+  | 'antebraco'
+  | 'quadriceps'
+  | 'posterior'
+  | 'gluteos'
+  | 'adutores'
+  | 'panturrilha'
+  | 'abdomen'
+  | 'lombar';
+
 /** Categorias de equipamento que o usuário marca como disponíveis no Perfil. */
 export type Equipamento = 'maquinas' | 'polia' | 'halteres' | 'barra' | 'barraFixa';
 
@@ -36,6 +53,14 @@ export interface Exercicio {
   requer: Equipamento[];
   instrucoes: string[];
   dica: string;
+  /** Músculos principais (os mesmos que a animação destaca). */
+  musculos: Musculo[];
+  /** Músculos que ajudam/estabilizam. */
+  auxiliares: Musculo[];
+  /** Como respirar, em uma frase. */
+  respiracao: string;
+  /** Três erros comuns, em frases curtas. */
+  erros: string[];
   /** Chave da ilustração. Na Fase 1 é o próprio grupo muscular. */
   ilustracao: string;
 }

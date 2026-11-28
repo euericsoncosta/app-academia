@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   aquecimentoAtivo,
   EQUIPAMENTOS,
@@ -268,6 +268,18 @@ export function Perfil() {
             ))}
           </div>
         </div>
+      </section>
+
+      <section className="card pilha" aria-labelledby="t-seguranca">
+        <h2 className="h3" id="t-seguranca">
+          Segurança
+        </h2>
+        <p className="muted pequeno">
+          Aquecimento, respiração, descanso, como progredir e sinais para parar.
+        </p>
+        <Link to="/guia" className="btn btn--largo">
+          Guia de segurança
+        </Link>
       </section>
 
       <section className="card pilha" aria-labelledby="t-dados">

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { tipoDivisao, type Nivel } from '../../core';
 import { modelos } from '../../data';
 import { useApp } from '../contexto';
@@ -19,16 +19,50 @@ const NIVEIS: { id: Nivel; nome: string; desc: string }[] = [
   { id: 'avancado', nome: 'Avançado', desc: 'Treino há mais de 2 anos e conheço bem a técnica.' },
 ];
 
+/** Rascunho do onboarding na memória: abrir o guia de segurança e voltar não perde as escolhas. */
+interface Rascunho {
+  passo: number;
+  nivel?: Nivel;
+  meta?: number;
+  ciente: boolean;
+}
+const rascunho: Rascunho = { passo: 0, ciente: false };
+/** Chamadas só em handlers de evento, nunca durante a renderização. */
+function guardar(r: Partial<Rascunho>) {
+  Object.assign(rascunho, r);
+}
+function zerarRascunho() {
+  for (const k of Object.keys(rascunho) as (keyof Rascunho)[]) delete rascunho[k];
+  Object.assign(rascunho, { passo: 0, ciente: false });
+}
+
 export function Onboarding() {
   const { config, salvarConfig } = useApp();
   const nav = useNavigate();
-  const [passo, setPasso] = useState(0);
-  const [nivel, setNivel] = useState<Nivel>(config.nivel);
-  const [meta, setMeta] = useState(config.metaSemanal);
-  const [ciente, setCiente] = useState(false);
+  const [passo, setPassoLocal] = useState(rascunho.passo);
+  const [nivel, setNivelLocal] = useState<Nivel>(rascunho.nivel ?? config.nivel);
+  const [meta, setMetaLocal] = useState(rascunho.meta ?? config.metaSemanal);
+  const [ciente, setCienteLocal] = useState(rascunho.ciente);
+  const setPasso = (v: number) => {
+    guardar({ passo: v });
+    setPassoLocal(v);
+  };
+  const setNivel = (v: Nivel) => {
+    guardar({ nivel: v });
+    setNivelLocal(v);
+  };
+  const setMeta = (v: number) => {
+    guardar({ meta: v });
+    setMetaLocal(v);
+  };
+  const setCiente = (v: boolean) => {
+    guardar({ ciente: v });
+    setCienteLocal(v);
+  };
 
   async function concluir() {
     await salvarConfig({ nivel, metaSemanal: meta, onboardingConcluido: true });
+    zerarRascunho();
     nav('/', { replace: true });
   }
 
@@ -110,6 +144,10 @@ export function Onboarding() {
               <strong>Aviso de saúde.</strong> O FORJA não substitui avaliação médica ou de um
               profissional de educação física. Pare imediatamente se sentir dor aguda, tontura,
               falta de ar ou mal-estar.
+            </p>
+            <p>
+              <Link to="/guia">Leia o guia de segurança</Link>: aquecimento, respiração, descanso e
+              sinais para parar.
             </p>
           </div>
           <label className="check">

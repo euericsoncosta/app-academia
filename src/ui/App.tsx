@@ -12,6 +12,8 @@ import { Player } from './telas/Player';
 import { Fim } from './telas/Fim';
 import { Historico, HistoricoDetalhe } from './telas/Historico';
 import { Perfil } from './telas/Perfil';
+import { Exercicios, ExercicioDetalhe } from './telas/Exercicios';
+import { Guia } from './telas/Guia';
 
 const LabAnimacoes = lazy(() => import('./telas/LabAnimacoes'));
 
@@ -31,11 +33,12 @@ function Rotas() {
   }, [carregado, sessaoAtiva, config.onboardingConcluido, loc.pathname, nav]);
 
   if (!carregado) return null;
-  const ehLab = loc.pathname.startsWith('/lab');
-  if (!config.onboardingConcluido && loc.pathname !== '/onboarding' && !ehLab) {
+  // O lab e o guia de segurança abrem mesmo antes do onboarding (o guia tem link na 1ª tela).
+  const livre = loc.pathname.startsWith('/lab') || loc.pathname === '/guia';
+  if (!config.onboardingConcluido && loc.pathname !== '/onboarding' && !livre) {
     return <Navigate to="/onboarding" replace />;
   }
-  const mostrarNav = !SEM_NAV.some((p) => loc.pathname.startsWith(p));
+  const mostrarNav = config.onboardingConcluido && !SEM_NAV.some((p) => loc.pathname.startsWith(p));
 
   return (
     <>
@@ -49,6 +52,9 @@ function Rotas() {
         <Route path="/historico" element={<Historico />} />
         <Route path="/historico/:id" element={<HistoricoDetalhe />} />
         <Route path="/perfil" element={<Perfil />} />
+        <Route path="/exercicios" element={<Exercicios />} />
+        <Route path="/exercicios/:id" element={<ExercicioDetalhe />} />
+        <Route path="/guia" element={<Guia />} />
         <Route
           path="/lab/animacoes"
           element={

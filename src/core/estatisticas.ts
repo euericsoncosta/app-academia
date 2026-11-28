@@ -120,9 +120,7 @@ export function evolucaoExercicio(
     .map((s) => {
       const ss = doEx.filter((x) => x.sessaoId === s.id);
       // Histórico estável: usa o mínimo GRAVADO na série; `minimoReps` só vale para séries sem faixa.
-      const validas = ss
-        .filter((x) => x.reps >= (x.repsMin ?? minimoReps))
-        .map((x) => x.cargaKg);
+      const validas = ss.filter((x) => x.reps >= (x.repsMin ?? minimoReps)).map((x) => x.cargaKg);
       return {
         sessaoId: s.id,
         inicio: s.inicio,

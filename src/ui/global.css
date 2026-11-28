@@ -268,7 +268,7 @@ p {
   padding: 0;
   max-width: var(--max-width);
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
 }
 .nav a {
   height: var(--nav-height);
@@ -817,4 +817,50 @@ dialog::backdrop {
   border-radius: var(--radius-card);
   padding: 0 var(--sp-3);
   font: inherit;
+}
+
+/* Biblioteca de exercícios */
+.busca {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 48px;
+  padding: 0 var(--sp-3);
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  color: var(--color-text-muted);
+}
+.busca:focus-within {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+.busca__campo {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  background: transparent;
+  border: 0;
+  color: var(--color-text);
+  font: inherit;
+}
+.busca__campo:focus {
+  outline: none;
+}
+.texto-lista {
+  margin: 0;
+  padding-left: var(--sp-5);
+  display: grid;
+  gap: var(--sp-2);
+}
+.detalhe-ex__fig {
+  display: flex;
+  justify-content: center;
+}
+.tabela tr[aria-current='true'] td {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+.tabela .selo {
+  margin-left: var(--sp-2);
 }
