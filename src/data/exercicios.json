@@ -1,0 +1,251 @@
+[
+  {
+    "id": "supino-maquina",
+    "nome": "Supino na máquina",
+    "grupo": "peito",
+    "nivel": "iniciante",
+    "equipamento": "Máquina de supino sentado",
+    "instrucoes": [
+      "Ajuste o banco para as pegadas ficarem na linha do meio do peito.",
+      "Costas e cabeça apoiadas, pés firmes no chão.",
+      "Empurre à frente soltando o ar, sem travar os cotovelos.",
+      "Volte devagar, em 2 a 3 segundos."
+    ],
+    "dica": "Ombros encaixados para trás e para baixo durante todo o movimento.",
+    "ilustracao": "peito"
+  },
+  {
+    "id": "voador-peck-deck",
+    "nome": "Voador (peck deck)",
+    "grupo": "peito",
+    "nivel": "iniciante",
+    "equipamento": "Máquina voador",
+    "instrucoes": [
+      "Ajuste o banco para os braços ficarem na altura dos ombros.",
+      "Cotovelos levemente flexionados, costas apoiadas.",
+      "Feche os braços à frente do peito de forma controlada.",
+      "Abra devagar até sentir um alongamento leve, sem passar da linha do corpo."
+    ],
+    "dica": "Pense em abraçar uma árvore, não em bater as mãos.",
+    "ilustracao": "peito"
+  },
+  {
+    "id": "desenvolvimento-maquina",
+    "nome": "Desenvolvimento na máquina",
+    "grupo": "ombros",
+    "nivel": "iniciante",
+    "equipamento": "Máquina de desenvolvimento",
+    "instrucoes": [
+      "Ajuste o banco para as pegadas ficarem na altura dos ombros.",
+      "Costas apoiadas e abdômen firme.",
+      "Empurre para cima sem travar os cotovelos.",
+      "Desça com controle até a altura das orelhas."
+    ],
+    "dica": "Não arqueie a lombar para empurrar mais peso.",
+    "ilustracao": "ombros"
+  },
+  {
+    "id": "elevacao-lateral-maquina",
+    "nome": "Elevação lateral na máquina",
+    "grupo": "ombros",
+    "nivel": "iniciante",
+    "equipamento": "Máquina de elevação lateral",
+    "instrucoes": [
+      "Sente com o peito apoiado e os braços nas almofadas.",
+      "Eleve os braços para os lados até a linha dos ombros.",
+      "Desça devagar, sem deixar o peso bater."
+    ],
+    "dica": "Carga leve. Ombro não é lugar de ego.",
+    "ilustracao": "ombros"
+  },
+  {
+    "id": "triceps-polia-corda",
+    "nome": "Tríceps na polia com corda",
+    "grupo": "triceps",
+    "nivel": "iniciante",
+    "equipamento": "Polia alta com corda",
+    "instrucoes": [
+      "Em pé, pés na largura do quadril, joelhos levemente flexionados.",
+      "Cotovelos colados ao corpo.",
+      "Estenda os braços para baixo, abrindo a corda no final.",
+      "Volte até os antebraços passarem um pouco da horizontal."
+    ],
+    "dica": "Só o antebraço se move. Cotovelo parado.",
+    "ilustracao": "triceps"
+  },
+  {
+    "id": "puxada-frontal",
+    "nome": "Puxada frontal",
+    "grupo": "costas",
+    "nivel": "iniciante",
+    "equipamento": "Pulley alto (puxador)",
+    "instrucoes": [
+      "Ajuste o apoio das coxas e segure a barra um pouco além da largura dos ombros.",
+      "Tronco levemente inclinado para trás, peito aberto.",
+      "Puxe a barra até a altura do queixo levando os cotovelos para baixo.",
+      "Suba devagar até estender os braços."
+    ],
+    "dica": "Nunca puxe a barra atrás da nuca.",
+    "ilustracao": "costas"
+  },
+  {
+    "id": "remada-sentada-maquina",
+    "nome": "Remada sentada na máquina",
+    "grupo": "costas",
+    "nivel": "iniciante",
+    "equipamento": "Máquina de remada com apoio no peito",
+    "instrucoes": [
+      "Ajuste o banco para as pegadas ficarem na altura do peito.",
+      "Peito apoiado na almofada.",
+      "Puxe levando os cotovelos para trás e aproximando as escápulas.",
+      "Estenda os braços devagar."
+    ],
+    "dica": "Puxe com as costas, não com o pescoço: ombros longe das orelhas.",
+    "ilustracao": "costas"
+  },
+  {
+    "id": "remada-baixa-polia",
+    "nome": "Remada baixa na polia",
+    "grupo": "costas",
+    "nivel": "iniciante",
+    "equipamento": "Polia baixa com triângulo",
+    "instrucoes": [
+      "Sente com os pés apoiados e joelhos levemente flexionados.",
+      "Coluna neutra, tronco parado.",
+      "Puxe o triângulo até o abdômen.",
+      "Volte devagar sem curvar as costas."
+    ],
+    "dica": "O tronco não balança. Se balançar, reduza a carga.",
+    "ilustracao": "costas"
+  },
+  {
+    "id": "rosca-biceps-maquina",
+    "nome": "Rosca bíceps na máquina",
+    "grupo": "biceps",
+    "nivel": "iniciante",
+    "equipamento": "Máquina de rosca (banco Scott)",
+    "instrucoes": [
+      "Ajuste o banco para os cotovelos ficarem alinhados ao eixo da máquina.",
+      "Braços apoiados na almofada.",
+      "Flexione os cotovelos trazendo as pegadas em direção aos ombros.",
+      "Desça devagar, sem estender de forma brusca."
+    ],
+    "dica": "A descida controlada vale tanto quanto a subida.",
+    "ilustracao": "biceps"
+  },
+  {
+    "id": "rosca-polia-baixa",
+    "nome": "Rosca na polia baixa",
+    "grupo": "biceps",
+    "nivel": "iniciante",
+    "equipamento": "Polia baixa com barra reta",
+    "instrucoes": [
+      "Em pé, de frente para a polia, cotovelos ao lado do corpo.",
+      "Flexione os cotovelos sem mover os ombros.",
+      "Desça devagar até quase estender."
+    ],
+    "dica": "Sem impulso com o quadril.",
+    "ilustracao": "biceps"
+  },
+  {
+    "id": "leg-press-45",
+    "nome": "Leg press 45°",
+    "grupo": "quadriceps",
+    "nivel": "iniciante",
+    "equipamento": "Leg press 45°",
+    "instrucoes": [
+      "Costas e quadril bem apoiados no encosto.",
+      "Pés na largura dos ombros, no meio da plataforma.",
+      "Destrave e desça até os joelhos formarem cerca de 90°.",
+      "Empurre sem travar os joelhos no final."
+    ],
+    "dica": "Se o quadril desgruda do banco, você desceu demais.",
+    "ilustracao": "quadriceps"
+  },
+  {
+    "id": "cadeira-extensora",
+    "nome": "Cadeira extensora",
+    "grupo": "quadriceps",
+    "nivel": "iniciante",
+    "equipamento": "Cadeira extensora",
+    "instrucoes": [
+      "Ajuste o encosto para o joelho ficar alinhado ao eixo da máquina.",
+      "Rolo apoiado logo acima do tornozelo.",
+      "Estenda as pernas e segure um instante no alto.",
+      "Desça devagar."
+    ],
+    "dica": "Segure nas pegadas laterais para manter o quadril no banco.",
+    "ilustracao": "quadriceps"
+  },
+  {
+    "id": "mesa-flexora",
+    "nome": "Mesa flexora",
+    "grupo": "posterior",
+    "nivel": "iniciante",
+    "equipamento": "Mesa flexora",
+    "instrucoes": [
+      "Deite de bruços com o joelho logo após a borda do banco.",
+      "Rolo apoiado acima do calcanhar.",
+      "Flexione os joelhos trazendo o rolo em direção ao glúteo.",
+      "Desça devagar até quase estender."
+    ],
+    "dica": "Quadril colado no banco do início ao fim.",
+    "ilustracao": "posterior"
+  },
+  {
+    "id": "cadeira-abdutora",
+    "nome": "Cadeira abdutora",
+    "grupo": "gluteos",
+    "nivel": "iniciante",
+    "equipamento": "Cadeira abdutora",
+    "instrucoes": [
+      "Sente com as costas apoiadas e as almofadas por fora dos joelhos.",
+      "Abra as pernas de forma controlada.",
+      "Volte devagar sem deixar as placas baterem."
+    ],
+    "dica": "Movimento curto e controlado rende mais que amplitude com tranco.",
+    "ilustracao": "gluteos"
+  },
+  {
+    "id": "panturrilha-sentado",
+    "nome": "Panturrilha sentado",
+    "grupo": "panturrilha",
+    "nivel": "iniciante",
+    "equipamento": "Máquina de panturrilha sentado",
+    "instrucoes": [
+      "Ponta dos pés na plataforma e almofada sobre as coxas.",
+      "Desça os calcanhares até alongar.",
+      "Suba o máximo que conseguir e segure um instante."
+    ],
+    "dica": "Amplitude completa. Sem quicar embaixo.",
+    "ilustracao": "panturrilha"
+  },
+  {
+    "id": "cadeira-adutora",
+    "nome": "Cadeira adutora",
+    "grupo": "gluteos",
+    "nivel": "iniciante",
+    "equipamento": "Cadeira adutora",
+    "instrucoes": [
+      "Sente com as costas apoiadas e as almofadas por dentro dos joelhos.",
+      "Feche as pernas de forma controlada.",
+      "Abra devagar até um alongamento confortável."
+    ],
+    "dica": "Comece com a abertura menor e aumente aos poucos.",
+    "ilustracao": "gluteos"
+  },
+  {
+    "id": "abdominal-maquina",
+    "nome": "Abdominal na máquina",
+    "grupo": "abdomen",
+    "nivel": "iniciante",
+    "equipamento": "Máquina de abdominal",
+    "instrucoes": [
+      "Ajuste o banco e segure as pegadas.",
+      "Enrole o tronco para a frente soltando o ar.",
+      "Volte devagar sem soltar a tensão."
+    ],
+    "dica": "Quem trabalha é o abdômen, não os braços.",
+    "ilustracao": "abdomen"
+  }
+]

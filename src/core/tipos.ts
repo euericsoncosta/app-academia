@@ -1,0 +1,94 @@
+export type Nivel = 'iniciante' | 'intermediario' | 'avancado';
+
+export type GrupoMuscular =
+  | 'peito'
+  | 'costas'
+  | 'ombros'
+  | 'biceps'
+  | 'triceps'
+  | 'quadriceps'
+  | 'posterior'
+  | 'gluteos'
+  | 'panturrilha'
+  | 'abdomen';
+
+export interface Exercicio {
+  id: string;
+  nome: string;
+  grupo: GrupoMuscular;
+  nivel: Nivel;
+  equipamento: string;
+  instrucoes: string[];
+  dica: string;
+  /** Chave da ilustração. Na Fase 1 é o próprio grupo muscular. */
+  ilustracao: string;
+}
+
+export interface ItemTreino {
+  exercicioId: string;
+  series: number;
+  /** Repetições alvo: número fixo ou faixa [mín, máx]. */
+  reps?: number | [number, number];
+  /** Exercícios por tempo (prancha etc.). */
+  tempoSeg?: number;
+  descansoSeg: number;
+}
+
+export interface DiaPrograma {
+  titulo: string;
+  foco: string;
+  /** Frase curta para a tela inicial, ex.: "Hoje é dia de perna." */
+  chamada: string;
+  itens: ItemTreino[];
+}
+
+export interface Programa {
+  id: string;
+  nome: string;
+  nivel: Nivel;
+  diasPorSemana: number;
+  dias: DiaPrograma[];
+}
+
+export interface Sessao {
+  id: string;
+  programaId: string;
+  /** Índice do dia dentro do programa. */
+  dia: number;
+  inicio: number;
+  fim: number;
+  duracaoSeg: number;
+}
+
+export interface SerieRegistrada {
+  sessaoId: string;
+  exercicioId: string;
+  numero: number;
+  reps: number;
+  cargaKg: number;
+}
+
+export interface Config {
+  versao: number;
+  onboardingConcluido: boolean;
+  nivel: Nivel;
+  metaSemanal: number;
+  som: boolean;
+  vibracao: boolean;
+  voz: boolean;
+  /** Segundos somados (ou subtraídos) a todo descanso. */
+  ajusteDescanso: number;
+}
+
+export const VERSAO_SCHEMA = 1;
+
+export const CONFIG_PADRAO: Config = {
+  versao: VERSAO_SCHEMA,
+  onboardingConcluido: false,
+  nivel: 'iniciante',
+  metaSemanal: 3,
+  som: true,
+  vibracao: true,
+  voz: false,
+  ajusteDescanso: 0,
+};

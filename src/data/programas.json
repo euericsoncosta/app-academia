@@ -1,0 +1,121 @@
+[
+  {
+    "id": "iniciante-abc",
+    "nome": "Iniciante ABC",
+    "nivel": "iniciante",
+    "diasPorSemana": 3,
+    "dias": [
+      {
+        "titulo": "Treino A",
+        "foco": "Peito, ombros e tríceps",
+        "chamada": "Hoje é dia de peito e ombro.",
+        "itens": [
+          {
+            "exercicioId": "supino-maquina",
+            "series": 3,
+            "reps": [10, 12],
+            "descansoSeg": 90
+          },
+          {
+            "exercicioId": "voador-peck-deck",
+            "series": 3,
+            "reps": [10, 12],
+            "descansoSeg": 60
+          },
+          {
+            "exercicioId": "desenvolvimento-maquina",
+            "series": 3,
+            "reps": [10, 12],
+            "descansoSeg": 90
+          },
+          {
+            "exercicioId": "elevacao-lateral-maquina",
+            "series": 3,
+            "reps": [10, 12],
+            "descansoSeg": 60
+          },
+          {
+            "exercicioId": "triceps-polia-corda",
+            "series": 3,
+            "reps": [10, 12],
+            "descansoSeg": 60
+          }
+        ]
+      },
+      {
+        "titulo": "Treino B",
+        "foco": "Costas e bíceps",
+        "chamada": "Hoje é dia de costas.",
+        "itens": [
+          {
+            "exercicioId": "puxada-frontal",
+            "series": 3,
+            "reps": [10, 12],
+            "descansoSeg": 90
+          },
+          {
+            "exercicioId": "remada-sentada-maquina",
+            "series": 3,
+            "reps": [10, 12],
+            "descansoSeg": 90
+          },
+          {
+            "exercicioId": "remada-baixa-polia",
+            "series": 3,
+            "reps": [10, 12],
+            "descansoSeg": 60
+          },
+          {
+            "exercicioId": "rosca-biceps-maquina",
+            "series": 3,
+            "reps": [10, 12],
+            "descansoSeg": 60
+          },
+          {
+            "exercicioId": "rosca-polia-baixa",
+            "series": 3,
+            "reps": [10, 12],
+            "descansoSeg": 60
+          }
+        ]
+      },
+      {
+        "titulo": "Treino C",
+        "foco": "Pernas e glúteos",
+        "chamada": "Hoje é dia de perna.",
+        "itens": [
+          {
+            "exercicioId": "leg-press-45",
+            "series": 3,
+            "reps": [10, 12],
+            "descansoSeg": 90
+          },
+          {
+            "exercicioId": "cadeira-extensora",
+            "series": 3,
+            "reps": [10, 12],
+            "descansoSeg": 60
+          },
+          {
+            "exercicioId": "mesa-flexora",
+            "series": 3,
+            "reps": [10, 12],
+            "descansoSeg": 60
+          },
+          {
+            "exercicioId": "cadeira-abdutora",
+            "series": 3,
+            "reps": [10, 12],
+            "descansoSeg": 60
+          },
+          {
+            "exercicioId": "panturrilha-sentado",
+            "series": 3,
+            "reps": [10, 12],
+            "descansoSeg": 60
+          }
+        ]
+      }
+    ]
+  }
+]
