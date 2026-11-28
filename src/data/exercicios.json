@@ -12,7 +12,8 @@
       "Volte devagar, em 2 a 3 segundos."
     ],
     "dica": "Ombros encaixados para trás e para baixo durante todo o movimento.",
-    "ilustracao": "peito"
+    "ilustracao": "peito",
+    "requer": ["maquinas"]
   },
   {
     "id": "voador-peck-deck",
@@ -27,7 +28,8 @@
       "Abra devagar até sentir um alongamento leve, sem passar da linha do corpo."
     ],
     "dica": "Pense em abraçar uma árvore, não em bater as mãos.",
-    "ilustracao": "peito"
+    "ilustracao": "peito",
+    "requer": ["maquinas"]
   },
   {
     "id": "desenvolvimento-maquina",
@@ -42,7 +44,8 @@
       "Desça com controle até as mãos voltarem à altura dos ombros."
     ],
     "dica": "Não arqueie a lombar para empurrar mais peso.",
-    "ilustracao": "ombros"
+    "ilustracao": "ombros",
+    "requer": ["maquinas"]
   },
   {
     "id": "elevacao-lateral-maquina",
@@ -56,7 +59,8 @@
       "Desça devagar, sem deixar o peso bater."
     ],
     "dica": "Carga leve. Ombro não é lugar de ego.",
-    "ilustracao": "ombros"
+    "ilustracao": "ombros",
+    "requer": ["maquinas"]
   },
   {
     "id": "triceps-polia-corda",
@@ -71,7 +75,8 @@
       "Volte até os antebraços passarem um pouco da horizontal."
     ],
     "dica": "Só o antebraço se move. Cotovelo parado.",
-    "ilustracao": "triceps"
+    "ilustracao": "triceps",
+    "requer": ["polia"]
   },
   {
     "id": "puxada-frontal",
@@ -86,7 +91,8 @@
       "Suba devagar até estender os braços."
     ],
     "dica": "Nunca puxe a barra atrás da nuca.",
-    "ilustracao": "costas"
+    "ilustracao": "costas",
+    "requer": ["polia"]
   },
   {
     "id": "remada-sentada-maquina",
@@ -101,7 +107,8 @@
       "Estenda os braços devagar."
     ],
     "dica": "Puxe com as costas, não com o pescoço: ombros longe das orelhas.",
-    "ilustracao": "costas"
+    "ilustracao": "costas",
+    "requer": ["maquinas"]
   },
   {
     "id": "remada-baixa-polia",
@@ -116,7 +123,8 @@
       "Volte devagar sem curvar as costas."
     ],
     "dica": "O tronco não balança. Se balançar, reduza a carga.",
-    "ilustracao": "costas"
+    "ilustracao": "costas",
+    "requer": ["polia"]
   },
   {
     "id": "rosca-biceps-maquina",
@@ -131,7 +139,8 @@
       "Desça devagar, sem estender de forma brusca."
     ],
     "dica": "A descida controlada vale tanto quanto a subida.",
-    "ilustracao": "biceps"
+    "ilustracao": "biceps",
+    "requer": ["maquinas"]
   },
   {
     "id": "rosca-polia-baixa",
@@ -145,7 +154,8 @@
       "Desça devagar até quase estender."
     ],
     "dica": "Sem impulso com o quadril.",
-    "ilustracao": "biceps"
+    "ilustracao": "biceps",
+    "requer": ["polia"]
   },
   {
     "id": "leg-press-45",
@@ -160,7 +170,8 @@
       "Empurre a plataforma sem travar os joelhos no final."
     ],
     "dica": "Se o quadril desgruda do banco, você desceu demais.",
-    "ilustracao": "quadriceps"
+    "ilustracao": "quadriceps",
+    "requer": ["maquinas"]
   },
   {
     "id": "cadeira-extensora",
@@ -175,7 +186,8 @@
       "Desça devagar."
     ],
     "dica": "Segure nas pegadas laterais para manter o quadril no banco.",
-    "ilustracao": "quadriceps"
+    "ilustracao": "quadriceps",
+    "requer": ["maquinas"]
   },
   {
     "id": "mesa-flexora",
@@ -190,7 +202,8 @@
       "Desça devagar até quase estender."
     ],
     "dica": "Quadril colado no banco do início ao fim.",
-    "ilustracao": "posterior"
+    "ilustracao": "posterior",
+    "requer": ["maquinas"]
   },
   {
     "id": "cadeira-abdutora",
@@ -204,7 +217,8 @@
       "Volte devagar sem deixar as placas baterem."
     ],
     "dica": "Movimento curto e controlado rende mais que amplitude com tranco.",
-    "ilustracao": "gluteos"
+    "ilustracao": "gluteos",
+    "requer": ["maquinas"]
   },
   {
     "id": "panturrilha-sentado",
@@ -218,7 +232,8 @@
       "Suba o máximo que conseguir e segure um instante."
     ],
     "dica": "Amplitude completa. Sem quicar embaixo.",
-    "ilustracao": "panturrilha"
+    "ilustracao": "panturrilha",
+    "requer": ["maquinas"]
   },
   {
     "id": "cadeira-adutora",
@@ -232,7 +247,8 @@
       "Abra devagar até um alongamento confortável."
     ],
     "dica": "Comece com a abertura menor e aumente aos poucos.",
-    "ilustracao": "gluteos"
+    "ilustracao": "gluteos",
+    "requer": ["maquinas"]
   },
   {
     "id": "abdominal-maquina",
@@ -246,6 +262,259 @@
       "Volte devagar sem soltar a tensão."
     ],
     "dica": "Quem trabalha é o abdômen, não os braços.",
+    "ilustracao": "abdomen",
+    "requer": ["maquinas"]
+  },
+  {
+    "id": "supino-reto-halteres",
+    "nome": "Supino reto com halteres",
+    "grupo": "peito",
+    "nivel": "intermediario",
+    "equipamento": "Banco reto e halteres",
+    "requer": ["halteres"],
+    "instrucoes": [
+      "Deite no banco com os pés firmes no chão e os halteres na altura do peito.",
+      "Escápulas encaixadas para trás e para baixo.",
+      "Empurre os halteres para cima até quase estender os cotovelos.",
+      "Desça devagar até os halteres voltarem perto do peito."
+    ],
+    "dica": "Comece leve: os halteres exigem mais equilíbrio que a máquina.",
+    "ilustracao": "peito"
+  },
+  {
+    "id": "supino-reto-barra",
+    "nome": "Supino reto com barra",
+    "grupo": "peito",
+    "nivel": "intermediario",
+    "equipamento": "Banco reto com suporte e barra",
+    "requer": ["barra"],
+    "instrucoes": [
+      "Deite com os olhos logo abaixo da barra e os pés firmes no chão.",
+      "Pegada um pouco mais larga que os ombros, escápulas encaixadas.",
+      "Desça a barra com controle até perto do peito.",
+      "Empurre de volta sem travar os cotovelos."
+    ],
+    "dica": "Use as travas de segurança do suporte e peça ajuda em cargas altas.",
+    "ilustracao": "peito"
+  },
+  {
+    "id": "flexao-de-bracos",
+    "nome": "Flexão de braços",
+    "grupo": "peito",
+    "nivel": "iniciante",
+    "equipamento": "Peso corporal",
+    "requer": [],
+    "instrucoes": [
+      "Mãos no chão um pouco além da largura dos ombros, corpo em linha reta.",
+      "Abdômen e glúteos firmes durante todo o movimento.",
+      "Desça o peito em direção ao chão dobrando os cotovelos.",
+      "Empurre o chão até estender os braços sem travar."
+    ],
+    "dica": "Se estiver difícil, apoie os joelhos no chão ou as mãos num banco.",
+    "ilustracao": "peito"
+  },
+  {
+    "id": "remada-curvada-halteres",
+    "nome": "Remada curvada com halteres",
+    "grupo": "costas",
+    "nivel": "intermediario",
+    "equipamento": "Halteres",
+    "requer": ["halteres"],
+    "instrucoes": [
+      "Em pé, joelhos levemente flexionados, incline o tronco à frente pelo quadril.",
+      "Coluna neutra e olhar à frente do corpo, sem arredondar as costas.",
+      "Puxe os halteres em direção ao quadril levando os cotovelos para trás.",
+      "Desça devagar até estender os braços."
+    ],
+    "dica": "O tronco fica parado: quem se move são os braços.",
+    "ilustracao": "costas"
+  },
+  {
+    "id": "remada-curvada-barra",
+    "nome": "Remada curvada com barra",
+    "grupo": "costas",
+    "nivel": "intermediario",
+    "equipamento": "Barra",
+    "requer": ["barra"],
+    "instrucoes": [
+      "Em pé, joelhos levemente flexionados, incline o tronco à frente pelo quadril.",
+      "Coluna neutra durante toda a série.",
+      "Puxe a barra em direção à parte baixa do abdômen.",
+      "Desça devagar até estender os braços."
+    ],
+    "dica": "Se a lombar cansar antes das costas, reduza a carga.",
+    "ilustracao": "costas"
+  },
+  {
+    "id": "barra-fixa",
+    "nome": "Barra fixa",
+    "grupo": "costas",
+    "nivel": "avancado",
+    "equipamento": "Barra fixa",
+    "requer": ["barraFixa"],
+    "instrucoes": [
+      "Segure a barra com as mãos um pouco além da largura dos ombros.",
+      "Comece pendurado com os braços quase estendidos.",
+      "Puxe o corpo levando os cotovelos para baixo até o queixo chegar perto da barra.",
+      "Desça devagar, sem soltar o corpo de uma vez."
+    ],
+    "dica": "Sem balançar o corpo. Se ainda não conseguir, use a puxada frontal.",
+    "ilustracao": "costas"
+  },
+  {
+    "id": "desenvolvimento-halteres",
+    "nome": "Desenvolvimento com halteres",
+    "grupo": "ombros",
+    "nivel": "intermediario",
+    "equipamento": "Banco com encosto e halteres",
+    "requer": ["halteres"],
+    "instrucoes": [
+      "Sente com as costas apoiadas e os halteres na altura dos ombros.",
+      "Abdômen firme, sem arquear a lombar.",
+      "Empurre os halteres para cima sem travar os cotovelos.",
+      "Desça com controle até a altura dos ombros."
+    ],
+    "dica": "Prefira a pegada neutra (palmas uma de frente para a outra) se o ombro incomodar.",
+    "ilustracao": "ombros"
+  },
+  {
+    "id": "elevacao-lateral-halteres",
+    "nome": "Elevação lateral com halteres",
+    "grupo": "ombros",
+    "nivel": "intermediario",
+    "equipamento": "Halteres",
+    "requer": ["halteres"],
+    "instrucoes": [
+      "Em pé, halteres ao lado do corpo e cotovelos levemente flexionados.",
+      "Eleve os braços pelos lados até a linha dos ombros.",
+      "Desça devagar, sem deixar os halteres caírem."
+    ],
+    "dica": "Carga leve e movimento limpo rendem mais que impulso.",
+    "ilustracao": "ombros"
+  },
+  {
+    "id": "rosca-halteres",
+    "nome": "Rosca com halteres",
+    "grupo": "biceps",
+    "nivel": "intermediario",
+    "equipamento": "Halteres",
+    "requer": ["halteres"],
+    "instrucoes": [
+      "Em pé, cotovelos ao lado do corpo e palmas para a frente.",
+      "Flexione os cotovelos trazendo os halteres em direção aos ombros.",
+      "Desça devagar até quase estender."
+    ],
+    "dica": "Os cotovelos ficam parados, sem jogar o corpo para trás.",
+    "ilustracao": "biceps"
+  },
+  {
+    "id": "rosca-direta-barra",
+    "nome": "Rosca direta com barra",
+    "grupo": "biceps",
+    "nivel": "intermediario",
+    "equipamento": "Barra",
+    "requer": ["barra"],
+    "instrucoes": [
+      "Em pé, pegada na largura dos ombros e cotovelos ao lado do corpo.",
+      "Flexione os cotovelos sem mover os ombros.",
+      "Desça devagar até quase estender."
+    ],
+    "dica": "Sem impulso com o quadril. Se precisar balançar, a carga está alta.",
+    "ilustracao": "biceps"
+  },
+  {
+    "id": "triceps-frances-halter",
+    "nome": "Tríceps francês com halter",
+    "grupo": "triceps",
+    "nivel": "intermediario",
+    "equipamento": "Banco e halter",
+    "requer": ["halteres"],
+    "instrucoes": [
+      "Sente com as costas retas e segure um halter com as duas mãos acima da cabeça.",
+      "Mantenha os cotovelos apontando para cima, perto da cabeça.",
+      "Desça o halter atrás da cabeça dobrando os cotovelos.",
+      "Estenda os braços de volta sem travar."
+    ],
+    "dica": "Desça só até onde o ombro fica confortável.",
+    "ilustracao": "triceps"
+  },
+  {
+    "id": "agachamento-goblet",
+    "nome": "Agachamento goblet",
+    "grupo": "quadriceps",
+    "nivel": "intermediario",
+    "equipamento": "Halter",
+    "requer": ["halteres"],
+    "instrucoes": [
+      "Em pé, pés na largura dos ombros, segurando um halter junto ao peito.",
+      "Desça levando o quadril para trás e para baixo, joelhos na direção dos pés.",
+      "Coluna neutra e calcanhares no chão.",
+      "Suba empurrando o chão até ficar em pé."
+    ],
+    "dica": "Desça só até onde consegue manter a coluna neutra e os calcanhares no chão.",
+    "ilustracao": "quadriceps"
+  },
+  {
+    "id": "stiff",
+    "nome": "Stiff (levantamento romeno)",
+    "grupo": "posterior",
+    "nivel": "intermediario",
+    "equipamento": "Halteres ou barra",
+    "requer": ["halteres", "barra"],
+    "instrucoes": [
+      "Em pé, joelhos levemente flexionados, peso junto às coxas.",
+      "Incline o tronco à frente levando o quadril para trás, com a coluna neutra.",
+      "Desça o peso rente às pernas até sentir alongar atrás das coxas.",
+      "Suba contraindo os glúteos, sem arredondar as costas."
+    ],
+    "dica": "O movimento vem do quadril. Se a lombar arredondar, você desceu demais.",
+    "ilustracao": "posterior"
+  },
+  {
+    "id": "elevacao-pelvica",
+    "nome": "Elevação pélvica",
+    "grupo": "gluteos",
+    "nivel": "iniciante",
+    "equipamento": "Peso corporal",
+    "requer": [],
+    "instrucoes": [
+      "Deite de costas, joelhos flexionados e pés firmes no chão.",
+      "Braços ao lado do corpo.",
+      "Suba o quadril contraindo os glúteos até alinhar coxas e tronco.",
+      "Desça devagar sem relaxar no chão."
+    ],
+    "dica": "Não arqueie a lombar no alto: quem sobe o quadril são os glúteos.",
+    "ilustracao": "gluteos"
+  },
+  {
+    "id": "panturrilha-em-pe",
+    "nome": "Panturrilha em pé no degrau",
+    "grupo": "panturrilha",
+    "nivel": "iniciante",
+    "equipamento": "Degrau (peso corporal)",
+    "requer": [],
+    "instrucoes": [
+      "Apoie a ponta dos pés na borda de um degrau e segure num apoio.",
+      "Desça os calcanhares até alongar.",
+      "Suba o máximo que conseguir e segure um instante."
+    ],
+    "dica": "Amplitude completa e sem quicar embaixo.",
+    "ilustracao": "panturrilha"
+  },
+  {
+    "id": "abdominal-solo",
+    "nome": "Abdominal no solo",
+    "grupo": "abdomen",
+    "nivel": "iniciante",
+    "equipamento": "Peso corporal",
+    "requer": [],
+    "instrucoes": [
+      "Deite de costas com os joelhos flexionados e os pés no chão.",
+      "Cruze os braços sobre o peito.",
+      "Enrole o tronco tirando as escápulas do chão, soltando o ar.",
+      "Volte devagar sem relaxar totalmente."
+    ],
+    "dica": "O queixo fica afastado do peito: não puxe o pescoço.",
     "ilustracao": "abdomen"
   }
 ]

@@ -1,0 +1,31 @@
+{
+  "id": "remada-curvada-barra",
+  "descricao": "Remada curvada com barra: em pé com o tronco inclinado pelo quadril e a coluna neutra, puxa o peso em direção ao quadril levando os cotovelos para trás e desce até estender os braços.",
+  "musculos": ["dorsal", "biceps"],
+  "equipamento": [
+    { "peca": "pegada", "segue": "maoProx", "params": { "tipo": 10 }, "ancora": { "ao": 3 } }
+  ],
+  "poses": [
+    {
+      "raiz": [80, 74.8],
+      "tronco": -45,
+      "cabeca": 0,
+      "bracoProx": { "ombro": 151.42, "cotovelo": -37.5, "punho": 21.08 },
+      "bracoDist": { "ombro": 151.42, "cotovelo": -37.5, "punho": 21.08 },
+      "pernaProx": { "quadril": 115, "joelho": 25, "tornozelo": -95 },
+      "pernaDist": { "quadril": 115, "joelho": 25, "tornozelo": -95 }
+    },
+    {
+      "raiz": [80, 74.8],
+      "tronco": -45,
+      "cabeca": 0,
+      "bracoProx": { "ombro": -153.69, "cotovelo": -96.87, "punho": 5.56 },
+      "bracoDist": { "ombro": -153.69, "cotovelo": -96.87, "punho": 5.56 },
+      "pernaProx": { "quadril": 115, "joelho": 25, "tornozelo": -95 },
+      "pernaDist": { "quadril": 115, "joelho": 25, "tornozelo": -95 }
+    }
+  ],
+  "trilhos": ["maoProx", "maoDist"],
+  "setaLado": 1,
+  "tempos": { "concentrica": 1.2, "pausaFim": 0.3, "excentrica": 2, "pausaInicio": 0.5 }
+}

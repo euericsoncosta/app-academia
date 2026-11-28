@@ -1,0 +1,45 @@
+{
+  "id": "agachamento-goblet",
+  "enquadramento": [-20, -24, 280, 210],
+  "descricao": "Agachamento goblet: em pé segurando o halter junto ao peito, desce levando o quadril para trás e para baixo com os calcanhares no chão e a coluna neutra, e sobe empurrando o chão.",
+  "musculos": ["quadriceps", "gluteos"],
+  "equipamento": [
+    { "peca": "pegada", "segue": "maoProx", "params": { "tipo": 11 }, "ancora": { "ao": 3 } }
+  ],
+  "poses": [
+    {
+      "raiz": [99.93, 72.05],
+      "tronco": -88,
+      "cabeca": 0,
+      "bracoProx": { "ombro": 150, "cotovelo": -150, "punho": 0 },
+      "bracoDist": { "ombro": 150, "cotovelo": -150, "punho": 0 },
+      "pernaProx": { "quadril": 176, "joelho": 4, "tornozelo": -92 },
+      "pernaDist": { "quadril": 176, "joelho": 4, "tornozelo": -92 }
+    },
+    {
+      "raiz": [79.15, 83.56],
+      "tronco": -70,
+      "cabeca": 0,
+      "bracoProx": { "ombro": 150, "cotovelo": -150, "punho": 0 },
+      "bracoDist": { "ombro": 150, "cotovelo": -150, "punho": 0 },
+      "pernaProx": { "quadril": 119, "joelho": 52, "tornozelo": -101 },
+      "pernaDist": { "quadril": 119, "joelho": 52, "tornozelo": -101 }
+    },
+    {
+      "raiz": [71.03, 110.89],
+      "tronco": -52,
+      "cabeca": 0,
+      "bracoProx": { "ombro": 150, "cotovelo": -150, "punho": 0 },
+      "bracoDist": { "ombro": 150, "cotovelo": -150, "punho": 0 },
+      "pernaProx": { "quadril": 62, "joelho": 100, "tornozelo": -110 },
+      "pernaDist": { "quadril": 62, "joelho": 100, "tornozelo": -110 }
+    }
+  ],
+  "trilhos": ["peProx", "peDist"],
+  "troncoInclina": {
+    "maxGraus": 40,
+    "justificativa": "No agachamento o tronco inclina à frente pelo quadril (cerca de 36°) para manter o equilíbrio sobre os pés; a coluna permanece neutra."
+  },
+  "setaLado": 1,
+  "tempos": { "concentrica": 1.2, "pausaFim": 0.3, "excentrica": 2, "pausaInicio": 0.5 }
+}

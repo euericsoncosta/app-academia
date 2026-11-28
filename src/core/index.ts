@@ -5,3 +5,4 @@ export * from './progresso';
 export * from './player';
 export * from './backup';
 export * from './lembreteBackup';
+export * from './divisao';

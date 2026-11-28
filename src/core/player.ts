@@ -24,6 +24,8 @@ export interface EstadoPlayer {
   ajusteDescanso: number;
   registradas: SerieRegistrada[];
   fim: number | null;
+  /** Fim do cronômetro de um item por tempo (aquecimento), por timestamp. */
+  cronometroFim?: number | null;
 }
 
 export type EventoPlayer =
@@ -32,6 +34,8 @@ export type EventoPlayer =
   | { tipo: 'PULAR_DESCANSO' }
   | { tipo: 'TICK'; agora: number }
   | { tipo: 'PULAR_EXERCICIO'; agora: number }
+  | { tipo: 'TROCAR_EXERCICIO'; exercicioId: string }
+  | { tipo: 'INICIAR_CRONOMETRO'; agora: number }
   | { tipo: 'FINALIZAR'; agora: number };
 
 export interface ParamsInicio {
@@ -66,6 +70,14 @@ export function itemAtual(e: EstadoPlayer): ItemTreino | undefined {
   return e.itens[e.exIdx];
 }
 
+/** Segundos restantes do cronômetro de um item por tempo (aquecimento). */
+export function segundosCronometro(e: EstadoPlayer, agora: number): number {
+  const item = e.itens[e.exIdx];
+  if (!item?.tempoSeg) return 0;
+  if (!e.cronometroFim) return item.tempoSeg;
+  return Math.max(0, Math.ceil((e.cronometroFim - agora) / 1000));
+}
+
 export function segundosRestantes(e: EstadoPlayer, agora: number): number {
   if (e.fase !== 'descanso' || e.descansoFim === null) return 0;
   return Math.max(0, Math.ceil((e.descansoFim - agora) / 1000));
@@ -83,6 +95,19 @@ function proximaPosicao(e: EstadoPlayer): { exIdx: number; serie: number } | nul
   return null;
 }
 
+/** Avança para o próximo item sem registrar série nem descanso (aquecimento concluído). */
+function avancarSemRegistro(e: EstadoPlayer, agora: number): EstadoPlayer {
+  if (e.exIdx + 1 >= e.itens.length) return finalizar(e, agora);
+  return {
+    ...e,
+    exIdx: e.exIdx + 1,
+    serie: 1,
+    fase: 'exercicio',
+    descansoFim: null,
+    cronometroFim: null,
+  };
+}
+
 export function reduzirPlayer(e: EstadoPlayer, ev: EventoPlayer): EstadoPlayer {
   if (e.fase === 'fim') return e;
   switch (ev.tipo) {
@@ -90,6 +115,7 @@ export function reduzirPlayer(e: EstadoPlayer, ev: EventoPlayer): EstadoPlayer {
       if (e.fase !== 'exercicio') return e;
       const item = e.itens[e.exIdx];
       if (!item) return finalizar(e, ev.agora);
+      if (item.aquecimento) return avancarSemRegistro(e, ev.agora);
       const registro: SerieRegistrada = {
         sessaoId: e.sessaoId,
         exercicioId: item.exercicioId,
@@ -125,18 +151,40 @@ export function reduzirPlayer(e: EstadoPlayer, ev: EventoPlayer): EstadoPlayer {
       if (e.fase === 'descanso' && e.descansoFim !== null && ev.agora >= e.descansoFim) {
         return { ...e, fase: 'exercicio', descansoFim: null };
       }
+      if (e.fase === 'exercicio' && e.cronometroFim && ev.agora >= e.cronometroFim) {
+        return avancarSemRegistro(e, ev.agora);
+      }
       return e;
+    case 'INICIAR_CRONOMETRO': {
+      const item = e.itens[e.exIdx];
+      if (e.fase !== 'exercicio' || !item?.tempoSeg || e.cronometroFim) return e;
+      return { ...e, cronometroFim: ev.agora + item.tempoSeg * 1000 };
+    }
+    case 'TROCAR_EXERCICIO': {
+      const item = e.itens[e.exIdx];
+      if (
+        e.fase !== 'exercicio' ||
+        !item ||
+        item.aquecimento ||
+        item.exercicioId === ev.exercicioId
+      )
+        return e;
+      const itens = e.itens.map((it, i) =>
+        i === e.exIdx ? { ...it, exercicioId: ev.exercicioId } : it,
+      );
+      return { ...e, itens };
+    }
     case 'PULAR_EXERCICIO': {
-      if (e.exIdx + 1 >= e.itens.length) return finalizar(e, ev.agora);
-      return { ...e, exIdx: e.exIdx + 1, serie: 1, fase: 'exercicio', descansoFim: null };
+      return avancarSemRegistro(e, ev.agora);
     }
     case 'FINALIZAR':
       return finalizar(e, ev.agora);
   }
 }
 
+/** Séries de força do treino (o aquecimento não conta). */
 export function totalSeries(e: EstadoPlayer): number {
-  return e.itens.reduce((a, i) => a + i.series, 0);
+  return e.itens.reduce((a, i) => a + (i.aquecimento ? 0 : i.series), 0);
 }
 
 export function duracaoSeg(e: EstadoPlayer): number {

@@ -12,12 +12,28 @@ export type GrupoMuscular =
   | 'panturrilha'
   | 'abdomen';
 
+/** Categorias de equipamento que o usuário marca como disponíveis no Perfil. */
+export type Equipamento = 'maquinas' | 'polia' | 'halteres' | 'barra' | 'barraFixa';
+
+export const EQUIPAMENTOS: readonly Equipamento[] = [
+  'maquinas',
+  'polia',
+  'halteres',
+  'barra',
+  'barraFixa',
+];
+
+export type EquipamentoDisponivel = Record<Equipamento, boolean>;
+
 export interface Exercicio {
   id: string;
   nome: string;
   grupo: GrupoMuscular;
   nivel: Nivel;
+  /** Descrição livre do aparelho (texto exibido). */
   equipamento: string;
+  /** Precisa de QUALQUER um destes; vazio = peso corporal (sempre disponível). */
+  requer: Equipamento[];
   instrucoes: string[];
   dica: string;
   /** Chave da ilustração. Na Fase 1 é o próprio grupo muscular. */
@@ -32,6 +48,8 @@ export interface ItemTreino {
   /** Exercícios por tempo (prancha etc.). */
   tempoSeg?: number;
   descansoSeg: number;
+  /** Item de aquecimento: cronometrado, fora das séries e do volume. */
+  aquecimento?: boolean;
 }
 
 export interface DiaPrograma {
@@ -82,6 +100,9 @@ export interface Config {
   ultimoBackup: number | null;
   /** Lembrete de backup dispensado até este timestamp. */
   lembreteBackupAdiadoAte: number | null;
+  equipamentos: EquipamentoDisponivel;
+  /** Incluir aquecimento antes do primeiro exercício de força. */
+  aquecimento: boolean;
 }
 
 export const VERSAO_SCHEMA = 1;
@@ -97,4 +118,6 @@ export const CONFIG_PADRAO: Config = {
   ajusteDescanso: 0,
   ultimoBackup: null,
   lembreteBackupAdiadoAte: null,
+  equipamentos: { maquinas: true, polia: true, halteres: true, barra: true, barraFixa: true },
+  aquecimento: false,
 };

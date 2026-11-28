@@ -47,8 +47,8 @@
     {
       "peca": "estofado",
       "pontos": [
-        [56.7, 121.9],
-        [47, 52.6]
+        [56.69, 121.91],
+        [46.95, 52.59]
       ],
       "params": { "l": 9 }
     },
@@ -67,27 +67,27 @@
       "raiz": [70, 116],
       "tronco": -98,
       "cabeca": 0,
-      "bracoProx": { "ombro": 177.5, "cotovelo": -115.8, "punho": 28.3 },
-      "bracoDist": { "ombro": 177.5, "cotovelo": -115.8, "punho": 28.3 },
-      "pernaProx": { "quadril": 99, "joelho": 78, "tornozelo": -79 },
-      "pernaDist": { "quadril": 99, "joelho": 78, "tornozelo": -79 }
+      "bracoProx": { "ombro": 177.46, "cotovelo": -115.8, "punho": 28.34 },
+      "bracoDist": { "ombro": 177.46, "cotovelo": -115.8, "punho": 28.34 },
+      "pernaProx": { "quadril": 99, "joelho": 78.01, "tornozelo": -79.01 },
+      "pernaDist": { "quadril": 99, "joelho": 78.01, "tornozelo": -79.01 }
     },
     {
       "raiz": [70, 116],
       "tronco": -98,
       "cabeca": 0,
-      "bracoProx": { "ombro": 122.7, "cotovelo": -22.7, "punho": -4 },
-      "bracoDist": { "ombro": 122.7, "cotovelo": -22.7, "punho": -4 },
-      "pernaProx": { "quadril": 99, "joelho": 78, "tornozelo": -79 },
-      "pernaDist": { "quadril": 99, "joelho": 78, "tornozelo": -79 }
+      "bracoProx": { "ombro": 122.71, "cotovelo": -22.68, "punho": -4.03 },
+      "bracoDist": { "ombro": 122.71, "cotovelo": -22.68, "punho": -4.03 },
+      "pernaProx": { "quadril": 99, "joelho": 78.01, "tornozelo": -79.01 },
+      "pernaDist": { "quadril": 99, "joelho": 78.01, "tornozelo": -79.01 }
     }
   ],
   "trilhos": ["maoProx", "maoDist"],
   "colisores": [
     {
       "nome": "encosto",
-      "a": [62.3, 129.2],
-      "b": [49.5, 38.1],
+      "a": [62.26, 129.21],
+      "b": [49.46, 38.1],
       "ladoProibido": -1,
       "pontos": ["quadril", "ombro", "cabeca", "maoProx", "maoDist"]
     },

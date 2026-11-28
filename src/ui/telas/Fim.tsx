@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { volumeTotalKg, type SerieRegistrada, type Sessao } from '../../core';
-import { programas } from '../../data';
+import { programaDaSessao } from '../../data';
 import { repo } from '../../storage';
 import { Bigorna } from '../svg/Bigorna';
 import { duracaoHumana, numero } from '../formato';
@@ -13,9 +13,7 @@ export function Fim() {
     void repo.obterSessao(id).then(setDados);
   }, [id]);
 
-  const dia = dados
-    ? programas.find((p) => p.id === dados.sessao.programaId)?.dias[dados.sessao.dia]
-    : undefined;
+  const dia = dados ? programaDaSessao(dados.sessao.programaId)?.dias[dados.sessao.dia] : undefined;
 
   return (
     <main className="tela tela--cheia centro" style={{ justifyContent: 'center' }}>

@@ -8,7 +8,7 @@ import {
   volumeTotalKg,
 } from './treino';
 import type { Programa, Sessao, SerieRegistrada } from './tipos';
-import { exercicios, programas } from '../data';
+import { exercicios, modelos } from '../data';
 
 const prog: Programa = {
   id: 'p',
@@ -93,14 +93,16 @@ describe('pré-preenchimento', () => {
 });
 
 describe('dados JSON', () => {
-  it('todo exercício referenciado existe e ids são únicos', () => {
+  it('todo exercício referenciado nas divisões existe e ids são únicos', () => {
     const ids = new Set(exercicios.map((e) => e.id));
     expect(ids.size).toBe(exercicios.length);
-    for (const p of programas)
-      for (const d of p.dias) for (const i of d.itens) expect(ids.has(i.exercicioId)).toBe(true);
+    for (const nivel of Object.values(modelos))
+      for (const modelo of Object.values(nivel))
+        for (const d of modelo.dias)
+          for (const i of d.itens) expect(ids.has(i.exercicioId)).toBe(true);
   });
-  it('programa iniciante ABC: 3 dias × 5 exercícios, 3 séries, 10-12, 60-90s', () => {
-    const p = programas.find((x) => x.id === 'iniciante-abc')!;
+  it('Iniciante ABC: 3 dias × 5 exercícios, 3 séries, 10-12, 60-90s (inalterado)', () => {
+    const p = modelos.iniciante.abc;
     expect(p.dias).toHaveLength(3);
     for (const d of p.dias) {
       expect(d.itens).toHaveLength(5);

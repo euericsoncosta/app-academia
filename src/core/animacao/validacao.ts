@@ -1,5 +1,5 @@
 import { COMPRIMENTOS, LIMITES, PALCO } from './rig';
-import { distancia, pontosDaPose, posicaoEfetor } from './cinematica';
+import { distancia, normalizar, pontosDaPose, posicaoEfetor } from './cinematica';
 import { poseNoProgresso } from './interpolacao';
 import type { AnimacaoExercicio, Pose, PontoRig, Vec, Vista } from './tipos';
 
@@ -55,9 +55,11 @@ export function verificarAnimacao(anim: AnimacaoExercicio, amostras = 80): strin
     erros.add('trilhos só valem na vista lateral sem projeção');
   if (anim.colunaMovel && !anim.colunaMovel.justificativa.trim())
     erros.add('colunaMovel exige justificativa');
-  const maxTronco = anim.colunaMovel?.maxGraus ?? 5;
+  if (anim.troncoInclina && !anim.troncoInclina.justificativa.trim())
+    erros.add('troncoInclina exige justificativa');
+  const maxTronco = anim.colunaMovel?.maxGraus ?? anim.troncoInclina?.maxGraus ?? 5;
   for (const p of anim.poses) {
-    if (Math.abs(p.tronco - ini.tronco) > maxTronco)
+    if (Math.abs(normalizar(p.tronco - ini.tronco)) > maxTronco)
       erros.add(`coluna: tronco varia mais de ${maxTronco}° entre as poses`);
     if (Math.abs(p.cabeca) > 15) erros.add('coluna: cabeça fora do neutro (±15°)');
   }

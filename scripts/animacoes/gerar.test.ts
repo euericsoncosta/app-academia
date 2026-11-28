@@ -24,7 +24,8 @@ import {
 } from '../../src/core/animacao';
 
 const r1 = (x: number) => Math.round(x * 10) / 10;
-const rv = (v: Vec): Vec => [r1(v[0]), r1(v[1])];
+const r2 = (x: number) => Math.round(x * 100) / 100;
+const rv = (v: Vec): Vec => [r2(v[0]), r2(v[1])];
 const TEMPOS = { concentrica: 1.2, pausaFim: 0.3, excentrica: 2, pausaInicio: 0.5 };
 const PISO = 164;
 
@@ -41,7 +42,7 @@ function ik(
     const [a1, a2] = ik2(base, a.alvo, l1, l2, s);
     const meio = normalizar(a2 - a1);
     if (flexNeg ? meio <= 0 : meio >= 0)
-      return [r1(normalizar(a1 - tronco)), r1(meio), r1(normalizar(a.abs - a2))];
+      return [r2(normalizar(a1 - tronco)), r2(meio), r2(normalizar(a.abs - a2))];
   }
   throw new Error('sem solução');
 }
@@ -1123,6 +1124,464 @@ it('gera 17 animações', () => {
     );
   }
 
+  // ======================= FASE 2a: halteres, barra livre, barra fixa e peso corporal =======================
+  const EM_PE: [number, number, number, number] = [-20, -24, 280, 210];
+  const banco = (x0: number, x1: number, y: number): PecaEquipamento[] => [
+    P.estofado(
+      [
+        [x0, y + 4.5],
+        [x1, y + 4.5],
+      ],
+      9,
+    ),
+    P.estrutura([
+      [x0 + 10, y + 9],
+      [x0 + 10, PISO],
+    ]),
+    P.estrutura([
+      [x1 - 10, y + 9],
+      [x1 - 10, PISO],
+    ]),
+  ];
+  const colchonete = (x0: number, x1: number): PecaEquipamento =>
+    P.estofado(
+      [
+        [x0, 162.5],
+        [x1, 162.5],
+      ],
+      3,
+    );
+  const supinoLivre = (id: string, pegada: number, extra: PecaEquipamento[], nome: string) => {
+    const H: Vec = [140, 112],
+      T = 180,
+      pe = { alvo: [172, 158] as Vec, abs: 0 };
+    out.push(
+      anim({
+        id,
+        descricao: `${nome}: deitado no banco com os pés no chão, empurra o peso do peito para cima até quase estender os cotovelos e desce devagar.`,
+        musculos: ['peitoral', 'triceps'],
+        equipamento: [...extra, ...banco(58, 150, 122), P.pegada(pegada, 'maoProx', { ao: 3 })],
+        poses: [
+          poseL(H, T, 0, { alvo: [100, 96], abs: -90 }, pe),
+          poseL(H, T, 0, { alvo: [96, 58], abs: -90 }, pe),
+        ],
+        trilhos: ['maoProx', 'maoDist'],
+        colisores: [
+          {
+            nome: 'banco',
+            a: [58, 122],
+            b: [150, 122],
+            ladoProibido: 1,
+            pontos: ['quadril', 'ombro', 'cabeca'],
+          },
+        ],
+        setaLado: 1,
+      }),
+    );
+  };
+  supinoLivre('supino-reto-halteres', 9, [], 'Supino reto com halteres');
+  supinoLivre(
+    'supino-reto-barra',
+    10,
+    [
+      P.estrutura(
+        [
+          [64, PISO],
+          [64, 44],
+          [72, 44],
+        ],
+        3.5,
+      ),
+      P.estrutura([
+        [56, PISO],
+        [72, PISO],
+      ]),
+    ],
+    'Supino reto com barra',
+  );
+
+  {
+    // Flexão de braços: mãos e pés presos, o corpo gira em bloco sobre os pés
+    const W: Vec = [150, 160],
+      A: Vec = [18.4, 143];
+    const pose = (S: Vec): Pose => {
+      const T = r2((Math.atan2(S[1] - A[1], S[0] - A[0]) * 180) / Math.PI);
+      const H = somar(S, direcao(T), -L.tronco);
+      return poseL(H, T, 0, { alvo: W, abs: 6 }, { alvo: A, abs: 100 });
+    };
+    out.push(
+      anim({
+        id: 'flexao-de-bracos',
+        descricao:
+          'Flexão de braços: com as mãos no chão e o corpo em linha reta da cabeça aos pés, desce o peito em direção ao chão e empurra de volta sem travar os cotovelos.',
+        musculos: ['peitoral', 'triceps'],
+        equipamento: [colchonete(10, 200)],
+        poses: [pose([150, 105]), pose([153.5, 120.5]), pose([155.2, 136])],
+        trilhos: ['maoProx', 'maoDist', 'peProx', 'peDist'],
+        troncoInclina: {
+          maxGraus: 15,
+          justificativa:
+            'O corpo inteiro gira como uma prancha rígida sobre a ponta dos pés: o tronco muda de inclinação, mas a coluna e o quadril ficam alinhados.',
+        },
+        setaLado: 1,
+      }),
+    );
+  }
+  const remadaCurvada = (id: string, pegada: number, nome: string) => {
+    const H: Vec = [80, 74.8],
+      T = -45;
+    const perna: Perna = { quadril: r1(70 - T), joelho: 25, tornozelo: -95 };
+    const p = (alvo: Vec, abs: number) => ({ ...poseL(H, T, 0, { alvo, abs }, perna) });
+    out.push(
+      anim({
+        id,
+        descricao: `${nome}: em pé com o tronco inclinado pelo quadril e a coluna neutra, puxa o peso em direção ao quadril levando os cotovelos para trás e desce até estender os braços.`,
+        musculos: ['dorsal', 'biceps'],
+        equipamento: [P.pegada(pegada, 'maoProx', { ao: 3 })],
+        poses: [p([118, 92], 90), p([100, 72], 70)],
+        trilhos: ['maoProx', 'maoDist'],
+        setaLado: 1,
+      }),
+    );
+  };
+  remadaCurvada('remada-curvada-halteres', 9, 'Remada curvada com halteres');
+  remadaCurvada('remada-curvada-barra', 10, 'Remada curvada com barra');
+
+  {
+    // Barra fixa: mãos presas na barra, o corpo sobe
+    const W: Vec = [116, -38];
+    const perna: Perna = { quadril: 170, joelho: 70, tornozelo: -80 };
+    const p = (S: Vec, T: number): Pose => {
+      const H = somar(S, direcao(T), -L.tronco);
+      return poseL(H, T, 0, { alvo: W, abs: -90 }, perna);
+    };
+    out.push(
+      anim({
+        id: 'barra-fixa',
+        enquadramento: [-30, -60, 300, 225],
+        descricao:
+          'Barra fixa: pendurado com as mãos um pouco além da largura dos ombros, puxa o corpo levando os cotovelos para baixo até o queixo chegar perto da barra e desce devagar.',
+        musculos: ['dorsal', 'biceps'],
+        equipamento: [
+          P.estrutura(
+            [
+              [116, -44],
+              [200, -44],
+              [200, PISO],
+            ],
+            4,
+          ),
+          P.disco([116, -44], 3.2, 1),
+        ],
+        poses: [p([110, 15], -92), p([106, -12], -100)],
+        trilhos: ['maoProx', 'maoDist'],
+        troncoInclina: {
+          maxGraus: 10,
+          justificativa:
+            'Ao puxar, o corpo inclina levemente para trás (cerca de 8°) para o rosto passar à frente da barra; a coluna fica neutra.',
+        },
+        setaLado: -1,
+      }),
+    );
+  }
+  {
+    // Desenvolvimento com halteres (banco com encosto)
+    const H: Vec = [80, 116],
+      T = -95,
+      pe = { alvo: [132, 158] as Vec, abs: 0 };
+    out.push(
+      anim({
+        id: 'desenvolvimento-halteres',
+        enquadramento: [-8, -16, 256, 192],
+        descricao:
+          'Desenvolvimento com halteres: sentado com as costas apoiadas, empurra os halteres da altura dos ombros para cima até quase estender os cotovelos e desce com controle.',
+        musculos: ['deltoide', 'triceps'],
+        equipamento: [...bancoLateral(H, T, { encosto: 62 }), P.pegada(9, 'maoProx', { ao: 3.5 })],
+        poses: [
+          poseL(H, T, 0, { alvo: [92, 63], abs: -90 }, pe),
+          poseL(H, T, 0, { alvo: [84, 9], abs: -90 }, pe),
+        ],
+        trilhos: ['maoProx', 'maoDist'],
+        colisores: [
+          colisorEncosto(H, T, ['quadril', 'ombro', 'cabeca', 'maoProx', 'maoDist']),
+          colisorAssento(125, 40, 120),
+        ],
+        setaLado: 1,
+      }),
+    );
+  }
+  {
+    // Elevação lateral com halteres (frontal, em pé)
+    const perna: Perna = { quadril: 180, joelho: 4, tornozelo: -94, proj: [1, 1, 0.35] };
+    const b = (o: number): Braco => ({ ombro: o, cotovelo: -15, punho: 0 });
+    const p = (br: Braco): Pose => ({
+      raiz: [120, 72],
+      tronco: -90,
+      cabeca: 0,
+      bracoProx: br,
+      bracoDist: { ...br },
+      pernaProx: perna,
+      pernaDist: { ...perna },
+    });
+    out.push(
+      anim({
+        id: 'elevacao-lateral-halteres',
+        vista: 'frontal',
+        enquadramento: EM_PE,
+        descricao:
+          'Elevação lateral com halteres vista de frente: em pé, eleva os braços pelos lados com os cotovelos levemente flexionados até a linha dos ombros e desce devagar.',
+        musculos: ['deltoide'],
+        equipamento: [P.pegada(11, 'maoProx', { ao: 3 }), P.pegada(11, 'maoDist', { ao: 3 })],
+        poses: [p(b(168)), p(b(92))],
+        trilhos: [],
+        setaLado: 1,
+      }),
+    );
+  }
+  const roscaEmPe = (id: string, pegada: number, nome: string) => {
+    const A: Vec = [90, 158];
+    const knee = somar(A, direcao(92), -L.canela);
+    const H = somar(knee, direcao(86), -L.coxa);
+    const T = -90;
+    const perna: Perna = { quadril: r1(86 - T), joelho: 6, tornozelo: -92 };
+    const b = (c: number): Braco => ({ ombro: r1(92 - T), cotovelo: c, punho: 0 });
+    const p = (br: Braco): Pose => ({
+      raiz: rv(H),
+      tronco: T,
+      cabeca: 0,
+      bracoProx: br,
+      bracoDist: { ...br },
+      pernaProx: perna,
+      pernaDist: { ...perna },
+    });
+    out.push(
+      anim({
+        id,
+        enquadramento: EM_PE,
+        descricao: `${nome}: em pé com os cotovelos ao lado do corpo, flexiona os cotovelos trazendo o peso em direção aos ombros sem mover os ombros e desce devagar.`,
+        musculos: ['biceps'],
+        equipamento: [P.pegada(pegada, 'maoProx', { ao: 3 })],
+        poses: [p(b(-10)), p(b(-130))],
+        trilhos: [],
+        setaLado: 1,
+      }),
+    );
+  };
+  roscaEmPe('rosca-halteres', 9, 'Rosca com halteres');
+  roscaEmPe('rosca-direta-barra', 10, 'Rosca direta com barra');
+
+  {
+    // Tríceps francês com halter (sentado)
+    const H: Vec = [80, 116],
+      T = -90;
+    const perna = poseL(H, T, 0, { alvo: [60, 60], abs: 0 } as unknown as AlvoIK, {
+      alvo: [130, 158],
+      abs: 0,
+    }).pernaProx;
+    const b = (c: number): Braco => ({ ombro: -5, cotovelo: c, punho: 0 });
+    const p = (br: Braco): Pose => ({
+      raiz: H,
+      tronco: T,
+      cabeca: 0,
+      bracoProx: br,
+      bracoDist: { ...br },
+      pernaProx: perna,
+      pernaDist: { ...perna },
+    });
+    out.push(
+      anim({
+        id: 'triceps-frances-halter',
+        enquadramento: [-8, -16, 256, 192],
+        descricao:
+          'Tríceps francês com halter: sentado com as costas retas e os cotovelos apontando para cima, desce o halter atrás da cabeça e estende os braços de volta sem travar.',
+        musculos: ['triceps'],
+        equipamento: [...bancoLateral(H, T, { encosto: 34 }), P.pegada(11, 'maoProx', { ao: 3 })],
+        poses: [p(b(-140)), p(b(-15))],
+        trilhos: [],
+        colisores: [colisorAssento(125, 40, 120)],
+        setaLado: -1,
+      }),
+    );
+  }
+  {
+    // Agachamento goblet: pés presos, quadril para trás e para baixo
+    const A: Vec = [100, 158];
+    const braco: Braco = { ombro: 150, cotovelo: -150, punho: 0 };
+    const p = (T: number, canela: number, coxa: number): Pose => {
+      const knee = somar(A, direcao(canela), -L.canela);
+      const H = somar(knee, direcao(coxa), -L.coxa);
+      const base = poseL(H, T, 0, { alvo: [0, 0], abs: 0 } as unknown as AlvoIK, {
+        alvo: A,
+        abs: 0,
+      });
+      return { ...base, raiz: rv(H), bracoProx: braco, bracoDist: { ...braco } };
+    };
+    out.push(
+      anim({
+        id: 'agachamento-goblet',
+        enquadramento: EM_PE,
+        descricao:
+          'Agachamento goblet: em pé segurando o halter junto ao peito, desce levando o quadril para trás e para baixo com os calcanhares no chão e a coluna neutra, e sobe empurrando o chão.',
+        musculos: ['quadriceps', 'gluteos'],
+        equipamento: [P.pegada(11, 'maoProx', { ao: 3 })],
+        poses: [p(-88, 92, 88), p(-70, 101, 49), p(-52, 110, 10)],
+        trilhos: ['peProx', 'peDist'],
+        troncoInclina: {
+          maxGraus: 40,
+          justificativa:
+            'No agachamento o tronco inclina à frente pelo quadril (cerca de 36°) para manter o equilíbrio sobre os pés; a coluna permanece neutra.',
+        },
+        setaLado: 1,
+      }),
+    );
+  }
+  {
+    // Stiff (romeno): dobradiça de quadril com joelhos levemente flexionados
+    const A: Vec = [100, 158];
+    const p = (T: number, canela: number, coxa: number): Pose => {
+      const knee = somar(A, direcao(canela), -L.canela);
+      const H = somar(knee, direcao(coxa), -L.coxa);
+      const braco: Braco = { ombro: r1(90 - T), cotovelo: -5, punho: 0 };
+      const base = poseL(H, T, 0, { alvo: [0, 0], abs: 0 } as unknown as AlvoIK, {
+        alvo: A,
+        abs: 0,
+      });
+      return { ...base, raiz: rv(H), bracoProx: braco, bracoDist: { ...braco } };
+    };
+    out.push(
+      anim({
+        id: 'stiff',
+        enquadramento: EM_PE,
+        descricao:
+          'Stiff: em pé com os joelhos levemente flexionados, inclina o tronco à frente levando o quadril para trás com a coluna neutra, desce o peso rente às pernas e sobe contraindo os glúteos.',
+        musculos: ['posterior', 'gluteos'],
+        equipamento: [P.pegada(9, 'maoProx', { ao: 3 })],
+        poses: [p(-88, 92, 82), p(-66, 93.5, 73.5), p(-45, 95, 65)],
+        trilhos: ['peProx', 'peDist'],
+        troncoInclina: {
+          maxGraus: 45,
+          justificativa:
+            'O stiff é uma dobradiça de quadril: o tronco inclina cerca de 43° pelo quadril, com a coluna neutra o tempo todo.',
+        },
+        setaLado: 1,
+      }),
+    );
+  }
+  {
+    // Elevação pélvica: ombros e pés presos no chão, o quadril sobe
+    const S: Vec = [50, 152],
+      A: Vec = [140, 158];
+    const p = (T: number): Pose => {
+      const H = somar(S, direcao(T), -L.tronco);
+      const braco: Braco = { ombro: r1(normalizar(0 - T)), cotovelo: 0, punho: 0 };
+      const base = poseL(
+        H,
+        T,
+        Math.min(15, 180 - T),
+        { alvo: [0, 0], abs: 0 } as unknown as AlvoIK,
+        { alvo: A, abs: 0 },
+      );
+      return { ...base, raiz: rv(H), bracoProx: braco, bracoDist: { ...braco } };
+    };
+    out.push(
+      anim({
+        id: 'elevacao-pelvica',
+        descricao:
+          'Elevação pélvica: deitado de costas com os joelhos flexionados e os pés no chão, sobe o quadril contraindo os glúteos até alinhar coxas e tronco e desce devagar.',
+        musculos: ['gluteos', 'posterior'],
+        equipamento: [colchonete(14, 176)],
+        poses: [p(180), p(169), p(158)],
+        trilhos: ['peProx', 'peDist'],
+        troncoInclina: {
+          maxGraus: 22,
+          justificativa:
+            'Ao subir o quadril, a linha ombro-quadril inclina 22° com os ombros apoiados no chão; o movimento é de extensão do quadril com a coluna neutra.',
+        },
+        setaLado: 1,
+      }),
+    );
+  }
+  {
+    // Panturrilha em pé no degrau (a ponta do pé fica fixa)
+    const B: Vec = [108, 148];
+    const braco: Braco = { ombro: 120, cotovelo: -40, punho: 0 };
+    const p = (f: number): Pose => {
+      const [c, s] = direcao(f);
+      const ankle: Vec = [B[0] - (14 * c - 4.6 * s), B[1] - (14 * s + 4.6 * c)];
+      const H = somar(somar(ankle, direcao(91), -L.canela), direcao(89), -L.coxa);
+      const perna: Perna = { quadril: 179, joelho: 2, tornozelo: r1(f - 91) };
+      return {
+        raiz: rv(H),
+        tronco: -90,
+        cabeca: 0,
+        bracoProx: braco,
+        bracoDist: { ...braco },
+        pernaProx: perna,
+        pernaDist: { ...perna },
+      };
+    };
+    const maoX = 0;
+    void maoX;
+    out.push(
+      anim({
+        id: 'panturrilha-em-pe',
+        enquadramento: EM_PE,
+        descricao:
+          'Panturrilha em pé no degrau: com a ponta dos pés na borda do degrau e as mãos num apoio, desce os calcanhares até alongar e sobe o máximo possível.',
+        musculos: ['panturrilha'],
+        equipamento: [
+          P.estofado(
+            [
+              [52, 156],
+              [108, 156],
+            ],
+            14,
+          ),
+          P.estrutura(
+            [
+              [146, PISO],
+              [146, 20],
+            ],
+            3.5,
+          ),
+        ],
+        poses: [p(-19), p(3), p(25)],
+        trilhos: [],
+        setaLado: -1,
+        setaEfetor: 'peProx',
+      }),
+    );
+  }
+  {
+    // Abdominal no solo
+    const H: Vec = [110, 152];
+    const braco: Braco = { ombro: 150, cotovelo: -150, punho: 0 };
+    const p = (T: number): Pose => {
+      const base = poseL(H, T, 10, { alvo: [0, 0], abs: 0 } as unknown as AlvoIK, {
+        alvo: [150, 158],
+        abs: 0,
+      });
+      return { ...base, bracoProx: braco, bracoDist: { ...braco } };
+    };
+    out.push(
+      anim({
+        id: 'abdominal-solo',
+        descricao:
+          'Abdominal no solo: deitado de costas com os joelhos flexionados e os braços cruzados no peito, enrola o tronco tirando as escápulas do chão e volta devagar.',
+        musculos: ['abdomen'],
+        equipamento: [colchonete(14, 176)],
+        poses: [p(180), p(-155)],
+        trilhos: [],
+        colunaMovel: {
+          maxGraus: 25,
+          justificativa:
+            'A flexão do tronco é o próprio movimento. O rig tem um só segmento de tronco, então o enrolamento aparece como rotação do tronco sobre o quadril, limitada a 25°.',
+        },
+        setaLado: 1,
+        setaEfetor: 'maoProx',
+      }),
+    );
+  }
   const dir = fileURLToPath(new URL('../../src/data/animacoes/', import.meta.url));
   for (const a of out) writeFileSync(`${dir}${a.id}.json`, JSON.stringify(a));
   console.log('gerados', out.length);

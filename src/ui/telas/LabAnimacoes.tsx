@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { animacoes } from '../../data/animacoes';
-import { exercicio, programas } from '../../data';
+import { exercicio, modelos } from '../../data';
 import { ExercicioAnimado } from '../animacao/ExercicioAnimado';
 import { IconeVoltar } from '../svg/Icones';
 
@@ -17,8 +17,13 @@ function Cartao({ id, tempo }: { id: string; tempo?: number }) {
   const ex = exercicio(id);
   const anim = animacoes[id];
   // Em "Animado", o controle acompanha a animação sem re-render do React.
+  const ultimaEscrita = useRef(0);
   const aoQuadro = (u: number) => {
-    if (fixo === undefined && controle.current) controle.current.value = u.toFixed(2);
+    // Atualiza o controle no máximo a cada 100 ms: acompanha o movimento sem custar quadros.
+    const agora = performance.now();
+    if (fixo !== undefined || !controle.current || agora - ultimaEscrita.current < 100) return;
+    ultimaEscrita.current = agora;
+    controle.current.value = u.toFixed(2);
   };
   return (
     <section className="card pilha" aria-labelledby={`t-${id}`} data-lab={id}>
@@ -76,15 +81,23 @@ export function LabAnimacoes() {
   const [busca] = useSearchParams();
   const t = busca.get('t');
   const tempo = t === null ? undefined : Number(t);
-  const programa = programas[0]!;
-  const noPrograma = new Set(programa.dias.flatMap((d) => d.itens.map((i) => i.exercicioId)));
-  const outros = Object.keys(animacoes).filter((id) => !noPrograma.has(id));
+  const abc = modelos.iniciante.abc;
+  const noPrograma = new Set(abc.dias.flatMap((d) => d.itens.map((i) => i.exercicioId)));
+  const ids = Object.keys(animacoes);
+  const comMaquina = (id: string) => !!exercicio(id)?.requer.includes('maquinas');
   const grupos = [
-    ...programa.dias.map((d) => ({
-      titulo: `${d.titulo} · ${d.foco}`,
+    ...abc.dias.map((d) => ({
+      titulo: `Iniciante ${d.titulo} · ${d.foco}`,
       ids: d.itens.map((i) => i.exercicioId),
     })),
-    { titulo: 'Outros exercícios', ids: outros },
+    {
+      titulo: 'Outros com máquinas',
+      ids: ids.filter((id) => !noPrograma.has(id) && comMaquina(id)),
+    },
+    {
+      titulo: 'Halteres, barra e peso corporal',
+      ids: ids.filter((id) => !noPrograma.has(id) && !comMaquina(id)),
+    },
   ];
   return (
     <main className="tela">

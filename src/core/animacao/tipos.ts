@@ -134,4 +134,9 @@ export interface AnimacaoExercicio {
   enquadramento?: [number, number, number, number];
   /** Exercícios em que mover o tronco É o movimento (abdominal). Exige justificativa. */
   colunaMovel?: { maxGraus: number; justificativa: string };
+  /**
+   * Exercícios em que o tronco inclina pelo quadril com a coluna neutra (agachamento, stiff,
+   * elevação pélvica, barra fixa). Exige justificativa.
+   */
+  troncoInclina?: { maxGraus: number; justificativa: string };
 }

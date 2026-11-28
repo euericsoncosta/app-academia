@@ -111,9 +111,25 @@ migra pelo `src/core/backup.ts`.
 Tokens em `src/theme/tokens.ts`. Fontes Barlow Condensed e Inter empacotadas via `@fontsource`
 (funcionam offline). Mascote, ilustrações e ícones são SVG próprios em `src/ui/svg/`.
 
+## Divisões, equipamento e aquecimento
+
+- **Divisão pela meta semanal**: `gerarDivisao(nivel, meta, modelos, catalogo, equipamento)` em `src/core/divisao.ts`.
+  - Meta 2: corpo inteiro A/B.
+  - Metas 3, 5 e 6: ABC (empurrar, puxar, pernas); com 5 ou 6 dias, a rotação simplesmente recomeça.
+  - Meta 4: superior/inferior ×2.
+  - Nunca há mais treinos distintos que a meta.
+  - O próximo treino é sempre o seguinte ao último feito, em qualquer dia da semana.
+- **Modelos**: `src/data/divisoes.json`, com 3 níveis × 3 tipos de divisão e texto próprio. Ids estáveis: `iniciante-abc` continua igual ao da versão anterior, então o histórico antigo segue funcionando.
+- **Equipamento disponível** (Perfil): máquinas, polia, halteres, barra livre e barra fixa.
+  - Cada exercício declara `requer` em `src/data/exercicios.json`: basta qualquer um dos itens listados; vazio significa peso corporal.
+  - Na geração da divisão, o que não está disponível é trocado por uma alternativa do mesmo grupo (no máximo um nível acima) ou removido.
+  - É preciso manter marcado pelo menos máquinas, halteres ou barra livre.
+- **Troca de exercício** (player, "Trocar"): alternativas do mesmo grupo com o equipamento marcado. Séries e descanso são mantidos, e a carga é registrada no exercício realmente feito.
+- **Aquecimento opcional** (Perfil, desligado por padrão): passos cronometrados em `src/data/aquecimento.json`, antes do primeiro exercício de força. O cronômetro é por timestamp, e o aquecimento não conta como série nem como volume.
+
 ## Animações dos exercícios (rig 2D)
 
-Os 17 exercícios são animados por um rig 2D em SVG. Cada exercício é um JSON em
+Todos os exercícios do catálogo (33) são animados por um rig 2D em SVG. Cada exercício é um JSON em
 `src/data/animacoes/` interpretado pelo mesmo motor; nada é desenhado quadro a quadro.
 
 - **`src/core/animacao/`** (TypeScript puro, testado):

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { volumeTotalKg, type SerieRegistrada, type Sessao } from '../../core';
-import { exercicio, programas } from '../../data';
+import { exercicio, programaDaSessao } from '../../data';
 import { repo } from '../../storage';
 import { useApp } from '../contexto';
 import { Bigorna } from '../svg/Bigorna';
@@ -9,7 +9,7 @@ import { IconeVoltar } from '../svg/Icones';
 import { dataCurta, duracaoHumana, kg, numero } from '../formato';
 
 const tituloDia = (s: Sessao) => {
-  const d = programas.find((p) => p.id === s.programaId)?.dias[s.dia];
+  const d = programaDaSessao(s.programaId)?.dias[s.dia];
   return d ? `${d.titulo} · ${d.foco}` : 'Treino';
 };
 

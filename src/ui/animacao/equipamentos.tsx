@@ -172,7 +172,8 @@ export function Alavanca({ peca, a0, mover }: PecaProps) {
 }
 
 /** Pegadas e acessórios presos à âncora: 0 vertical, 1 horizontal, 2 corda, 3 triângulo,
- * 4 barra de puxada, 5 rolo, 6 almofada, 7 anilha, 8 barra reta. */
+ * 4 barra de puxada, 5 rolo, 6 almofada, 7 anilha, 8 barra reta, 9 halter de lado,
+ * 10 barra livre (anilha vista de lado), 11 halter visto de frente. */
 export function Pegada({ peca, a0, mover }: PecaProps) {
   const [x0, y0] = a0;
   const x = x0 + num(peca, 'dx', 0);
@@ -267,6 +268,60 @@ export function Pegada({ peca, a0, mover }: PecaProps) {
           />
           <circle cx={x} cy={y} r="2.4" fill={COR.estrutura} />
         </>
+      );
+      break;
+    case 9:
+      forma = (
+        <>
+          <rect x={x - 7} y={y - 1.2} width="14" height="2.4" rx="1.2" {...metal} />
+          <rect
+            x={x - 9}
+            y={y - 4.5}
+            width="4"
+            height="9"
+            rx="1.4"
+            fill={COR.estofado}
+            stroke={COR.estrutura}
+            strokeWidth="1"
+          />
+          <rect
+            x={x + 5}
+            y={y - 4.5}
+            width="4"
+            height="9"
+            rx="1.4"
+            fill={COR.estofado}
+            stroke={COR.estrutura}
+            strokeWidth="1"
+          />
+        </>
+      );
+      break;
+    case 10:
+      forma = (
+        <>
+          <circle
+            cx={x}
+            cy={y}
+            r="10"
+            fill={COR.estofado}
+            stroke={COR.estrutura}
+            strokeWidth="1.4"
+          />
+          <circle cx={x} cy={y} r="2.2" fill={COR.estrutura} />
+        </>
+      );
+      break;
+    case 11:
+      forma = (
+        <circle
+          cx={x}
+          cy={y}
+          r="4.6"
+          fill={COR.estofado}
+          stroke={COR.estrutura}
+          strokeWidth="1.2"
+        />
       );
       break;
     default:

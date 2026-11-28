@@ -1,0 +1,51 @@
+{
+  "id": "flexao-de-bracos",
+  "descricao": "Flexão de braços: com as mãos no chão e o corpo em linha reta da cabeça aos pés, desce o peito em direção ao chão e empurra de volta sem travar os cotovelos.",
+  "musculos": ["peitoral", "triceps"],
+  "equipamento": [
+    {
+      "peca": "estofado",
+      "pontos": [
+        [10, 162.5],
+        [200, 162.5]
+      ],
+      "params": { "l": 3 }
+    }
+  ],
+  "poses": [
+    {
+      "raiz": [100.04, 119.43],
+      "tronco": -16.11,
+      "cabeca": 0,
+      "bracoProx": { "ombro": 120.53, "cotovelo": -30.49, "punho": -67.93 },
+      "bracoDist": { "ombro": 120.53, "cotovelo": -30.49, "punho": -67.93 },
+      "pernaProx": { "quadril": 171.36, "joelho": 17.7, "tornozelo": -72.95 },
+      "pernaDist": { "quadril": 171.36, "joelho": 17.7, "tornozelo": -72.95 }
+    },
+    {
+      "raiz": [102.21, 129.05],
+      "tronco": -9.46,
+      "cabeca": 0,
+      "bracoProx": { "ombro": 147.4, "cotovelo": -92, "punho": -39.94 },
+      "bracoDist": { "ombro": 147.4, "cotovelo": -92, "punho": -39.94 },
+      "pernaProx": { "quadril": 171.3, "joelho": 17.84, "tornozelo": -79.68 },
+      "pernaDist": { "quadril": 171.3, "joelho": 17.84, "tornozelo": -79.68 }
+    },
+    {
+      "raiz": [103.27, 138.66],
+      "tronco": -2.93,
+      "cabeca": 0,
+      "bracoProx": { "ombro": 163.46, "cotovelo": -129.29, "punho": -25.24 },
+      "bracoDist": { "ombro": 163.46, "cotovelo": -129.29, "punho": -25.24 },
+      "pernaProx": { "quadril": 171.37, "joelho": 17.68, "tornozelo": -86.12 },
+      "pernaDist": { "quadril": 171.37, "joelho": 17.68, "tornozelo": -86.12 }
+    }
+  ],
+  "trilhos": ["maoProx", "maoDist", "peProx", "peDist"],
+  "troncoInclina": {
+    "maxGraus": 15,
+    "justificativa": "O corpo inteiro gira como uma prancha rígida sobre a ponta dos pés: o tronco muda de inclinação, mas a coluna e o quadril ficam alinhados."
+  },
+  "setaLado": 1,
+  "tempos": { "concentrica": 1.2, "pausaFim": 0.3, "excentrica": 2, "pausaInicio": 0.5 }
+}

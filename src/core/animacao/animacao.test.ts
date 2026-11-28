@@ -124,6 +124,76 @@ describe('animações dos exercícios (JSON)', () => {
   it.each(Object.keys(animacoes))('%s: biomecânica coerente', (id) => {
     expect(verificarAnimacao(animacoes[id]!, 80)).toEqual([]);
   });
+  it('todo exercício do catálogo tem animação; setaLado em todas; vista frontal declarada', async () => {
+    const { exercicios } = await import('../../data');
+    expect(Object.keys(animacoes).sort()).toEqual(exercicios.map((e) => e.id).sort());
+    for (const a of Object.values(animacoes)) expect([1, -1]).toContain(a.setaLado);
+    const frontais = Object.values(animacoes)
+      .filter((a) => a.vista === 'frontal')
+      .map((a) => a.id);
+    for (const id of [
+      'cadeira-abdutora',
+      'cadeira-adutora',
+      'elevacao-lateral-maquina',
+      'voador-peck-deck',
+    ])
+      expect(frontais).toContain(id);
+  });
+  it('coluna móvel e inclinação do tronco só com justificativa', () => {
+    for (const a of Object.values(animacoes)) {
+      if (a.colunaMovel) expect(a.colunaMovel.justificativa.length, a.id).toBeGreaterThan(40);
+      if (a.troncoInclina) expect(a.troncoInclina.justificativa.length, a.id).toBeGreaterThan(40);
+    }
+    expect(
+      Object.values(animacoes)
+        .filter((a) => a.colunaMovel)
+        .map((a) => a.id)
+        .sort(),
+    ).toEqual(['abdominal-maquina', 'abdominal-solo']);
+  });
+  it('panturrilha (sentado e em pé): a ponta do pé fica fixa na plataforma (±1,5)', () => {
+    for (const id of ['panturrilha-sentado', 'panturrilha-em-pe']) {
+      const a = animacoes[id]!;
+      const bola = (u: number): Vec => {
+        const m = pontosDaPose(poseNoProgresso(a, u)).pernaProx;
+        const ang = (m.abs[2] * Math.PI) / 180;
+        return [
+          m.ponta[0] + 14 * Math.cos(ang) - 4.6 * Math.sin(ang),
+          m.ponta[1] + 14 * Math.sin(ang) + 4.6 * Math.cos(ang),
+        ];
+      };
+      const b0 = bola(0);
+      for (let i = 0; i <= 80; i++) expect(distancia(bola(i / 80), b0), id).toBeLessThan(1.5);
+    }
+  });
+  it('leg press: encosto ~25° do horizontal, trilho a 45°, dorsiflexão até 22°', () => {
+    const a = animacoes['leg-press-45']!;
+    const ini = a.poses[0]!;
+    const fim = a.poses[a.poses.length - 1]!;
+    expect(180 + ini.tronco).toBeGreaterThanOrEqual(24);
+    const pi = posicaoEfetor(ini, 'peProx');
+    const pf = posicaoEfetor(fim, 'peProx');
+    expect(Math.atan2(pf[1] - pi[1], pf[0] - pi[0]) * (180 / Math.PI)).toBeCloseTo(-45, 0);
+    for (let i = 0; i <= 80; i++)
+      expect(poseNoProgresso(a, i / 80).pernaProx.tornozelo).toBeGreaterThanOrEqual(-112);
+  });
+  it('mãos e pés presos (flexão, barra fixa, agachamento): o efetor não sai do lugar', () => {
+    for (const [id, efs] of [
+      ['flexao-de-bracos', ['maoProx', 'peProx']],
+      ['barra-fixa', ['maoProx']],
+      ['agachamento-goblet', ['peProx']],
+    ] as const) {
+      const a = animacoes[id]!;
+      for (const e of efs) {
+        const p0 = posicaoEfetor(a.poses[0]!, e);
+        for (let i = 0; i <= 40; i++)
+          expect(
+            distancia(posicaoEfetor(poseNoProgresso(a, i / 40), e), p0),
+            `${id} ${e}`,
+          ).toBeLessThan(0.02);
+      }
+    }
+  });
   it('leg press: joelho entre 75° e 95° embaixo, sem travar em cima', () => {
     const a = animacoes['leg-press-45']!;
     expect(a.poses[0]!.pernaProx.joelho).toBeGreaterThanOrEqual(75);
