@@ -1,0 +1,62 @@
+{
+  "id": "cadeira-abdutora",
+  "vista": "frontal",
+  "descricao": "Cadeira abdutora vista de frente: sentado com as costas apoiadas e as almofadas por fora dos joelhos, abre as pernas de forma controlada e volta devagar.",
+  "musculos": ["gluteos"],
+  "equipamento": [
+    { "peca": "assentoFrontal", "x": 120, "y": 125, "params": { "topo": 56 } },
+    { "peca": "pilha", "x": 22, "y": 104, "segue": "peProx", "params": { "fator": 0.35 } },
+    {
+      "peca": "alavanca",
+      "segue": "peProx",
+      "params": { "px": 130, "py": 146, "l": 3 },
+      "ancora": { "ao": -36, "perp": -8 }
+    },
+    {
+      "peca": "alavanca",
+      "segue": "peDist",
+      "params": { "px": 110, "py": 146, "l": 3 },
+      "ancora": { "ao": -36, "perp": 8 }
+    },
+    {
+      "peca": "pegada",
+      "segue": "peProx",
+      "params": { "tipo": 6 },
+      "ancora": { "ao": -36, "perp": -8 },
+      "frente": true
+    },
+    {
+      "peca": "pegada",
+      "segue": "peDist",
+      "params": { "tipo": 6 },
+      "ancora": { "ao": -36, "perp": 8 },
+      "frente": true
+    },
+    { "peca": "pegada", "segue": "maoProx", "params": { "tipo": 1 }, "ancora": { "ao": 2 } },
+    { "peca": "pegada", "segue": "maoDist", "params": { "tipo": 1 }, "ancora": { "ao": 2 } }
+  ],
+  "poses": [
+    {
+      "raiz": [120, 116],
+      "tronco": -90,
+      "cabeca": 0,
+      "bracoProx": { "ombro": 172, "cotovelo": -20, "punho": 0 },
+      "bracoDist": { "ombro": 172, "cotovelo": -20, "punho": 0 },
+      "pernaProx": { "quadril": 90, "joelho": 90, "tornozelo": -90, "proj": [0.12, 1, 0.35] },
+      "pernaDist": { "quadril": 90, "joelho": 90, "tornozelo": -90, "proj": [0.12, 1, 0.35] }
+    },
+    {
+      "raiz": [120, 116],
+      "tronco": -90,
+      "cabeca": 0,
+      "bracoProx": { "ombro": 172, "cotovelo": -20, "punho": 0 },
+      "bracoDist": { "ombro": 172, "cotovelo": -20, "punho": 0 },
+      "pernaProx": { "quadril": 90, "joelho": 90, "tornozelo": -90, "proj": [0.6, 1, 0.35] },
+      "pernaDist": { "quadril": 90, "joelho": 90, "tornozelo": -90, "proj": [0.6, 1, 0.35] }
+    }
+  ],
+  "trilhos": [],
+  "setaLado": -1,
+  "setaEfetor": "peProx",
+  "tempos": { "concentrica": 1.2, "pausaFim": 0.3, "excentrica": 2, "pausaInicio": 0.5 }
+}

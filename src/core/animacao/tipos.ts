@@ -96,6 +96,8 @@ export interface Colisor {
   folga?: number;
   /** Articulações verificadas (padrão: todas). */
   pontos?: PontoRig[];
+  /** O semiplano acompanha o deslocamento deste efetor (ex.: plataforma do leg press). */
+  segue?: Efetor;
 }
 
 export type PontoRig =

@@ -4,90 +4,90 @@
   "musculos": ["peitoral", "triceps"],
   "equipamento": [
     {
-      "peca": "supinoMaquina",
-      "x": 70,
-      "y": 116,
-      "params": {
-        "tronco": -98
-      }
+      "peca": "estrutura",
+      "pontos": [
+        [34, 164],
+        [34, 14],
+        [106, 14]
+      ],
+      "params": { "l": 4 }
     },
     {
-      "peca": "pegadaAlavanca",
-      "x": 90,
-      "y": 78,
-      "params": {
-        "pivoX": 104,
-        "pivoY": 20,
-        "maoX": 3.5,
-        "maoY": 0
-      },
-      "segue": "maoProx"
-    }
+      "peca": "estrutura",
+      "pontos": [
+        [34, 92],
+        [50, 92]
+      ],
+      "params": { "l": 3 }
+    },
+    {
+      "peca": "estofado",
+      "pontos": [
+        [54, 129.5],
+        [96, 129.5]
+      ],
+      "params": { "l": 9 }
+    },
+    {
+      "peca": "estrutura",
+      "pontos": [
+        [72, 134.5],
+        [72, 164]
+      ],
+      "params": { "l": 4 }
+    },
+    {
+      "peca": "estrutura",
+      "pontos": [
+        [56, 164],
+        [88, 164]
+      ],
+      "params": { "l": 4 }
+    },
+    {
+      "peca": "estofado",
+      "pontos": [
+        [56.7, 121.9],
+        [47, 52.6]
+      ],
+      "params": { "l": 9 }
+    },
+    { "peca": "pilha", "x": 16, "y": 112, "segue": "maoProx", "params": { "fator": 0.6 } },
+    {
+      "peca": "alavanca",
+      "segue": "maoProx",
+      "params": { "px": 104, "py": 20, "l": 4 },
+      "ancora": { "ao": 3.5 }
+    },
+    { "peca": "disco", "x": 104, "y": 20, "params": { "r": 4, "estilo": 1 } },
+    { "peca": "pegada", "segue": "maoProx", "params": { "tipo": 0 }, "ancora": { "ao": 3.5 } }
   ],
   "poses": [
     {
       "raiz": [70, 116],
       "tronco": -98,
       "cabeca": 0,
-      "bracoProx": {
-        "ombro": 177.5,
-        "cotovelo": -115.8,
-        "punho": 28.3
-      },
-      "bracoDist": {
-        "ombro": 177.5,
-        "cotovelo": -115.8,
-        "punho": 28.3
-      },
-      "pernaProx": {
-        "quadril": 99,
-        "joelho": 78,
-        "tornozelo": -79
-      },
-      "pernaDist": {
-        "quadril": 99,
-        "joelho": 78,
-        "tornozelo": -79
-      }
+      "bracoProx": { "ombro": 177.5, "cotovelo": -115.8, "punho": 28.3 },
+      "bracoDist": { "ombro": 177.5, "cotovelo": -115.8, "punho": 28.3 },
+      "pernaProx": { "quadril": 99, "joelho": 78, "tornozelo": -79 },
+      "pernaDist": { "quadril": 99, "joelho": 78, "tornozelo": -79 }
     },
     {
       "raiz": [70, 116],
       "tronco": -98,
       "cabeca": 0,
-      "bracoProx": {
-        "ombro": 122.7,
-        "cotovelo": -22.7,
-        "punho": -4
-      },
-      "bracoDist": {
-        "ombro": 122.7,
-        "cotovelo": -22.7,
-        "punho": -4
-      },
-      "pernaProx": {
-        "quadril": 99,
-        "joelho": 78,
-        "tornozelo": -79
-      },
-      "pernaDist": {
-        "quadril": 99,
-        "joelho": 78,
-        "tornozelo": -79
-      }
+      "bracoProx": { "ombro": 122.7, "cotovelo": -22.7, "punho": -4 },
+      "bracoDist": { "ombro": 122.7, "cotovelo": -22.7, "punho": -4 },
+      "pernaProx": { "quadril": 99, "joelho": 78, "tornozelo": -79 },
+      "pernaDist": { "quadril": 99, "joelho": 78, "tornozelo": -79 }
     }
   ],
   "trilhos": ["maoProx", "maoDist"],
-  "tempos": {
-    "concentrica": 1.2,
-    "pausaFim": 0.3,
-    "excentrica": 2,
-    "pausaInicio": 0.5
-  },
   "colisores": [
     {
       "nome": "encosto",
-      "a": [60.6, 117.3],
-      "b": [50.9, 48.0],
+      "a": [62.3, 129.2],
+      "b": [49.5, 38.1],
       "ladoProibido": -1,
       "pontos": ["quadril", "ombro", "cabeca", "maoProx", "maoDist"]
     },
@@ -98,5 +98,7 @@
       "ladoProibido": 1,
       "pontos": ["quadril", "ombro", "cabeca", "cotoveloProx", "cotoveloDist", "maoProx", "maoDist"]
     }
-  ]
+  ],
+  "setaLado": 1,
+  "tempos": { "concentrica": 1.2, "pausaFim": 0.3, "excentrica": 2, "pausaInicio": 0.5 }
 }

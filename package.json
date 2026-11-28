@@ -1,7 +1,7 @@
 {
   "name": "forja",
   "private": true,
-  "version": "0.3.0",
+  "version": "0.4.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -13,7 +13,8 @@
     "test": "vitest run",
     "check:colors": "node scripts/check-colors.mjs",
     "check": "npm run typecheck && npm run lint && npm run check:colors && npm run test",
-    "icons": "node scripts/gen-icons.ts"
+    "icons": "node scripts/gen-icons.ts",
+    "animacoes:gerar": "vitest run --config scripts/animacoes/vitest.config.ts && prettier --write src/data/animacoes"
   },
   "dependencies": {
     "@fontsource/barlow-condensed": "^5.3.0",

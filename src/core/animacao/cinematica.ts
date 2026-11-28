@@ -75,9 +75,23 @@ function membro(
 }
 
 const braco = (ombro: Vec, t: number, b: Braco, esp: 1 | -1) =>
-  membro(ombro, t, [b.ombro, b.cotovelo, b.punho], [L.braco, L.antebraco, L.mao], b.proj ?? SEM_PROJ, esp);
+  membro(
+    ombro,
+    t,
+    [b.ombro, b.cotovelo, b.punho],
+    [L.braco, L.antebraco, L.mao],
+    b.proj ?? SEM_PROJ,
+    esp,
+  );
 const perna = (quadril: Vec, t: number, p: Perna, esp: 1 | -1) =>
-  membro(quadril, t, [p.quadril, p.joelho, p.tornozelo], [L.coxa, L.canela, L.pe], p.proj ?? SEM_PROJ, esp);
+  membro(
+    quadril,
+    t,
+    [p.quadril, p.joelho, p.tornozelo],
+    [L.coxa, L.canela, L.pe],
+    p.proj ?? SEM_PROJ,
+    esp,
+  );
 
 /**
  * Cinemática direta: posição de cada articulação no palco.

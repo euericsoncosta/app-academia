@@ -1,0 +1,104 @@
+{
+  "id": "remada-sentada-maquina",
+  "descricao": "Remada na máquina: sentado com o peito apoiado, puxa as pegadas levando os cotovelos para trás e aproximando as escápulas, e estende os braços devagar.",
+  "musculos": ["dorsal", "biceps"],
+  "equipamento": [
+    {
+      "peca": "estofado",
+      "pontos": [
+        [52, 129.5],
+        [96, 129.5]
+      ],
+      "params": { "l": 9 }
+    },
+    {
+      "peca": "estrutura",
+      "pontos": [
+        [72, 134.5],
+        [72, 164]
+      ],
+      "params": { "l": 4 }
+    },
+    {
+      "peca": "estrutura",
+      "pontos": [
+        [56, 164],
+        [88, 164]
+      ],
+      "params": { "l": 4 }
+    },
+    {
+      "peca": "estofado",
+      "pontos": [
+        [91, 70],
+        [89, 104]
+      ],
+      "params": { "l": 8 }
+    },
+    {
+      "peca": "estrutura",
+      "pontos": [
+        [100, 164],
+        [100, 88],
+        [94, 88]
+      ],
+      "params": { "l": 3.5 }
+    },
+    {
+      "peca": "estrutura",
+      "pontos": [
+        [150, 164],
+        [150, 150]
+      ],
+      "params": { "l": 4 }
+    },
+    { "peca": "disco", "x": 150, "y": 150, "params": { "r": 4, "estilo": 1 } },
+    {
+      "peca": "alavanca",
+      "segue": "maoProx",
+      "params": { "px": 150, "py": 150, "l": 4 },
+      "ancora": { "ao": 3.5 }
+    },
+    { "peca": "pegada", "segue": "maoProx", "params": { "tipo": 0 }, "ancora": { "ao": 3.5 } },
+    { "peca": "pilha", "x": 212, "y": 112, "segue": "maoProx", "params": { "fator": 0.6 } }
+  ],
+  "poses": [
+    {
+      "raiz": [70, 116],
+      "tronco": -84,
+      "cabeca": 0,
+      "bracoProx": { "ombro": 114, "cotovelo": -20, "punho": -4.1 },
+      "bracoDist": { "ombro": 114, "cotovelo": -20, "punho": -4.1 },
+      "pernaProx": { "quadril": 84.2, "joelho": 84.3, "tornozelo": -84.5 },
+      "pernaDist": { "quadril": 84.2, "joelho": 84.3, "tornozelo": -84.5 }
+    },
+    {
+      "raiz": [70, 116],
+      "tronco": -84,
+      "cabeca": 0,
+      "bracoProx": { "ombro": -138.3, "cotovelo": -130.2, "punho": -5.5 },
+      "bracoDist": { "ombro": -138.3, "cotovelo": -130.2, "punho": -5.5 },
+      "pernaProx": { "quadril": 84.2, "joelho": 84.3, "tornozelo": -84.5 },
+      "pernaDist": { "quadril": 84.2, "joelho": 84.3, "tornozelo": -84.5 }
+    }
+  ],
+  "trilhos": ["maoProx", "maoDist"],
+  "colisores": [
+    {
+      "nome": "apoio do peito",
+      "a": [86, 60],
+      "b": [84, 110],
+      "ladoProibido": -1,
+      "pontos": ["quadril", "ombro", "cabeca"]
+    },
+    {
+      "nome": "assento",
+      "a": [40, 125],
+      "b": [110, 125],
+      "ladoProibido": 1,
+      "pontos": ["quadril", "ombro", "cabeca", "cotoveloProx", "cotoveloDist", "maoProx", "maoDist"]
+    }
+  ],
+  "setaLado": 1,
+  "tempos": { "concentrica": 1.2, "pausaFim": 0.3, "excentrica": 2, "pausaInicio": 0.5 }
+}

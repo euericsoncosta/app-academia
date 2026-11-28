@@ -1,82 +1,93 @@
-import type { Vec } from '../../core/animacao';
+import type { Efetor, PecaEquipamento, Vec } from '../../core/animacao';
 import { COR } from './formas';
 
 /**
- * Peças de equipamento em SVG. Coordenadas do palco (240×180, piso em y=164).
- * Partes móveis se registram com `mover` e são atualizadas pelo animador a cada quadro:
- * - `transladar`: acompanha o deslocamento do efetor (mão/pé)
- * - `cabo`: linha da `origem` até a posição atual do efetor
- * - `pilha`: sobe conforme o cabo encurta/alonga (ou proporcional ao deslocamento)
+ * Primitivas de equipamento em SVG, reutilizáveis entre exercícios (coordenadas do palco).
+ * Partes móveis se registram com `mover` e o animador as atualiza a cada quadro a partir da
+ * âncora (ponto preso ao antebraço/canela do efetor que a peça `segue`):
+ * - `transladar`: acompanha o deslocamento da âncora
+ * - `cabo`: linha de uma origem fixa até a âncora
+ * - `pilha` / `caboPilha`: placas sobem conforme o cabo alonga (ou o deslocamento)
  */
 export type Movimento =
   | { tipo: 'transladar' }
-  | { tipo: 'cabo'; origem: Vec; desloc?: Vec }
+  | { tipo: 'cabo'; origem: Vec }
   | { tipo: 'pilha'; origem?: Vec; fator: number }
-  | { tipo: 'caboPilha'; topo: Vec; origem?: Vec; fator: number };
+  | { tipo: 'caboPilha'; topo: number; origem?: Vec; fator: number };
 
 export type Mover = (m: Movimento) => (el: SVGElement | null) => void;
 
 export interface PecaProps {
-  x: number;
-  y: number;
-  params?: Record<string, number>;
+  peca: PecaEquipamento;
+  /** Posição inicial da âncora (peças com `segue`). */
+  a0: Vec;
   mover: Mover;
+  /** Ângulo do segmento distal na pose inicial (para orientar pegadas). */
+  segue?: Efetor;
 }
 
+const PISO = 164;
 const RAD = Math.PI / 180;
 const dir = (g: number): Vec => [Math.cos(g * RAD), Math.sin(g * RAD)];
 const mais = (a: Vec, b: Vec, k = 1): Vec => [a[0] + b[0] * k, a[1] + b[1] * k];
 const pts = (...p: Vec[]) => p.map((v) => v.map((n) => n.toFixed(1)).join(',')).join(' ');
+const num = (p: PecaEquipamento, k: string, padrao: number) => p.params?.[k] ?? padrao;
 
-const Piso = () => (
-  <line x1="4" y1="164" x2="236" y2="164" stroke={COR.piso} strokeWidth="2" strokeLinecap="round" />
-);
+export function Estrutura({ peca }: PecaProps) {
+  return (
+    <polyline
+      points={pts(...(peca.pontos ?? []))}
+      fill="none"
+      stroke={COR.estrutura}
+      strokeWidth={num(peca, 'l', 4)}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  );
+}
 
-const Estofado = ({ a, b, l = 9 }: { a: Vec; b: Vec; l?: number }) => (
-  <line
-    x1={a[0]}
-    y1={a[1]}
-    x2={b[0]}
-    y2={b[1]}
-    stroke={COR.estofado}
-    strokeWidth={l}
-    strokeLinecap="round"
-  />
-);
+export function Estofado({ peca }: PecaProps) {
+  return (
+    <polyline
+      points={pts(...(peca.pontos ?? []))}
+      fill="none"
+      stroke={COR.estofado}
+      strokeWidth={num(peca, 'l', 9)}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  );
+}
 
-const Barra = ({ a, b, l = 3 }: { a: Vec; b: Vec; l?: number }) => (
-  <line
-    x1={a[0]}
-    y1={a[1]}
-    x2={b[0]}
-    y2={b[1]}
-    stroke={COR.estrutura}
-    strokeWidth={l}
-    strokeLinecap="round"
-  />
-);
+export function Disco({ peca }: PecaProps) {
+  const metal = num(peca, 'estilo', 0) === 1;
+  return (
+    <circle
+      cx={peca.x}
+      cy={peca.y}
+      r={num(peca, 'r', 4)}
+      fill={COR.estofado}
+      stroke={COR.estrutura}
+      strokeWidth={metal ? 1.6 : 1}
+    />
+  );
+}
 
-/** Pilha de anilhas com guias; `topoY` = y da primeira placa. Placas de cima sobem. */
-function Pilha({
-  x,
-  topoY,
-  largura = 16,
-  mover,
-  mov,
-}: {
-  x: number;
-  topoY: number;
-  largura?: number;
-  mover: Mover;
-  mov: Movimento;
-}) {
+/** Pilha de anilhas com guias e cabo até o topo; as placas de cima sobem. (x, y) = topo. */
+export function Pilha({ peca, mover }: PecaProps) {
+  const x = peca.x ?? 20;
+  const topo = peca.y ?? 110;
+  const fator = num(peca, 'fator', 0.5);
+  const origem: Vec | undefined =
+    peca.params?.ox !== undefined ? [peca.params.ox, peca.params.oy!] : undefined;
+  const w = 16;
   const placas = (n: number, y0: number) =>
     Array.from({ length: n }, (_, i) => (
       <rect
         key={i}
-        x={x - largura / 2}
+        x={x - w / 2}
         y={y0 + i * 5}
-        width={largura}
+        width={w}
         height="4.2"
         rx="1"
         fill={COR.estofado}
@@ -84,217 +95,283 @@ function Pilha({
         strokeWidth="0.6"
       />
     ));
+  const fixas = 4;
+  const moveis = Math.max(2, Math.round((PISO - fixas * 5 - topo) / 5));
   return (
     <g>
-      <Barra a={[x - largura / 2 - 2, topoY - 50]} b={[x - largura / 2 - 2, 162]} l={1.4} />
-      <Barra a={[x + largura / 2 + 2, topoY - 50]} b={[x + largura / 2 + 2, 162]} l={1.4} />
-      {placas(4, 164 - 4 * 5)}
-      <g ref={mover(mov)}>{placas(Math.round((164 - 20 - topoY) / 5), topoY)}</g>
-    </g>
-  );
-}
-
-/* ---------------- Leg press ---------------- */
-
-/** Encosto reclinado, assento, pegadas laterais e trilho do carro. (x,y) = quadril. */
-export function LegPressBase({ x, y }: PecaProps) {
-  const H: Vec = [x, y];
-  const costas = dir(-170 - 90); // lado -y do tronco (para baixo)
-  const eixo = dir(-170);
-  const ini = mais(mais(H, costas, 14), eixo, -8);
-  const fim = mais(ini, eixo, 95);
-  const r = dir(-39);
-  const n = dir(51);
-  const pe0: Vec = [124.08, 73.13];
-  const t0 = mais(mais(pe0, n, 34), r, -30);
-  const t1 = mais(t0, r, 105);
-  return (
-    <g>
-      <Piso />
-      <Barra a={[30, 137]} b={[30, 164]} l={4} />
-      <Barra a={[88, 148]} b={[88, 164]} l={4} />
-      <Barra a={[t0[0], t0[1]]} b={[t0[0], 164]} l={4} />
-      <Barra a={[t1[0], t1[1]]} b={[t1[0], 164]} l={4} />
-      <Barra a={t0} b={t1} l={3.2} />
-      <Estofado a={ini} b={fim} l={9} />
-      <circle cx={x + 4} cy={y + 3} r="3" fill="none" stroke={COR.estrutura} strokeWidth="2" />
-    </g>
-  );
-}
-
-/** Plataforma + carro com anilhas, perpendicular ao trilho. (x,y) = tornozelo inicial. */
-export function LegPressCarro({ x, y, params, mover }: PecaProps) {
-  const r = dir(params?.angulo ?? -39);
-  const f = dir(params?.pe ?? -129.1);
-  const P = mais([x, y], r, 7.5);
-  const a = mais(P, f, -9);
-  const b = mais(P, f, 27);
-  const roda = mais(mais([x, y], dir(51), 34), r, 7.5);
-  return (
-    <g ref={mover({ tipo: 'transladar' })}>
-      <polygon points={pts(a, b, mais(b, r, 12), mais(a, r, 12))} fill={COR.estofado} />
-      <Barra a={mais(a, r, 6)} b={roda} l={3} />
-      <circle cx={roda[0]} cy={roda[1]} r="3" fill={COR.estrutura} />
-      <circle
-        cx={mais(mais(P, f, 9), r, 19)[0]}
-        cy={mais(mais(P, f, 9), r, 19)[1]}
-        r="12"
-        fill={COR.estofado}
-        stroke={COR.estrutura}
-        strokeWidth="1.2"
-      />
-      <circle
-        cx={mais(mais(P, f, 9), r, 19)[0]}
-        cy={mais(mais(P, f, 9), r, 19)[1]}
-        r="2.4"
-        fill={COR.estrutura}
-      />
-      <Barra a={a} b={b} l={3.6} />
-    </g>
-  );
-}
-
-/* ---------------- Supino na máquina ---------------- */
-
-/** Assento, encosto, coluna, alavanca superior e pilha. (x,y) = quadril. */
-export function SupinoMaquina({ x, y, params }: PecaProps) {
-  const T = params?.tronco ?? -98;
-  const costas = dir(T - 90);
-  const eixo = dir(T);
-  const ini = mais(mais([x, y], costas, 14), eixo, -6);
-  const fim = mais(ini, eixo, 72);
-  return (
-    <g>
-      <Piso />
-      <Barra a={[34, 164]} b={[34, 14]} l={4} />
-      <Barra a={[34, 14]} b={[106, 14]} l={4} />
-      <Barra a={[34, 92]} b={[50, 92]} l={3} />
-      <Barra a={[74, 134]} b={[74, 164]} l={4} />
-      <Barra a={[60, 164]} b={[90, 164]} l={4} />
-      <Estofado a={ini} b={fim} />
-      <Estofado a={[50, 129.5]} b={[96, 129.5]} />
-    </g>
-  );
-}
-
-/** Pegada na ponta de uma alavanca presa no pivô superior; a pilha sobe ao empurrar. */
-export function PegadaAlavanca({ x: x0, y: y0, params, mover }: PecaProps) {
-  let x = x0;
-  let y = y0;
-  const pivo: Vec = [params?.pivoX ?? 104, params?.pivoY ?? 20];
-  const m: Vec = [params?.maoX ?? 0, params?.maoY ?? 0];
-  x += m[0];
-  y += m[1];
-  return (
-    <g>
-      <Pilha x={18} topoY={112} mover={mover} mov={{ tipo: 'pilha', fator: 0.6 }} />
       <line
-        ref={mover({ tipo: 'caboPilha', topo: [18, 112], fator: 0.6 })}
-        x1="18"
-        y1="16"
-        x2="18"
-        y2="112"
+        x1={x - w / 2 - 2}
+        y1={topo - 60}
+        x2={x - w / 2 - 2}
+        y2={PISO - 2}
+        stroke={COR.estrutura}
+        strokeWidth="1.4"
+      />
+      <line
+        x1={x + w / 2 + 2}
+        y1={topo - 60}
+        x2={x + w / 2 + 2}
+        y2={PISO - 2}
+        stroke={COR.estrutura}
+        strokeWidth="1.4"
+      />
+      <line
+        ref={mover({ tipo: 'caboPilha', topo, origem, fator })}
+        x1={x}
+        y1={topo - 62}
+        x2={x}
+        y2={topo}
         stroke={COR.estrutura}
         strokeWidth="1"
       />
+      {placas(fixas, PISO - fixas * 5)}
+      <g ref={mover({ tipo: 'pilha', origem, fator })}>{placas(moveis, topo)}</g>
+    </g>
+  );
+}
+
+export function Cabo({ peca, a0, mover }: PecaProps) {
+  const o: Vec = [num(peca, 'ox', 0), num(peca, 'oy', 0)];
+  return (
+    <line
+      ref={mover({ tipo: 'cabo', origem: o })}
+      x1={o[0]}
+      y1={o[1]}
+      x2={a0[0]}
+      y2={a0[1]}
+      stroke={COR.estrutura}
+      strokeWidth="1.2"
+    />
+  );
+}
+
+export function Alavanca({ peca, a0, mover }: PecaProps) {
+  const o: Vec = [num(peca, 'px', 0), num(peca, 'py', 0)];
+  return (
+    <>
       <line
-        ref={mover({ tipo: 'cabo', origem: pivo })}
-        x1={pivo[0]}
-        y1={pivo[1]}
+        ref={mover({ tipo: 'cabo', origem: o })}
+        x1={o[0]}
+        y1={o[1]}
+        x2={a0[0]}
+        y2={a0[1]}
+        stroke={COR.estrutura}
+        strokeWidth={num(peca, 'l', 4)}
+        strokeLinecap="round"
+      />
+      <circle
+        cx={o[0]}
+        cy={o[1]}
+        r="3.4"
+        fill={COR.estofado}
+        stroke={COR.estrutura}
+        strokeWidth="1.4"
+      />
+    </>
+  );
+}
+
+/** Pegadas e acessórios presos à âncora: 0 vertical, 1 horizontal, 2 corda, 3 triângulo,
+ * 4 barra de puxada, 5 rolo, 6 almofada, 7 anilha, 8 barra reta. */
+export function Pegada({ peca, a0, mover }: PecaProps) {
+  const [x0, y0] = a0;
+  const x = x0 + num(peca, 'dx', 0);
+  const y = y0 + num(peca, 'dy', 0);
+  const metal = { fill: COR.estrutura };
+  const linha = {
+    fill: 'none',
+    stroke: COR.estrutura,
+    strokeWidth: 2.6,
+    strokeLinecap: 'round' as const,
+    strokeLinejoin: 'round' as const,
+  };
+  let forma: React.ReactNode;
+  switch (num(peca, 'tipo', 0)) {
+    case 0:
+      forma = <rect x={x - 2.6} y={y - 8} width="5.2" height="16" rx="2.6" {...metal} />;
+      break;
+    case 1:
+      forma = <rect x={x - 8} y={y - 2.6} width="16" height="5.2" rx="2.6" {...metal} />;
+      break;
+    case 2:
+      forma = (
+        <g {...linha} strokeWidth={2.2}>
+          <path
+            d={`M${x},${y - 7} L${x},${y - 1} M${x},${y - 1} L${x - 3},${y + 7} M${x},${y - 1} L${x + 3},${y + 7}`}
+          />
+          <circle cx={x - 3} cy={y + 7.5} r="1.6" fill={COR.estrutura} />
+          <circle cx={x + 3} cy={y + 7.5} r="1.6" fill={COR.estrutura} />
+        </g>
+      );
+      break;
+    case 3:
+      forma = <path d={`M${x - 7},${y + 3} L${x},${y - 7} L${x + 7},${y + 3} Z`} {...linha} />;
+      break;
+    case 4:
+      forma = (
+        <path
+          d={`M${x - 9},${y + 4} L${x - 4},${y} L${x + 4},${y} L${x + 9},${y + 4}`}
+          {...linha}
+        />
+      );
+      break;
+    case 5:
+      forma = (
+        <circle
+          cx={x}
+          cy={y}
+          r={num(peca, 'r', 6)}
+          fill={COR.estofado}
+          stroke={COR.estrutura}
+          strokeWidth="1"
+        />
+      );
+      break;
+    case 6: {
+      const h = num(peca, 'horizontal', 0) === 1;
+      forma = h ? (
+        <rect
+          x={x - 12}
+          y={y - 4}
+          width="24"
+          height="8"
+          rx="4"
+          fill={COR.estofado}
+          stroke={COR.estrutura}
+          strokeWidth="0.8"
+        />
+      ) : (
+        <rect
+          x={x - 4}
+          y={y - 10}
+          width="8"
+          height="20"
+          rx="4"
+          fill={COR.estofado}
+          stroke={COR.estrutura}
+          strokeWidth="0.8"
+        />
+      );
+      break;
+    }
+    case 7:
+      forma = (
+        <>
+          <circle
+            cx={x}
+            cy={y}
+            r="11"
+            fill={COR.estofado}
+            stroke={COR.estrutura}
+            strokeWidth="1.2"
+          />
+          <circle cx={x} cy={y} r="2.4" fill={COR.estrutura} />
+        </>
+      );
+      break;
+    default:
+      forma = <rect x={x - 3} y={y - 3} width="6" height="6" rx="1.5" {...metal} />;
+  }
+  return <g ref={mover({ tipo: 'transladar' })}>{forma}</g>;
+}
+
+/** Banco e encosto vistos de frente. (x, y) = centro do topo do assento; params.topo = topo do encosto. */
+export function AssentoFrontal({ peca }: PecaProps) {
+  const x = peca.x ?? 120;
+  const y = peca.y ?? 125;
+  const topo = num(peca, 'topo', 56);
+  return (
+    <g>
+      <rect x={x - 21} y={topo} width="42" height={y - topo} rx="6" fill={COR.estofado} />
+      <rect
+        x={x - 27}
+        y={y}
+        width="54"
+        height="9"
+        rx="4.5"
+        fill={COR.estofado}
+        stroke={COR.estrutura}
+        strokeWidth="0.8"
+      />
+      <line
+        x1={x}
+        y1={y + 9}
         x2={x}
-        y2={y}
+        y2={PISO}
         stroke={COR.estrutura}
         strokeWidth="4"
         strokeLinecap="round"
       />
-      <circle
-        cx={pivo[0]}
-        cy={pivo[1]}
-        r="4"
+      <line
+        x1={x - 24}
+        y1={PISO}
+        x2={x + 24}
+        y2={PISO}
+        stroke={COR.estrutura}
+        strokeWidth="4"
+        strokeLinecap="round"
+      />
+    </g>
+  );
+}
+
+/**
+ * Carrinho do leg press: plataforma perpendicular ao trilho, corpo do carrinho apoiado no trilho
+ * com rodas e anilhas presas. Âncora = tornozelo; params.angulo = direção do trilho;
+ * params.trilho = distância do tornozelo ao trilho.
+ */
+export function CarroTrilho({ peca, a0, mover }: PecaProps) {
+  const ang = num(peca, 'angulo', -45);
+  const r = dir(ang); // ao longo do trilho (sobe)
+  const n = dir(ang + 90); // do pé para o trilho
+  const f = dir(ang - 90); // ao longo da plataforma (para os dedos)
+  const dist = num(peca, 'trilho', 30);
+  const P = mais(a0, r, 7.5); // superfície da plataforma
+  const R0 = mais(a0, n, dist);
+  const q1 = mais(P, f, 24);
+  const q2 = mais(q1, r, 12);
+  const q4 = mais(mais(R0, r, 7.5), n, -4.5);
+  const q3 = mais(q4, r, 16);
+  const anilha = mais(mais(P, f, 4), r, 20);
+  const roda1 = mais(mais(R0, r, 9.5), n, -1.6);
+  const roda2 = mais(mais(R0, r, 21.5), n, -1.6);
+  return (
+    <g ref={mover({ tipo: 'transladar' })}>
+      <polygon
+        points={pts(mais(P, f, -10), q1, q2, q3, q4)}
         fill={COR.estofado}
         stroke={COR.estrutura}
-        strokeWidth="1.5"
+        strokeWidth="1"
+        strokeLinejoin="round"
       />
-      <g ref={mover({ tipo: 'transladar' })}>
-        <rect x={x - 2.6} y={y - 8} width="5.2" height="16" rx="2.6" fill={COR.estrutura} />
-      </g>
-    </g>
-  );
-}
-
-/* ---------------- Puxada frontal ---------------- */
-
-/** Banco, rolo das coxas, coluna e polias. (x,y) = quadril. */
-export function PuxadorBase({ x }: PecaProps) {
-  return (
-    <g>
-      <Piso />
-      <Barra a={[170, 164]} b={[170, 5]} l={4} />
-      <Barra a={[98, 5]} b={[196, 5]} l={4} />
-      <Barra a={[x - 1, 142]} b={[x - 1, 164]} l={4} />
-      <Barra a={[x - 16, 164]} b={[x + 14, 164]} l={4} />
-      <Barra a={[x + 2, 152]} b={[170, 152]} l={3} />
-      <Estofado a={[x - 22, 137.5]} b={[x + 22, 137.5]} />
-      <Barra a={[x + 41, 104]} b={[170, 104]} l={3} />
-      <circle cx="190" cy="8" r="4" fill={COR.estofado} stroke={COR.estrutura} strokeWidth="1.5" />
-    </g>
-  );
-}
-
-/** Barra presa ao cabo; a pilha sobe quando o cabo é puxado. (x,y) = mão inicial. */
-export function PuxadorBarra({ x: x0, y: y0, params, mover }: PecaProps) {
-  let x = x0;
-  let y = y0;
-  const polia: Vec = [params?.poliaX ?? 102, params?.poliaY ?? 10];
-  const m: Vec = [params?.maoX ?? 0, params?.maoY ?? 0];
-  x += m[0];
-  y += m[1];
-  return (
-    <g>
-      <Pilha x={190} topoY={110} mover={mover} mov={{ tipo: 'pilha', origem: polia, fator: 1 }} />
-      <line
-        ref={mover({ tipo: 'caboPilha', topo: [190, 110], origem: polia, fator: 1 })}
-        x1="190"
-        y1="15"
-        x2="190"
-        y2="110"
+      <circle
+        cx={anilha[0]}
+        cy={anilha[1]}
+        r="12.5"
+        fill={COR.estofado}
+        stroke={COR.estrutura}
+        strokeWidth="1.4"
+      />
+      <circle
+        cx={anilha[0]}
+        cy={anilha[1]}
+        r="8"
+        fill="none"
         stroke={COR.estrutura}
         strokeWidth="1"
       />
+      <circle cx={anilha[0]} cy={anilha[1]} r="2.6" fill={COR.estrutura} />
+      <circle cx={roda1[0]} cy={roda1[1]} r="2.8" fill={COR.estrutura} />
+      <circle cx={roda2[0]} cy={roda2[1]} r="2.8" fill={COR.estrutura} />
       <line
-        ref={mover({ tipo: 'cabo', origem: polia })}
-        x1={polia[0]}
-        y1={polia[1]}
-        x2={x}
-        y2={y}
+        x1={mais(P, f, -12)[0]}
+        y1={mais(P, f, -12)[1]}
+        x2={q1[0]}
+        y2={q1[1]}
         stroke={COR.estrutura}
-        strokeWidth="1.2"
+        strokeWidth="4.5"
+        strokeLinecap="round"
       />
-      <circle
-        cx={polia[0]}
-        cy={polia[1]}
-        r="4"
-        fill={COR.estofado}
-        stroke={COR.estrutura}
-        strokeWidth="1.5"
-      />
-      <g ref={mover({ tipo: 'transladar' })}>
-        <path
-          d={`M${x - 9},${y + 4} L${x - 4},${y} L${x + 4},${y} L${x + 9},${y + 4}`}
-          fill="none"
-          stroke={COR.estrutura}
-          strokeWidth="2.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </g>
     </g>
-  );
-}
-
-/** Rolo que trava as coxas (desenhado na frente do personagem). */
-export function RoloCoxa({ x, y }: PecaProps) {
-  return (
-    <circle cx={x} cy={y} r="6.5" fill={COR.estofado} stroke={COR.estrutura} strokeWidth="1" />
   );
 }

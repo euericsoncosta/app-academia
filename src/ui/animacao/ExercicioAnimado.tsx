@@ -1,19 +1,20 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
+  direcao,
   distancia,
   estadoNoTempo,
+  pontoAncorado,
   pontosDaPose,
   poseNoProgresso,
-  posicaoEfetor,
-  COMPRIMENTOS as L,
   PALCO,
   type AnimacaoExercicio,
   type Efetor,
-  type Pose,
+  type Pontos,
+  type PontosMembro,
   type Vec,
 } from '../../core/animacao';
 import { animacaoDe } from '../../data/animacoes';
-import { Personagem, type GrupoRig } from './Personagem';
+import { Personagem, type Segmento } from './Personagem';
 import type { Movimento } from './equipamentos';
 import { PECAS } from './pecas';
 import { COR } from './formas';
@@ -27,6 +28,8 @@ interface Props {
   progressoFixo?: number;
   /** Congela num instante do ciclo (segundos), com easing e pulso. Usado para gerar GIFs. */
   tempoFixo?: number;
+  /** Chamado a cada quadro desenhado com o progresso do movimento (0..1). */
+  aoQuadro?: (u: number) => void;
   className?: string;
 }
 
@@ -34,62 +37,61 @@ interface Movel {
   el: SVGElement;
   mov: Movimento;
   efetor: Efetor;
+  ao: number;
+  perp: number;
+  a0: Vec;
 }
 
-const f1 = (n: number) => n.toFixed(2);
+const f2 = (n: number) => n.toFixed(2);
+const DESLOC_DISTANTE: Vec = [1.5, -2.5]; // no referencial do tronco
 
-function transformsDaPose(p: Pose): Record<GrupoRig, string> {
-  const b = (x: { ombro: number; cotovelo: number; punho: number }) => [
-    `rotate(${f1(x.ombro)})`,
-    `translate(${L.braco},0) rotate(${f1(x.cotovelo)})`,
-    `translate(${L.antebraco},0) rotate(${f1(x.punho)})`,
-  ];
-  const pe = (x: { quadril: number; joelho: number; tornozelo: number }) => [
-    `rotate(${f1(x.quadril)})`,
-    `translate(${L.coxa},0) rotate(${f1(x.joelho)})`,
-    `translate(${L.canela},0) rotate(${f1(x.tornozelo)})`,
-  ];
-  const [bp1, bp2, bp3] = b(p.bracoProx);
-  const [bd1, bd2, bd3] = b(p.bracoDist);
-  const [pp1, pp2, pp3] = pe(p.pernaProx);
-  const [pd1, pd2, pd3] = pe(p.pernaDist);
-  return {
-    raiz: `translate(${f1(p.raiz[0])},${f1(p.raiz[1])}) rotate(${f1(p.tronco)})`,
-    cabeca: `translate(${L.tronco},0) rotate(${f1(p.cabeca)})`,
-    bracoProx1: bp1!,
-    bracoProx2: bp2!,
-    bracoProx3: bp3!,
-    bracoDist1: bd1!,
-    bracoDist2: bd2!,
-    bracoDist3: bd3!,
-    pernaProx1: pp1!,
-    pernaProx2: pp2!,
-    pernaProx3: pp3!,
-    pernaDist1: pd1!,
-    pernaDist2: pd2!,
-    pernaDist3: pd3!,
+function transformSegmento(inicio: Vec, ang: number, proj: number, espelho: number): string {
+  return `translate(${f2(inicio[0])},${f2(inicio[1])}) rotate(${f2(ang)}) scale(${f2(proj)},${espelho})`;
+}
+
+function transformsDosPontos(k: Pontos, tronco: number, cabeca: number): Map<Segmento, string> {
+  const t = new Map<Segmento, string>();
+  t.set('tronco', `translate(${f2(k.quadril[0])},${f2(k.quadril[1])}) rotate(${f2(tronco)})`);
+  t.set('cabeca', `translate(${f2(k.ombro[0])},${f2(k.ombro[1])}) rotate(${f2(tronco + cabeca)})`);
+  const membro = (nome: 'bracoProx' | 'bracoDist' | 'pernaProx' | 'pernaDist', m: PontosMembro) => {
+    const inicios = [m.base, m.meio, m.ponta];
+    for (let i = 0; i < 3; i++)
+      t.set(
+        `${nome}${(i + 1) as 1 | 2 | 3}`,
+        transformSegmento(inicios[i]!, m.abs[i]!, m.proj[i]!, m.espelho),
+      );
   };
+  membro('bracoProx', k.bracoProx);
+  membro('bracoDist', k.bracoDist);
+  membro('pernaProx', k.pernaProx);
+  membro('pernaDist', k.pernaDist);
+  const [c, s] = direcao(tronco);
+  t.set(
+    'ladoDistante',
+    `translate(${f2(c * DESLOC_DISTANTE[0] - s * DESLOC_DISTANTE[1])},${f2(s * DESLOC_DISTANTE[0] + c * DESLOC_DISTANTE[1])})`,
+  );
+  return t;
 }
 
-function aplicarMovel(m: Movel, atual: Vec, inicial: Vec) {
-  const d: Vec = [atual[0] - inicial[0], atual[1] - inicial[1]];
+function aplicarMovel(m: Movel, atual: Vec) {
+  const d: Vec = [atual[0] - m.a0[0], atual[1] - m.a0[1]];
   const subida = (mov: { origem?: Vec; fator: number }) =>
     (mov.origem
-      ? distancia(atual, mov.origem) - distancia(inicial, mov.origem)
+      ? distancia(atual, mov.origem) - distancia(m.a0, mov.origem)
       : Math.hypot(d[0], d[1])) * mov.fator;
   switch (m.mov.tipo) {
     case 'transladar':
-      m.el.setAttribute('transform', `translate(${f1(d[0])},${f1(d[1])})`);
+      m.el.setAttribute('transform', `translate(${f2(d[0])},${f2(d[1])})`);
       break;
     case 'cabo':
-      m.el.setAttribute('x2', f1(atual[0] + (m.mov.desloc?.[0] ?? 0)));
-      m.el.setAttribute('y2', f1(atual[1] + (m.mov.desloc?.[1] ?? 0)));
+      m.el.setAttribute('x2', f2(atual[0]));
+      m.el.setAttribute('y2', f2(atual[1]));
       break;
     case 'pilha':
-      m.el.setAttribute('transform', `translate(0,${f1(-subida(m.mov))})`);
+      m.el.setAttribute('transform', `translate(0,${f2(-subida(m.mov))})`);
       break;
     case 'caboPilha':
-      m.el.setAttribute('y2', f1(m.mov.topo[1] - subida(m.mov)));
+      m.el.setAttribute('y2', f2(m.mov.topo - subida(m.mov)));
       break;
   }
 }
@@ -109,14 +111,24 @@ function usePrefereMenosMovimento(): boolean {
   return v;
 }
 
+const chaveMembro = (e: Efetor) =>
+  (
+    ({
+      maoProx: 'bracoProx',
+      maoDist: 'bracoDist',
+      peProx: 'pernaProx',
+      peDist: 'pernaDist',
+    }) as const
+  )[e];
+
 /** Seta do movimento concêntrico (usada quando a animação está desligada). */
 function SetaMovimento({ anim }: { anim: AnimacaoExercicio }) {
-  const e = anim.trilhos[0];
-  if (!e) return null;
-  const a = posicaoEfetor(anim.poses[0]!, e);
-  const b = posicaoEfetor(anim.poses[anim.poses.length - 1]!, e);
+  const e = anim.setaEfetor ?? anim.trilhos[0] ?? 'maoProx';
+  const vista = anim.vista ?? 'lateral';
+  const a = pontosDaPose(anim.poses[0]!, vista)[chaveMembro(e)].ponta;
+  const b = pontosDaPose(anim.poses[anim.poses.length - 1]!, vista)[chaveMembro(e)].ponta;
   const ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
-  const lado = anim.setaLado ?? 1;
+  const lado = anim.setaLado;
   const off: Vec = [-Math.sin(ang) * 22 * lado, Math.cos(ang) * 22 * lado];
   const p1: Vec = [a[0] + off[0], a[1] + off[1]];
   const p2: Vec = [b[0] + off[0] - Math.cos(ang) * 4, b[1] + off[1] - Math.sin(ang) * 4];
@@ -141,51 +153,50 @@ export function ExercicioAnimado({
   controles = true,
   progressoFixo,
   tempoFixo,
+  aoQuadro,
   className,
 }: Props) {
   const anim = animacaoDe(id);
+  const vista = anim?.vista ?? 'lateral';
   const svgRef = useRef<SVGSVGElement>(null);
-  const grupos = useRef(new Map<GrupoRig, SVGGElement>());
+  const segmentos = useRef(new Map<Segmento, SVGGElement>());
   const moveis = useRef<Movel[]>([]);
+  const aoQuadroRef = useRef(aoQuadro);
   const [pausado, setPausado] = useState(false);
   const [visivel, setVisivel] = useState(true);
   const reduzido = usePrefereMenosMovimento();
   const t0 = useRef(0);
   const tPausa = useRef(0);
 
+  useEffect(() => {
+    aoQuadroRef.current = aoQuadro;
+  }, [aoQuadro]);
+
   const reg = useCallback(
-    (nome: GrupoRig) => (el: SVGGElement | null) => {
-      if (el) grupos.current.set(nome, el);
-      else grupos.current.delete(nome);
+    (nome: Segmento) => (el: SVGGElement | null) => {
+      if (el) segmentos.current.set(nome, el);
+      else segmentos.current.delete(nome);
     },
     [],
   );
 
-  const iniciais = useMemo(() => {
-    const m = new Map<Efetor, Vec>();
-    if (anim)
-      for (const e of ['maoProx', 'maoDist', 'peProx', 'peDist'] as const)
-        m.set(e, posicaoEfetor(anim.poses[0]!, e));
-    return m;
-  }, [anim]);
+  const pontos0 = useMemo(() => (anim ? pontosDaPose(anim.poses[0]!, vista) : null), [anim, vista]);
 
   const desenhar = useCallback(
     (u: number, pulso: number) => {
       if (!anim) return;
       const pose = poseNoProgresso(anim, u);
-      const tr = transformsDaPose(pose);
-      for (const [nome, el] of grupos.current) el.setAttribute('transform', tr[nome]);
-      const pts = pontosDaPose(pose);
-      const atual: Record<Efetor, Vec> = {
-        maoProx: pts.bracoProx.ponta,
-        maoDist: pts.bracoDist.ponta,
-        peProx: pts.pernaProx.ponta,
-        peDist: pts.pernaDist.ponta,
-      };
-      for (const m of moveis.current) aplicarMovel(m, atual[m.efetor], iniciais.get(m.efetor)!);
+      const k = pontosDaPose(pose, vista);
+      const tr = transformsDosPontos(k, pose.tronco, pose.cabeca);
+      for (const [nome, el] of segmentos.current) {
+        const v = tr.get(nome);
+        if (v) el.setAttribute('transform', v);
+      }
+      for (const m of moveis.current) aplicarMovel(m, pontoAncorado(k, m.efetor, m.ao, m.perp));
       svgRef.current?.style.setProperty('--pulso', pulso.toFixed(3));
+      aoQuadroRef.current?.(u);
     },
-    [anim, iniciais],
+    [anim, vista],
   );
 
   // Primeiro quadro (antes da pintura) para não piscar a pose neutra.
@@ -196,7 +207,10 @@ export function ExercicioAnimado({
       const st = estadoNoTempo(anim.tempos, tempoFixo);
       desenhar(st.u, st.pulso);
     } else if (progressoFixo !== undefined) desenhar(progressoFixo, 1);
-    else desenhar(0, 0.35);
+    else {
+      const st = estadoNoTempo(anim.tempos, tPausa.current);
+      desenhar(st.u, st.pulso);
+    }
   }, [anim, reduzido, progressoFixo, tempoFixo, desenhar]);
 
   // Só anima quando aparece na tela (economiza bateria na lista da prévia).
@@ -231,34 +245,46 @@ export function ExercicioAnimado({
     return () => cancelAnimationFrame(raf);
   }, [anim, reduzido, pausado, visivel, progressoFixo, tempoFixo, desenhar]);
 
-  if (!anim) return null;
+  if (!anim || !pontos0) return null;
 
-  const mover = (efetor: Efetor | undefined) => (mov: Movimento) => (el: SVGElement | null) => {
-    moveis.current = moveis.current.filter((m) => m.el.isConnected && m.el !== el);
-    if (el && efetor) moveis.current.push({ el, mov, efetor });
-  };
+  const [vx, vy, vw, vh] = anim.enquadramento ?? [0, 0, PALCO.largura, PALCO.altura];
   const pecas = (frente: boolean) =>
     anim.equipamento
-      .filter((p) => (p.params?.frente === 1) === frente)
+      .filter((p) => !!p.frente === frente)
       .map((p, i) => {
         const Peca = PECAS[p.peca];
-        return Peca ? (
-          <Peca key={`${p.peca}-${i}`} x={p.x} y={p.y} params={p.params} mover={mover(p.segue)} />
-        ) : null;
+        if (!Peca) return null;
+        const ao = p.ancora?.ao ?? 0;
+        const perp = p.ancora?.perp ?? 0;
+        const a0: Vec = p.segue ? pontoAncorado(pontos0, p.segue, ao, perp) : [p.x ?? 0, p.y ?? 0];
+        const mover = (mov: Movimento) => (el: SVGElement | null) => {
+          moveis.current = moveis.current.filter((m) => m.el.isConnected && m.el !== el);
+          if (el && p.segue) moveis.current.push({ el, mov, efetor: p.segue, ao, perp, a0 });
+        };
+        return <Peca key={`${p.peca}-${i}`} peca={p} a0={a0} mover={mover} segue={p.segue} />;
       });
 
   return (
     <div className={`animacao ${className ?? ''}`} style={{ maxWidth: largura }}>
       <svg
         ref={svgRef}
-        viewBox={`0 0 ${PALCO.largura} ${PALCO.altura}`}
+        viewBox={`${vx} ${vy} ${vw} ${vh}`}
         role="img"
         aria-label={anim.descricao}
         className="animacao__palco"
       >
-        <rect width={PALCO.largura} height={PALCO.altura} fill={COR.fundo} />
+        <rect x={vx} y={vy} width={vw} height={vh} fill={COR.fundo} />
+        <line
+          x1={vx + 4}
+          y1={PALCO.piso}
+          x2={vx + vw - 4}
+          y2={PALCO.piso}
+          stroke={COR.piso}
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
         {pecas(false)}
-        <Personagem reg={reg} musculos={anim.musculos} />
+        <Personagem reg={reg} musculos={anim.musculos} vista={vista} />
         {pecas(true)}
         {reduzido && <SetaMovimento anim={anim} />}
       </svg>

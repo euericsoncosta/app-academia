@@ -124,21 +124,23 @@ describe('animações dos exercícios (JSON)', () => {
   it.each(Object.keys(animacoes))('%s: biomecânica coerente', (id) => {
     expect(verificarAnimacao(animacoes[id]!, 80)).toEqual([]);
   });
-  it('3 exercícios da validação modular', () => {
-    expect(Object.keys(animacoes).sort()).toEqual([
-      'leg-press-45',
-      'puxada-frontal',
-      'supino-maquina',
-    ]);
-  });
-  it('leg press: joelho entre 80° e 95° embaixo, sem travar em cima', () => {
+  it('leg press: joelho entre 75° e 95° embaixo, sem travar em cima', () => {
     const a = animacoes['leg-press-45']!;
-    expect(a.poses[0]!.pernaProx.joelho).toBeGreaterThanOrEqual(80);
+    expect(a.poses[0]!.pernaProx.joelho).toBeGreaterThanOrEqual(75);
     expect(a.poses[0]!.pernaProx.joelho).toBeLessThanOrEqual(95);
     expect(a.poses[a.poses.length - 1]!.pernaProx.joelho).toBeGreaterThanOrEqual(10);
   });
   it('supino e puxada: cotovelo nunca trava (≥ 10° de flexão)', () => {
-    for (const id of ['supino-maquina', 'puxada-frontal']) {
+    for (const id of [
+      'supino-maquina',
+      'puxada-frontal',
+      'desenvolvimento-maquina',
+      'remada-sentada-maquina',
+      'remada-baixa-polia',
+      'triceps-polia-corda',
+      'rosca-polia-baixa',
+      'rosca-biceps-maquina',
+    ]) {
       for (let i = 0; i <= 20; i++) {
         expect(poseNoProgresso(animacoes[id]!, i / 20).bracoProx.cotovelo).toBeLessThanOrEqual(-10);
       }

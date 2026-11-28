@@ -13,7 +13,11 @@ export function suavizar(t: number): number {
   return 0.5 - 0.5 * Math.cos(Math.PI * x);
 }
 
-function lerpProj(a: Projecao | undefined, b: Projecao | undefined, t: number): Projecao | undefined {
+function lerpProj(
+  a: Projecao | undefined,
+  b: Projecao | undefined,
+  t: number,
+): Projecao | undefined {
   if (!a && !b) return undefined;
   const x = a ?? [1, 1, 1];
   const y = b ?? [1, 1, 1];

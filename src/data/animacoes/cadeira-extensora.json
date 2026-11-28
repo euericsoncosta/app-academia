@@ -1,0 +1,96 @@
+{
+  "id": "cadeira-extensora",
+  "descricao": "Cadeira extensora: sentado com as costas apoiadas e o rolo à frente das canelas, estende os joelhos até quase esticar, segura um instante e desce devagar.",
+  "musculos": ["quadriceps"],
+  "equipamento": [
+    {
+      "peca": "estofado",
+      "pontos": [
+        [66, 125.5],
+        [121, 125.5]
+      ],
+      "params": { "l": 9 }
+    },
+    {
+      "peca": "estrutura",
+      "pontos": [
+        [88, 130],
+        [88, 164]
+      ],
+      "params": { "l": 4 }
+    },
+    {
+      "peca": "estrutura",
+      "pontos": [
+        [70, 164],
+        [110, 164]
+      ],
+      "params": { "l": 4 }
+    },
+    {
+      "peca": "estofado",
+      "pontos": [
+        [66.4, 117.2],
+        [61.2, 57.4]
+      ],
+      "params": { "l": 9 }
+    },
+    {
+      "peca": "estrutura",
+      "pontos": [
+        [44, 164],
+        [44, 60],
+        [60, 60]
+      ],
+      "params": { "l": 3.5 }
+    },
+    { "peca": "pilha", "x": 24, "y": 110, "segue": "peProx", "params": { "fator": 0.45 } },
+    {
+      "peca": "alavanca",
+      "segue": "peProx",
+      "params": { "px": 124, "py": 112, "l": 3.5 },
+      "ancora": { "ao": -4, "perp": -9 }
+    },
+    { "peca": "disco", "x": 124, "y": 112, "params": { "r": 4, "estilo": 1 }, "frente": true },
+    {
+      "peca": "pegada",
+      "segue": "peProx",
+      "params": { "tipo": 5 },
+      "ancora": { "ao": -4, "perp": -9 },
+      "frente": true
+    }
+  ],
+  "poses": [
+    {
+      "raiz": [80, 112],
+      "tronco": -95,
+      "cabeca": 0,
+      "bracoProx": { "ombro": -171, "cotovelo": -31.8, "punho": -2.2 },
+      "bracoDist": { "ombro": -171, "cotovelo": -31.8, "punho": -2.2 },
+      "pernaProx": { "quadril": 95, "joelho": 90, "tornozelo": -90 },
+      "pernaDist": { "quadril": 95, "joelho": 90, "tornozelo": -90 }
+    },
+    {
+      "raiz": [80, 112],
+      "tronco": -95,
+      "cabeca": 0,
+      "bracoProx": { "ombro": -171, "cotovelo": -31.8, "punho": -2.2 },
+      "bracoDist": { "ombro": -171, "cotovelo": -31.8, "punho": -2.2 },
+      "pernaProx": { "quadril": 95, "joelho": 10, "tornozelo": -90 },
+      "pernaDist": { "quadril": 95, "joelho": 10, "tornozelo": -90 }
+    }
+  ],
+  "trilhos": [],
+  "colisores": [
+    {
+      "nome": "assento",
+      "a": [50, 121],
+      "b": [120, 121],
+      "ladoProibido": 1,
+      "pontos": ["quadril", "ombro", "cabeca", "cotoveloProx", "cotoveloDist", "maoProx", "maoDist"]
+    }
+  ],
+  "setaLado": 1,
+  "setaEfetor": "peProx",
+  "tempos": { "concentrica": 1.2, "pausaFim": 0.3, "excentrica": 2, "pausaInicio": 0.5 }
+}
