@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
+  adiarLembreteBackup,
+  deveLembrarBackup,
   duracaoEstimadaSeg,
   indiceDiaSemana,
   indiceTreinoDoDia,
@@ -12,9 +14,10 @@ import { useApp } from '../contexto';
 import { FaixaSemanal } from '../components/FaixaSemanal';
 import { duracaoHumana, saudacao } from '../formato';
 import { iniciarTreino } from '../iniciarTreino';
+import { exportarBackup } from '../exportarBackup';
 
 export function Inicio() {
-  const { config, sessoes, sessaoAtiva, recarregar } = useApp();
+  const { config, sessoes, sessaoAtiva, recarregar, salvarConfig } = useApp();
   const nav = useNavigate();
   const [agora] = useState(() => Date.now());
   const programa = programaDoNivel(config.nivel);
@@ -25,6 +28,13 @@ export function Inicio() {
   const ativo = sessaoAtiva
     ? programas.find((p) => p.id === sessaoAtiva.programaId)?.dias[sessaoAtiva.dia]
     : undefined;
+
+  const lembrarBackup = deveLembrarBackup(sessoes.length, config, agora);
+
+  async function exportar() {
+    await exportarBackup();
+    await salvarConfig({ ultimoBackup: Date.now() });
+  }
 
   async function comecar() {
     await iniciarTreino(programa, idx, config);
@@ -78,6 +88,29 @@ export function Inicio() {
         </div>
         <FaixaSemanal dias={semana.dias} hoje={indiceDiaSemana(agora)} />
       </section>
+
+      {lembrarBackup && (
+        <section className="card pilha" aria-labelledby="t-backup">
+          <h2 id="t-backup" className="h3">
+            Hora do backup
+          </h2>
+          <p className="muted pequeno">
+            Você já tem {sessoes.length} treinos salvos só neste aparelho. Exporte um backup para
+            não perder seu histórico.
+          </p>
+          <button className="btn btn--largo" onClick={exportar}>
+            Exportar backup
+          </button>
+          <button
+            className="btn btn--fantasma"
+            onClick={() =>
+              salvarConfig({ lembreteBackupAdiadoAte: adiarLembreteBackup(Date.now()) })
+            }
+          >
+            Lembrar em 14 dias
+          </button>
+        </section>
+      )}
 
       <section className="contadores" aria-label="Resumo">
         <div className="card contador">

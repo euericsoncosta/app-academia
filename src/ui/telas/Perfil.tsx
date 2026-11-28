@@ -6,6 +6,8 @@ import { vibracao, voz } from '../../platform';
 import { useApp } from '../contexto';
 import { Interruptor } from '../components/Interruptor';
 import { Dialogo } from '../components/Dialogo';
+import { SeloEmBreve } from '../components/SeloEmBreve';
+import { exportarBackup } from '../exportarBackup';
 
 const NIVEIS: { id: Nivel; nome: string }[] = [
   { id: 'iniciante', nome: 'Iniciante' },
@@ -23,17 +25,9 @@ export function Perfil() {
   const [apagar, setApagar] = useState(false);
 
   async function exportar() {
-    const b = await repo.exportar();
-    const blob = new Blob([JSON.stringify(b, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `forja-backup-${new Date().toISOString().slice(0, 10)}.json`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    setMsg(`Backup exportado: ${b.sessoes.length} treinos.`);
+    const n = await exportarBackup();
+    await salvarConfig({ ultimoBackup: Date.now() });
+    setMsg(`Backup exportado: ${n} treinos.`);
   }
 
   async function lerArquivo(f: File | undefined) {
@@ -83,11 +77,15 @@ export function Perfil() {
               onClick={() => salvarConfig({ nivel: n.id })}
             >
               {n.nome}
+              {n.id !== 'iniciante' && <SeloEmBreve />}
             </button>
           ))}
         </div>
         {config.nivel !== 'iniciante' && (
-          <p className="muted pequeno">Programa próprio para este nível chega na próxima versão.</p>
+          <p className="muted pequeno">
+            Programa próprio para este nível chega na próxima versão. Até lá, você treina com o
+            Iniciante ABC.
+          </p>
         )}
       </section>
 
@@ -167,8 +165,10 @@ export function Perfil() {
           Seus dados
         </h2>
         <p className="muted pequeno">
-          Tudo fica só neste aparelho ({sessoes.length} treinos salvos). Exporte um backup de vez em
-          quando.
+          Tudo fica só neste aparelho ({sessoes.length} treinos salvos).{' '}
+          {config.ultimoBackup
+            ? `Último backup: ${new Date(config.ultimoBackup).toLocaleDateString('pt-BR')}.`
+            : 'Nenhum backup exportado ainda.'}
         </p>
         <button className="btn btn--largo" onClick={exportar}>
           Exportar backup
@@ -190,7 +190,11 @@ export function Perfil() {
       </section>
 
       <p className="muted xs centro" style={{ textAlign: 'center' }}>
-        FORJA v{__APP_VERSION__} · Não substitui avaliação profissional.
+        FORJA{' '}
+        <span data-testid="versao">
+          v{__APP_VERSION__} ({__APP_COMMIT__})
+        </span>{' '}
+        · Não substitui avaliação profissional.
       </p>
 
       {msg && (

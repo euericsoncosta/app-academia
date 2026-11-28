@@ -3,6 +3,7 @@ import { HashRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'r
 import { ProvedorApp } from './estado';
 import { useApp } from './contexto';
 import { NavInferior } from './components/NavInferior';
+import { AvisoAtualizacao } from './components/AvisoAtualizacao';
 import { Onboarding } from './telas/Onboarding';
 import { Inicio } from './telas/Inicio';
 import { Treinos } from './telas/Treinos';
@@ -48,6 +49,7 @@ function Rotas() {
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       {mostrarNav && <NavInferior />}
+      <AvisoAtualizacao />
     </>
   );
 }

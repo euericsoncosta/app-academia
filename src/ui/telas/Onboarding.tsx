@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import type { Nivel } from '../../core';
 import { useApp } from '../contexto';
 import { Bigorna } from '../svg/Bigorna';
+import { SeloEmBreve } from '../components/SeloEmBreve';
 
 const NIVEIS: { id: Nivel; nome: string; desc: string }[] = [
   {
@@ -72,6 +73,7 @@ export function Onboarding() {
               >
                 <span className="titulo" style={{ fontSize: 'var(--fs-lg)' }}>
                   {n.nome}
+                  {n.id !== 'iniciante' && <SeloEmBreve />}
                 </span>
                 <span className="muted pequeno">{n.desc}</span>
               </button>
