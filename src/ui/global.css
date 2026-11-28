@@ -847,9 +847,12 @@ dialog::backdrop {
 .busca__campo:focus {
   outline: none;
 }
+.card--link.pilha {
+  display: flex;
+}
 .texto-lista {
   margin: 0;
-  padding-left: var(--sp-5);
+  padding-left: var(--sp-6);
   display: grid;
   gap: var(--sp-2);
 }
@@ -863,4 +866,12 @@ dialog::backdrop {
 }
 .tabela .selo {
   margin-left: var(--sp-2);
+}
+
+/* Links dentro de texto (guia, aquecimento, onboarding, detalhe) */
+p a:not(.btn) {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-weight: 600;
 }

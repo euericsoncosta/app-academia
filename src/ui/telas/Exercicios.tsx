@@ -200,7 +200,9 @@ export function ExercicioDetalhe() {
     };
   }, [id]);
   // Ao trocar de exercício pela lista de alternativas, volta ao topo.
-  useEffect(() => window.scrollTo(0, 0), [id]);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [id]);
 
   const pontos = useMemo(
     () =>
