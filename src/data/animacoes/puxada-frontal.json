@@ -1,0 +1,101 @@
+{
+  "id": "puxada-frontal",
+  "descricao": "Puxada frontal: sentado com as coxas travadas, puxa a barra pela frente do rosto até a parte alta do peito levando os cotovelos para baixo e sobe devagar.",
+  "musculos": ["dorsal", "biceps"],
+  "equipamento": [
+    {
+      "peca": "puxadorBase",
+      "x": 96,
+      "y": 124
+    },
+    {
+      "peca": "puxadorBarra",
+      "x": 102,
+      "y": 19,
+      "params": {
+        "poliaX": 102,
+        "poliaY": 7,
+        "maoX": 0.4,
+        "maoY": -3.6
+      },
+      "segue": "maoProx"
+    },
+    {
+      "peca": "roloCoxa",
+      "x": 137,
+      "y": 104,
+      "params": {
+        "frente": 1
+      }
+    }
+  ],
+  "poses": [
+    {
+      "raiz": [96, 124],
+      "tronco": -100,
+      "cabeca": 0,
+      "bracoProx": {
+        "ombro": 36.5,
+        "cotovelo": -23.1,
+        "punho": 2.5
+      },
+      "bracoDist": {
+        "ombro": 36.5,
+        "cotovelo": -23.1,
+        "punho": 2.5
+      },
+      "pernaProx": {
+        "quadril": 89.5,
+        "joelho": 99.5,
+        "tornozelo": -89
+      },
+      "pernaDist": {
+        "quadril": 89.5,
+        "joelho": 99.5,
+        "tornozelo": -89
+      }
+    },
+    {
+      "raiz": [96, 124],
+      "tronco": -100,
+      "cabeca": 0,
+      "bracoProx": {
+        "ombro": 172.7,
+        "cotovelo": -143,
+        "punho": -21.7
+      },
+      "bracoDist": {
+        "ombro": 172.7,
+        "cotovelo": -143,
+        "punho": -21.7
+      },
+      "pernaProx": {
+        "quadril": 89.5,
+        "joelho": 99.5,
+        "tornozelo": -89
+      },
+      "pernaDist": {
+        "quadril": 89.5,
+        "joelho": 99.5,
+        "tornozelo": -89
+      }
+    }
+  ],
+  "trilhos": ["maoProx", "maoDist"],
+  "tempos": {
+    "concentrica": 1.2,
+    "pausaFim": 0.3,
+    "excentrica": 2,
+    "pausaInicio": 0.5
+  },
+  "colisores": [
+    {
+      "nome": "assento",
+      "a": [60, 133],
+      "b": [130, 133],
+      "ladoProibido": 1,
+      "pontos": ["quadril", "ombro", "cabeca", "cotoveloProx", "cotoveloDist", "maoProx", "maoDist"]
+    }
+  ],
+  "setaLado": -1
+}

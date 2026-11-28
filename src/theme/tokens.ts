@@ -16,6 +16,8 @@ export const colors = {
   danger: '#FF5A5F',
   text: '#F2F4F7',
   textMuted: '#8A93A6',
+  /** Pele do personagem das animações (tom neutro quente). */
+  pele: '#C99272',
 } as const;
 
 export const fontSize = { xs: 12, sm: 14, md: 16, lg: 20, xl: 28, xxl: 40, display: 64 } as const;

@@ -18,6 +18,8 @@ import { useApp } from '../contexto';
 import { kg, mmss, numero } from '../formato';
 import { Dialogo } from '../components/Dialogo';
 import { IlustracaoGrupo } from '../svg/IlustracaoGrupo';
+import { FiguraExercicio } from '../animacao/FiguraExercicio';
+import { temAnimacao } from '../../data/animacoes/ids';
 import { IconeFechar, IconeMais, IconeMenos } from '../svg/Icones';
 
 const RAIO = 45;
@@ -307,17 +309,27 @@ export function Player() {
               Pular
             </button>
           </div>
-          <p className="muted pequeno">
-            Próximo: <strong style={{ color: 'var(--color-text)' }}>{ex?.nome}</strong> · série{' '}
-            {estado.serie} de {item.series}
-          </p>
+          <div className="pilha" style={{ width: '100%', gap: 'var(--sp-2)' }}>
+            <p className="muted pequeno">
+              Próximo: <strong style={{ color: 'var(--color-text)' }}>{ex?.nome}</strong> · série{' '}
+              {estado.serie} de {item.series}
+            </p>
+            {ex && temAnimacao(ex.id) && (
+              <FiguraExercicio exercicioId={ex.id} grupo={ex.grupo} largura={220} />
+            )}
+          </div>
         </section>
       ) : (
         <section className="pilha cresce" style={{ gap: 'var(--sp-4)' }}>
+          {ex && temAnimacao(ex.id) && (
+            <FiguraExercicio exercicioId={ex.id} grupo={ex.grupo} largura={300} />
+          )}
           <div className="item-ex">
-            <div className="item-ex__fig">
-              <IlustracaoGrupo grupo={ex?.grupo ?? 'peito'} tamanho={64} />
-            </div>
+            {!(ex && temAnimacao(ex.id)) && (
+              <div className="item-ex__fig">
+                <IlustracaoGrupo grupo={ex?.grupo ?? 'peito'} tamanho={64} />
+              </div>
+            )}
             <div className="pilha" style={{ gap: 'var(--sp-1)' }}>
               <span className="rotulo">{ex?.equipamento}</span>
               <h1 style={{ fontSize: 'var(--fs-xl)' }}>{ex?.nome}</h1>

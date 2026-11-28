@@ -1,0 +1,98 @@
+{
+  "id": "leg-press-45",
+  "descricao": "Leg press: deitado no encosto, empurra a plataforma estendendo os joelhos sem travar e volta devagar até cerca de 90 graus, com o quadril apoiado.",
+  "musculos": ["quadriceps", "gluteos"],
+  "equipamento": [
+    {
+      "peca": "legPressBase",
+      "x": 96,
+      "y": 130
+    },
+    {
+      "peca": "legPressCarro",
+      "x": 124.08,
+      "y": 73.13,
+      "params": {
+        "angulo": -39,
+        "pe": -129.1
+      },
+      "segue": "peProx"
+    }
+  ],
+  "poses": [
+    {
+      "raiz": [96, 130],
+      "tronco": -170,
+      "cabeca": 8,
+      "bracoProx": {
+        "ombro": -170.5,
+        "cotovelo": -15.1,
+        "punho": 10.7
+      },
+      "bracoDist": {
+        "ombro": -170.5,
+        "cotovelo": -15.1,
+        "punho": 10.7
+      },
+      "pernaProx": {
+        "quadril": 65,
+        "joelho": 85,
+        "tornozelo": -109.1
+      },
+      "pernaDist": {
+        "quadril": 65,
+        "joelho": 85,
+        "tornozelo": -109.1
+      }
+    },
+    {
+      "raiz": [96, 130],
+      "tronco": -170,
+      "cabeca": 8,
+      "bracoProx": {
+        "ombro": -170.5,
+        "cotovelo": -15.1,
+        "punho": 10.7
+      },
+      "bracoDist": {
+        "ombro": -170.5,
+        "cotovelo": -15.1,
+        "punho": 10.7
+      },
+      "pernaProx": {
+        "quadril": 104,
+        "joelho": 18,
+        "tornozelo": -81.1
+      },
+      "pernaDist": {
+        "quadril": 104,
+        "joelho": 18,
+        "tornozelo": -81.1
+      }
+    }
+  ],
+  "trilhos": ["peProx", "peDist"],
+  "tempos": {
+    "concentrica": 1.2,
+    "pausaFim": 0.3,
+    "excentrica": 2,
+    "pausaInicio": 0.5
+  },
+  "colisores": [
+    {
+      "nome": "encosto",
+      "a": [96.4, 139.4],
+      "b": [11.3, 124.4],
+      "ladoProibido": -1,
+      "pontos": [
+        "quadril",
+        "ombro",
+        "cabeca",
+        "joelhoProx",
+        "joelhoDist",
+        "cotoveloProx",
+        "cotoveloDist"
+      ]
+    }
+  ]
+}
