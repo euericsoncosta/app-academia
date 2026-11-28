@@ -1,7 +1,10 @@
 import Dexie, { type Table } from 'dexie';
 import {
   normalizarConfig,
+  preencherFaixas,
+  temFaixa,
   VERSAO_SCHEMA,
+  type Faixa,
   type Backup,
   type Config,
   type EstadoPlayer,
@@ -11,6 +14,20 @@ import {
 } from '../core';
 import type { Repositorio } from './Repositorio';
 
+/**
+ * Faixa de repetições vigente de um exercício para uma config (divisão atual). Injetada para o
+ * storage não depender de `src/data`; sem ela, a série antiga vira faixa [reps, reps].
+ */
+export type InferirFaixa = (exercicioId: string, config: Config) => Faixa | null;
+const semInferencia: InferirFaixa = () => null;
+
+const ESQUEMA = {
+  sessoes: '&id, inicio, programaId',
+  series_registradas: '++id, sessaoId, exercicioId, [exercicioId+sessaoId]',
+  config: '&chave',
+  sessao_ativa: '&chave',
+};
+
 interface SerieRow extends SerieRegistrada {
   id?: number;
 }
@@ -19,31 +36,52 @@ interface KV<T> {
   valor: T;
 }
 
+const UNICA = 'atual';
+
 class ForjaDB extends Dexie {
   sessoes!: Table<Sessao, string>;
   series_registradas!: Table<SerieRow, number>;
   config!: Table<KV<Config>, string>;
   sessao_ativa!: Table<KV<EstadoPlayer>, string>;
 
-  constructor(nome: string) {
+  constructor(nome: string, inferir: InferirFaixa) {
     super(nome);
-    // Versão do schema do IndexedDB. Para migrar: this.version(2).stores({...}).upgrade(tx => ...)
-    this.version(VERSAO_SCHEMA).stores({
-      sessoes: '&id, inicio, programaId',
-      series_registradas: '++id, sessaoId, exercicioId, [exercicioId+sessaoId]',
-      config: '&chave',
-      sessao_ativa: '&chave',
-    });
+    // Histórico de versões do IndexedDB. Nunca altere uma versão já publicada; crie a próxima.
+    this.version(1).stores(ESQUEMA);
+    // v2 (app 0.7.0): cada série guarda a faixa de reps vigente. As antigas recebem, uma única vez,
+    // a faixa da divisão vigente NA MIGRAÇÃO, marcadas como `faixaInferida`.
+    this.version(2)
+      .stores(ESQUEMA)
+      .upgrade(async (tx) => {
+        const row = (await tx.table('config').get(UNICA)) as KV<Config> | undefined;
+        const config = normalizarConfig(row?.valor);
+        await tx
+          .table('series_registradas')
+          .toCollection()
+          .modify((s: SerieRow) => {
+            if (temFaixa(s)) return;
+            const f = inferir(s.exercicioId, config) ?? [s.reps, s.reps];
+            s.repsMin = f[0];
+            s.repsMax = f[1];
+            s.faixaInferida = true;
+          });
+      });
   }
 }
 
-const UNICA = 'atual';
 const semId = ({ id: _id, ...r }: SerieRow): SerieRegistrada => r;
 
 export class DexieRepositorio implements Repositorio {
   private db: ForjaDB;
-  constructor(nome = 'forja') {
-    this.db = new ForjaDB(nome);
+  private inferir: InferirFaixa;
+  constructor(nome = 'forja', inferir: InferirFaixa = semInferencia) {
+    this.inferir = inferir;
+    this.db = new ForjaDB(nome, inferir);
+  }
+
+  /** Completa a faixa de séries que chegaram sem ela (backup antigo, sessão ativa antiga). */
+  private comFaixa(series: SerieRegistrada[], config: Config): SerieRegistrada[] {
+    return preencherFaixas(series, (id) => this.inferir(id, config));
   }
 
   async obterConfig(): Promise<Config> {
@@ -55,6 +93,8 @@ export class DexieRepositorio implements Repositorio {
   }
 
   async salvarSessao(sessao: Sessao, series: SerieRegistrada[]): Promise<void> {
+    // Séries vindas de uma sessão ativa salva antes da v2 podem não ter faixa.
+    if (!series.every(temFaixa)) series = this.comFaixa(series, await this.obterConfig());
     await this.db.transaction('rw', this.db.sessoes, this.db.series_registradas, async () => {
       await this.db.sessoes.put(sessao);
       await this.db.series_registradas.where('sessaoId').equals(sessao.id).delete();
@@ -137,7 +177,11 @@ export class DexieRepositorio implements Repositorio {
       await Promise.all(t.map((x) => x.clear()));
       await this.db.config.put({ chave: UNICA, valor: b.config });
       await this.db.sessoes.bulkPut(b.sessoes);
-      await this.db.series_registradas.bulkAdd(b.series.map((s) => ({ ...s })));
+      // Backup de schema 1: a faixa é inferida pela divisão da config DO BACKUP, uma única vez.
+      const config = normalizarConfig(b.config);
+      await this.db.series_registradas.bulkAdd(
+        this.comFaixa(b.series, config).map((s) => ({ ...s })),
+      );
       if (b.sessaoAtiva) await this.db.sessao_ativa.put({ chave: UNICA, valor: b.sessaoAtiva });
     });
   }

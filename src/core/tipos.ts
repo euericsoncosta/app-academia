@@ -84,6 +84,14 @@ export interface SerieRegistrada {
   numero: number;
   reps: number;
   cargaKg: number;
+  /**
+   * Faixa de repetições alvo VIGENTE quando a série foi feita (schema 2). Gráficos e progressão
+   * usam esta faixa, nunca a da divisão atual: mudar nível/meta não altera o passado.
+   */
+  repsMin?: number;
+  repsMax?: number;
+  /** A faixa foi preenchida pela migração (série gravada antes do schema 2), não no treino. */
+  faixaInferida?: boolean;
 }
 
 export interface Config {
@@ -117,7 +125,8 @@ export type Incrementos = Record<CategoriaCarga, number>;
 
 export const INCREMENTOS_PADRAO: Incrementos = { maquina: 5, barra: 2.5, halteres: 2 };
 
-export const VERSAO_SCHEMA = 1;
+/** 1: até a v0.6.0. 2: séries com a faixa de repetições gravada (repsMin/repsMax). */
+export const VERSAO_SCHEMA = 2;
 
 export const CONFIG_PADRAO: Config = {
   versao: VERSAO_SCHEMA,

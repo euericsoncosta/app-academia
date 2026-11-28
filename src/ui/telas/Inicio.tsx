@@ -6,6 +6,7 @@ import {
   duracaoEstimadaSeg,
   indiceDiaSemana,
   indiceTreinoDoDia,
+  minutosExibidos,
   resumoSemana,
   sequenciaSemanas,
 } from '../../core';
@@ -123,7 +124,7 @@ export function Inicio() {
           <span className="rotulo">Treinos</span>
         </div>
         <div className="card contador">
-          <span className="num">{semana.minutos}</span>
+          <span className="num">{minutosExibidos(semana.segundos)}</span>
           <span className="rotulo">Minutos</span>
         </div>
         <div className="card contador">

@@ -4,6 +4,7 @@ import {
   diasTreinados,
   evolucaoExercicio,
   exerciciosComHistorico,
+  minutosExibidosDeMin,
   minutosPorSemana,
   somarMeses,
   volumePorSemana,
@@ -193,10 +194,11 @@ export function Progresso({ sessoes, series }: { sessoes: Sessao[]; series: Seri
           pontos={minutos}
           unidade="min"
           rotuloColuna="Semana"
+          formatar={minutosExibidosDeMin}
         >
           <GraficoBarras
             pontos={minutos}
-            resumo={`Minutos de treino por semana nas últimas 8 semanas: total ${fmt(totalMin)} minutos; esta semana ${fmt(minutos[7]?.valor ?? 0)}.`}
+            resumo={`Minutos de treino por semana nas últimas 8 semanas: total ${minutosExibidosDeMin(totalMin)} minutos; esta semana ${minutosExibidosDeMin(minutos[7]?.valor ?? 0)}.`}
           />
         </BlocoGrafico>
         <BlocoGrafico titulo="Volume por semana" pontos={volume} unidade="kg" rotuloColuna="Semana">

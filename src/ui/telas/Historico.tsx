@@ -6,7 +6,7 @@ import { repo } from '../../storage';
 import { useApp } from '../contexto';
 import { Bigorna } from '../svg/Bigorna';
 import { IconeVoltar } from '../svg/Icones';
-import { dataCurta, duracaoHumana, kg, numero } from '../formato';
+import { dataCurta, duracaoSessao, kg, numero } from '../formato';
 import { Progresso } from './Progresso';
 
 const tituloDia = (s: Sessao) => {
@@ -54,7 +54,7 @@ export function Historico() {
                   <span className="rotulo">{dataCurta(s.inicio)}</span>
                   <h3>{tituloDia(s)}</h3>
                   <span className="muted pequeno">
-                    {duracaoHumana(s.duracaoSeg)} · {ss.length} séries · {kg(volumeTotalKg(ss))}
+                    {duracaoSessao(s.duracaoSeg)} · {ss.length} séries · {kg(volumeTotalKg(ss))}
                   </span>
                 </Link>
               </li>
@@ -98,7 +98,7 @@ export function HistoricoDetalhe() {
             </p>
             <h1>{tituloDia(dados.sessao)}</h1>
             <p className="muted pequeno">
-              {duracaoHumana(dados.sessao.duracaoSeg)} · {dados.series.length} séries ·{' '}
+              {duracaoSessao(dados.sessao.duracaoSeg)} · {dados.series.length} séries ·{' '}
               {kg(volumeTotalKg(dados.series))}
             </p>
           </header>

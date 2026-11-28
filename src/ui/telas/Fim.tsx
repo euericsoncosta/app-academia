@@ -4,7 +4,7 @@ import { volumeTotalKg, type SerieRegistrada, type Sessao } from '../../core';
 import { programaDaSessao } from '../../data';
 import { repo } from '../../storage';
 import { Bigorna } from '../svg/Bigorna';
-import { duracaoHumana, numero } from '../formato';
+import { duracaoSessao, numero } from '../formato';
 
 export function Fim() {
   const { id = '' } = useParams();
@@ -25,7 +25,7 @@ export function Fim() {
       {dados && (
         <div className="stats">
           <div className="card">
-            <span className="num">{duracaoHumana(dados.sessao.duracaoSeg)}</span>
+            <span className="num">{duracaoSessao(dados.sessao.duracaoSeg)}</span>
             <span className="rotulo">Tempo</span>
           </div>
           <div className="card">
