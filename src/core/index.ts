@@ -6,3 +6,6 @@ export * from './player';
 export * from './backup';
 export * from './lembreteBackup';
 export * from './divisao';
+export * from './config';
+export * from './progressao';
+export * from './estatisticas';

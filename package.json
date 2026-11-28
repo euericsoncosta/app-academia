@@ -1,7 +1,7 @@
 {
   "name": "forja",
   "private": true,
-  "version": "0.5.0",
+  "version": "0.6.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -11,8 +11,10 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "test": "vitest run",
+    "test:contagem": "node scripts/checar-testes.mjs",
+    "test:registrar": "node scripts/checar-testes.mjs --registrar",
     "check:colors": "node scripts/check-colors.mjs",
-    "check": "npm run typecheck && npm run lint && npm run check:colors && npm run test",
+    "check": "npm run typecheck && npm run lint && npm run check:colors && npm run test:contagem",
     "icons": "node scripts/gen-icons.ts",
     "animacoes:gerar": "vitest run --config scripts/animacoes/vitest.config.ts && prettier --write src/data/animacoes"
   },

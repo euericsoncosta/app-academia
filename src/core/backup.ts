@@ -1,5 +1,6 @@
 import type { Config, Sessao, SerieRegistrada } from './tipos';
-import { CONFIG_PADRAO, VERSAO_SCHEMA } from './tipos';
+import { VERSAO_SCHEMA } from './tipos';
+import { normalizarConfig } from './config';
 import type { EstadoPlayer } from './player';
 
 export interface Backup {
@@ -62,11 +63,7 @@ export function validarBackup(entrada: unknown): ResultadoValidacao {
   if (!Array.isArray(d.series) || !d.series.every(validarSerie)) {
     return { ok: false, erro: 'Séries inválidas no backup.' };
   }
-  const config: Config = {
-    ...CONFIG_PADRAO,
-    ...(isObj(d.config) ? d.config : {}),
-    versao: VERSAO_SCHEMA,
-  };
+  const config: Config = normalizarConfig(isObj(d.config) ? (d.config as Partial<Config>) : null);
   const sessaoAtiva = isObj(d.sessaoAtiva) ? (d.sessaoAtiva as unknown as EstadoPlayer) : null;
   return {
     ok: true,

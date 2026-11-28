@@ -1,12 +1,13 @@
 import Dexie, { type Table } from 'dexie';
 import {
-  CONFIG_PADRAO,
+  normalizarConfig,
   VERSAO_SCHEMA,
   type Backup,
   type Config,
   type EstadoPlayer,
   type Sessao,
   type SerieRegistrada,
+  type SessaoDoExercicio,
 } from '../core';
 import type { Repositorio } from './Repositorio';
 
@@ -47,7 +48,7 @@ export class DexieRepositorio implements Repositorio {
 
   async obterConfig(): Promise<Config> {
     const row = await this.db.config.get(UNICA);
-    return { ...CONFIG_PADRAO, ...(row?.valor ?? {}) };
+    return normalizarConfig(row?.valor);
   }
   async salvarConfig(config: Config): Promise<void> {
     await this.db.config.put({ chave: UNICA, valor: { ...config, versao: VERSAO_SCHEMA } });
@@ -85,6 +86,21 @@ export class DexieRepositorio implements Repositorio {
     const ultima = sessoes.sort((a, b) => b.inicio - a.inicio)[0];
     if (!ultima) return [];
     return rows.filter((r) => r.sessaoId === ultima.id).map(semId);
+  }
+  async obterHistoricoExercicio(exercicioId: string, limite = 3): Promise<SessaoDoExercicio[]> {
+    const rows = await this.db.series_registradas
+      .where('exercicioId')
+      .equals(exercicioId)
+      .toArray();
+    const ids = [...new Set(rows.map((r) => r.sessaoId))];
+    const sessoes = (await this.db.sessoes.bulkGet(ids)).filter((s): s is Sessao => !!s);
+    return sessoes
+      .sort((a, b) => b.inicio - a.inicio)
+      .slice(0, limite)
+      .map((s) => ({
+        inicio: s.inicio,
+        series: rows.filter((r) => r.sessaoId === s.id).map(semId),
+      }));
   }
 
   async obterSessaoAtiva(): Promise<EstadoPlayer | null> {

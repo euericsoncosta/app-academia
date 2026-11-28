@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
-import { duracaoEstimadaSeg, formatarReps } from '../../core';
+import { aquecimentoAtivo, duracaoEstimadaSeg, formatarReps } from '../../core';
 import { aquecimento, exercicio, programaAtual } from '../../data';
 import { useApp } from '../contexto';
 import { duracaoHumana } from '../formato';
@@ -42,12 +42,12 @@ export function Previa() {
           {dia.itens.length} exercícios · {dia.itens.reduce((a, i) => a + i.series, 0)} séries · ~
           {duracaoHumana(
             duracaoEstimadaSeg(dia, config.ajusteDescanso) +
-              (config.aquecimento ? aquecimento.reduce((a, p) => a + p.tempoSeg, 0) : 0),
+              (aquecimentoAtivo(config) ? aquecimento.reduce((a, p) => a + p.tempoSeg, 0) : 0),
           )}
         </p>
       </header>
 
-      {config.aquecimento && (
+      {aquecimentoAtivo(config) && (
         <section className="card pilha" aria-labelledby="t-aquecimento">
           <h2 className="h3" id="t-aquecimento">
             Aquecimento

@@ -125,7 +125,31 @@ Tokens em `src/theme/tokens.ts`. Fontes Barlow Condensed e Inter empacotadas via
   - Na geração da divisão, o que não está disponível é trocado por uma alternativa do mesmo grupo (no máximo um nível acima) ou removido.
   - É preciso manter marcado pelo menos máquinas, halteres ou barra livre.
 - **Troca de exercício** (player, "Trocar"): alternativas do mesmo grupo com o equipamento marcado. Séries e descanso são mantidos, e a carga é registrada no exercício realmente feito.
-- **Aquecimento opcional** (Perfil, desligado por padrão): passos cronometrados em `src/data/aquecimento.json`, antes do primeiro exercício de força. O cronômetro é por timestamp, e o aquecimento não conta como série nem como volume.
+- **Aquecimento** (Perfil): automático pelo nível, ligado no Iniciante e desligado no Intermediário e no Avançado, até o usuário escolher. Os passos cronometrados ficam em `src/data/aquecimento.json` e vêm antes do primeiro exercício de força. O cronômetro é por timestamp, e o aquecimento não conta como série nem como volume.
+
+## Progressão de carga e progresso
+
+- **Sugestão de carga** (`src/core/progressao.ts`), sempre por exercício (um exercício trocado tem histórico próprio):
+  - **Subir**: nas 2 últimas sessões, todas as séries chegaram ao topo da faixa com a mesma carga.
+  - **Manter**: em 2 sessões seguidas, nenhuma série chegou ao mínimo da faixa.
+  - **Reduzir**: isso se repetiu na 3ª sessão; a redução é de ~10%, arredondada ao incremento.
+  - **Incrementos** (Perfil): máquina/polia +5 kg, barra livre +2,5 kg (total), halteres +2 kg (por halter).
+  - **No player**, a sugestão aparece pré-preenchida, com selo e botões Aceitar/Ignorar.
+- **Progresso** (aba Histórico; estatísticas em `src/core/estatisticas.ts`):
+  - minutos e volume por semana (8 semanas);
+  - calendário do mês;
+  - evolução por exercício: carga de trabalho (a maior carga em que o mínimo da faixa foi atingido) e volume por sessão.
+  - Gráficos em SVG próprio (`src/ui/components/Graficos.tsx`), cada um com "Ver como tabela".
+
+## Trava de contagem de testes
+
+O job `verificar` roda `npm run test:contagem`. Ele falha se algum teste falhar ou se o número de testes ficar abaixo do mínimo registrado em `testes-minimos.json`. Ao adicionar testes num PR, registre o novo mínimo conscientemente:
+
+```bash
+npm run test:registrar
+```
+
+Se um teste precisar sair, explique no PR.
 
 ## Animações dos exercícios (rig 2D)
 
