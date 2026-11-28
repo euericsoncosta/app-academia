@@ -9,17 +9,29 @@
  */
 export type Vec = [number, number];
 
+/**
+ * Projeção de cada segmento no plano da tela (cosseno do ângulo fora do plano), na ordem
+ * [proximal, médio, extremidade]. 1 = no plano; 0 = apontando para o espectador;
+ * negativo = o segmento cruzou para o outro lado (ex.: braços do voador vistos de frente).
+ */
+export type Projecao = [number, number, number];
+
 export interface Braco {
   ombro: number;
   cotovelo: number;
   punho: number;
+  proj?: Projecao;
 }
 
 export interface Perna {
   quadril: number;
   joelho: number;
   tornozelo: number;
+  proj?: Projecao;
 }
+
+/** Lateral (padrão) ou frontal, com o rig espelhado no eixo da coluna. */
+export type Vista = 'lateral' | 'frontal';
 
 export interface Pose {
   /** Centro do quadril, em coordenadas do palco. */
@@ -45,7 +57,8 @@ export type Musculo =
   | 'posterior'
   | 'gluteos'
   | 'panturrilha'
-  | 'abdomen';
+  | 'abdomen'
+  | 'adutores';
 
 export interface TemposFase {
   /** Segundos. */
@@ -56,14 +69,20 @@ export interface TemposFase {
 }
 
 export interface PecaEquipamento {
-  /** Nome do componente SVG da peça (banco, legPress, polia, ...). */
+  /** Nome do componente SVG da peça (estrutura, estofado, pilha, cabo, alavanca, pegada...). */
   peca: string;
-  x: number;
-  y: number;
-  /** Parâmetros livres da peça (ângulo do encosto, altura etc.). */
+  x?: number;
+  y?: number;
+  /** Pontos de peças lineares (estrutura, estofado). */
+  pontos?: Vec[];
+  /** Parâmetros numéricos livres (espessura, pivô, tipo de pegada...). */
   params?: Record<string, number>;
-  /** Partes móveis da peça acompanham este efetor. */
+  /** Partes móveis acompanham este efetor... */
   segue?: Efetor;
+  /** ...neste ponto preso ao segmento distal (antebraço/canela): ao longo e perpendicular. */
+  ancora?: { ao?: number; perp?: number };
+  /** Desenhada na frente do personagem. */
+  frente?: boolean;
 }
 
 /** Semiplano proibido: nenhuma articulação pode cruzar a reta a→b para o lado `lado` (±1). */
@@ -105,5 +124,12 @@ export interface AnimacaoExercicio {
   tempos: TemposFase;
   colisores?: Colisor[];
   /** Lado da seta de movimento (modo de movimento reduzido) em relação à trajetória: 1 ou -1. */
-  setaLado?: 1 | -1;
+  setaLado: 1 | -1;
+  /** Efetor usado na seta (padrão: primeiro trilho, senão a mão próxima). */
+  setaEfetor?: Efetor;
+  vista?: Vista;
+  /** viewBox [x, y, largura, altura]; padrão 0 0 240 180. Exercícios em pé precisam de mais altura. */
+  enquadramento?: [number, number, number, number];
+  /** Exercícios em que mover o tronco É o movimento (abdominal). Exige justificativa. */
+  colunaMovel?: { maxGraus: number; justificativa: string };
 }

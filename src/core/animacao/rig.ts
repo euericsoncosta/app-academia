@@ -9,6 +9,9 @@ export const COMPRIMENTOS = {
   coxa: 44,
   canela: 42,
   pe: 20,
+  /** Vista frontal: meia largura dos ombros e do quadril. */
+  meioOmbro: 18,
+  meioQuadril: 9,
 } as const;
 
 /** Limites articulares (graus, na convenção de tipos.ts) usados na validação das animações. */
@@ -19,7 +22,8 @@ export const LIMITES = {
   punho: [-70, 70],
   quadril: [40, 200],
   joelho: [0, 150],
-  tornozelo: [-135, -45],
+  // -90 = neutro. Até ~22° de dorsiflexão (leg press, panturrilha) e 50° de flexão plantar.
+  tornozelo: [-112, -40],
 } as const;
 
 /** Tamanho do palco SVG. */
