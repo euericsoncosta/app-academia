@@ -1,21 +1,23 @@
 import { Link } from 'react-router-dom';
-import { duracaoEstimadaSeg, indiceTreinoDoDia } from '../../core';
-import { programaDoNivel } from '../../data';
+import { duracaoEstimadaSeg, indiceTreinoDoDia, tipoDivisao } from '../../core';
+import { modelos, programaAtual } from '../../data';
 import { useApp } from '../contexto';
 import { duracaoHumana } from '../formato';
 
 export function Treinos() {
   const { config, sessoes } = useApp();
-  const programa = programaDoNivel(config.nivel);
+  const programa = programaAtual(config);
+  const modelo = modelos[config.nivel][tipoDivisao(config.metaSemanal)];
   const proximo = indiceTreinoDoDia(programa, sessoes);
   return (
     <main className="tela">
       <header className="pilha" style={{ gap: 'var(--sp-1)' }}>
         <p className="rotulo">Seu programa</p>
         <h1>{programa.nome}</h1>
+        <p className="muted pequeno">{modelo.descricao}</p>
         <p className="muted pequeno">
-          {programa.diasPorSemana} treinos em rotação. Faça na ordem, descansando pelo menos um dia
-          entre treinos do mesmo grupo.
+          Meta: {config.metaSemanal} treinos por semana. A rotação segue a ordem abaixo, em qualquer
+          dia: o próximo treino é sempre o seguinte ao último que você fez.
         </p>
       </header>
       <ul className="lista">

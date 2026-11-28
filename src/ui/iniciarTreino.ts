@@ -1,4 +1,5 @@
 import { iniciarPlayer, type Config, type Programa } from '../core';
+import { itensAquecimento } from '../data';
 import { repo } from '../storage';
 import { novoId } from './formato';
 
@@ -9,7 +10,7 @@ export async function iniciarTreino(programa: Programa, dia: number, config: Con
     sessaoId: novoId(),
     programaId: programa.id,
     dia,
-    itens: d.itens,
+    itens: config.aquecimento ? [...itensAquecimento(), ...d.itens] : d.itens,
     agora: Date.now(),
     ajusteDescanso: config.ajusteDescanso,
   });

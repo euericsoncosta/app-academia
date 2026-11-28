@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { duracaoEstimadaSeg, formatarReps } from '../../core';
-import { exercicio, programaDoNivel } from '../../data';
+import { aquecimento, exercicio, programaAtual } from '../../data';
 import { useApp } from '../contexto';
 import { duracaoHumana } from '../formato';
 import { iniciarTreino } from '../iniciarTreino';
@@ -17,7 +17,7 @@ export function Previa() {
   const { config, sessaoAtiva, recarregar } = useApp();
   const nav = useNavigate();
   const [confirmar, setConfirmar] = useState(false);
-  const programa = programaDoNivel(config.nivel);
+  const programa = programaAtual(config);
   const idx = Number(diaParam);
   const dia = programa.dias[idx];
   if (!dia) return <Navigate to="/treinos" replace />;
@@ -40,9 +40,29 @@ export function Previa() {
         <p>{dia.foco}</p>
         <p className="muted pequeno">
           {dia.itens.length} exercícios · {dia.itens.reduce((a, i) => a + i.series, 0)} séries · ~
-          {duracaoHumana(duracaoEstimadaSeg(dia, config.ajusteDescanso))}
+          {duracaoHumana(
+            duracaoEstimadaSeg(dia, config.ajusteDescanso) +
+              (config.aquecimento ? aquecimento.reduce((a, p) => a + p.tempoSeg, 0) : 0),
+          )}
         </p>
       </header>
+
+      {config.aquecimento && (
+        <section className="card pilha" aria-labelledby="t-aquecimento">
+          <h2 className="h3" id="t-aquecimento">
+            Aquecimento
+          </h2>
+          <ul className="lista" style={{ gap: 'var(--sp-1)' }}>
+            {aquecimento.map((p) => (
+              <li key={p.id} className="linha entre">
+                <span>{p.nome}</span>
+                <span className="num muted">{duracaoHumana(p.tempoSeg)}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="muted pequeno">Dá para desligar no Perfil.</p>
+        </section>
+      )}
 
       <ol className="lista">
         {dia.itens.map((item, i) => {

@@ -1,0 +1,1103 @@
+{
+  "iniciante": {
+    "ab": {
+      "nome": "Iniciante: corpo inteiro A/B",
+      "descricao": "Dois treinos de corpo inteiro alternados. Ideal para 2 dias por semana: cada músculo é treinado nas duas sessões.",
+      "dias": [
+        {
+          "titulo": "Treino A",
+          "foco": "Corpo inteiro",
+          "chamada": "Hoje é dia de corpo inteiro.",
+          "itens": [
+            {
+              "exercicioId": "leg-press-45",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 90
+            },
+            {
+              "exercicioId": "supino-maquina",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 90
+            },
+            {
+              "exercicioId": "puxada-frontal",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 90
+            },
+            {
+              "exercicioId": "mesa-flexora",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 60
+            },
+            {
+              "exercicioId": "abdominal-maquina",
+              "series": 2,
+              "reps": [12, 15],
+              "descansoSeg": 60
+            }
+          ]
+        },
+        {
+          "titulo": "Treino B",
+          "foco": "Corpo inteiro",
+          "chamada": "Hoje é dia de corpo inteiro.",
+          "itens": [
+            {
+              "exercicioId": "cadeira-extensora",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 60
+            },
+            {
+              "exercicioId": "remada-sentada-maquina",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 90
+            },
+            {
+              "exercicioId": "desenvolvimento-maquina",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 90
+            },
+            {
+              "exercicioId": "cadeira-abdutora",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 60
+            },
+            {
+              "exercicioId": "rosca-biceps-maquina",
+              "series": 2,
+              "reps": [10, 12],
+              "descansoSeg": 60
+            },
+            {
+              "exercicioId": "triceps-polia-corda",
+              "series": 2,
+              "reps": [10, 12],
+              "descansoSeg": 60
+            }
+          ]
+        }
+      ]
+    },
+    "abc": {
+      "nome": "Iniciante ABC",
+      "descricao": "Três treinos em rotação: empurrar (peito, ombros e tríceps), puxar (costas e bíceps) e pernas. Com 5 ou 6 dias por semana, a rotação simplesmente recomeça.",
+      "dias": [
+        {
+          "titulo": "Treino A",
+          "foco": "Peito, ombros e tríceps",
+          "chamada": "Hoje é dia de peito e ombro.",
+          "itens": [
+            {
+              "exercicioId": "supino-maquina",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 90
+            },
+            {
+              "exercicioId": "voador-peck-deck",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 60
+            },
+            {
+              "exercicioId": "desenvolvimento-maquina",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 90
+            },
+            {
+              "exercicioId": "elevacao-lateral-maquina",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 60
+            },
+            {
+              "exercicioId": "triceps-polia-corda",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 60
+            }
+          ]
+        },
+        {
+          "titulo": "Treino B",
+          "foco": "Costas e bíceps",
+          "chamada": "Hoje é dia de costas.",
+          "itens": [
+            {
+              "exercicioId": "puxada-frontal",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 90
+            },
+            {
+              "exercicioId": "remada-sentada-maquina",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 90
+            },
+            {
+              "exercicioId": "remada-baixa-polia",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 60
+            },
+            {
+              "exercicioId": "rosca-biceps-maquina",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 60
+            },
+            {
+              "exercicioId": "rosca-polia-baixa",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 60
+            }
+          ]
+        },
+        {
+          "titulo": "Treino C",
+          "foco": "Pernas e glúteos",
+          "chamada": "Hoje é dia de perna.",
+          "itens": [
+            {
+              "exercicioId": "leg-press-45",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 90
+            },
+            {
+              "exercicioId": "cadeira-extensora",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 60
+            },
+            {
+              "exercicioId": "mesa-flexora",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 60
+            },
+            {
+              "exercicioId": "cadeira-abdutora",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 60
+            },
+            {
+              "exercicioId": "panturrilha-sentado",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 60
+            }
+          ]
+        }
+      ]
+    },
+    "ul": {
+      "nome": "Iniciante: superior/inferior",
+      "descricao": "Quatro treinos alternando parte superior e inferior do corpo. Cada metade é treinada duas vezes por semana com exercícios diferentes.",
+      "dias": [
+        {
+          "titulo": "Superior 1",
+          "foco": "Peito, costas e ombros",
+          "chamada": "Hoje é dia de parte de cima.",
+          "itens": [
+            {
+              "exercicioId": "supino-maquina",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 90
+            },
+            {
+              "exercicioId": "puxada-frontal",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 90
+            },
+            {
+              "exercicioId": "desenvolvimento-maquina",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 90
+            },
+            {
+              "exercicioId": "rosca-biceps-maquina",
+              "series": 2,
+              "reps": [10, 12],
+              "descansoSeg": 60
+            },
+            {
+              "exercicioId": "triceps-polia-corda",
+              "series": 2,
+              "reps": [10, 12],
+              "descansoSeg": 60
+            }
+          ]
+        },
+        {
+          "titulo": "Inferior 1",
+          "foco": "Pernas e abdômen",
+          "chamada": "Hoje é dia de perna.",
+          "itens": [
+            {
+              "exercicioId": "leg-press-45",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 90
+            },
+            {
+              "exercicioId": "mesa-flexora",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 60
+            },
+            {
+              "exercicioId": "cadeira-extensora",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 60
+            },
+            {
+              "exercicioId": "panturrilha-sentado",
+              "series": 3,
+              "reps": [12, 15],
+              "descansoSeg": 60
+            },
+            {
+              "exercicioId": "abdominal-maquina",
+              "series": 2,
+              "reps": [12, 15],
+              "descansoSeg": 60
+            }
+          ]
+        },
+        {
+          "titulo": "Superior 2",
+          "foco": "Costas, peito e braços",
+          "chamada": "Hoje é dia de parte de cima.",
+          "itens": [
+            {
+              "exercicioId": "remada-sentada-maquina",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 90
+            },
+            {
+              "exercicioId": "voador-peck-deck",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 60
+            },
+            {
+              "exercicioId": "elevacao-lateral-maquina",
+              "series": 3,
+              "reps": [12, 15],
+              "descansoSeg": 60
+            },
+            {
+              "exercicioId": "remada-baixa-polia",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 60
+            },
+            {
+              "exercicioId": "rosca-polia-baixa",
+              "series": 2,
+              "reps": [10, 12],
+              "descansoSeg": 60
+            }
+          ]
+        },
+        {
+          "titulo": "Inferior 2",
+          "foco": "Pernas e glúteos",
+          "chamada": "Hoje é dia de perna.",
+          "itens": [
+            {
+              "exercicioId": "leg-press-45",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 90
+            },
+            {
+              "exercicioId": "cadeira-abdutora",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 60
+            },
+            {
+              "exercicioId": "cadeira-adutora",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 60
+            },
+            {
+              "exercicioId": "mesa-flexora",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 60
+            },
+            {
+              "exercicioId": "panturrilha-sentado",
+              "series": 3,
+              "reps": [12, 15],
+              "descansoSeg": 60
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "intermediario": {
+    "ab": {
+      "nome": "Intermediário: corpo inteiro A/B",
+      "descricao": "Dois treinos de corpo inteiro com halteres e máquinas, 3 séries de 8 a 12 repetições. Termine cada série com 1 a 2 repetições sobrando.",
+      "dias": [
+        {
+          "titulo": "Treino A",
+          "foco": "Corpo inteiro",
+          "chamada": "Hoje é dia de corpo inteiro.",
+          "itens": [
+            {
+              "exercicioId": "agachamento-goblet",
+              "series": 3,
+              "reps": [8, 12],
+              "descansoSeg": 90
+            },
+            {
+              "exercicioId": "supino-reto-halteres",
+              "series": 3,
+              "reps": [8, 12],
+              "descansoSeg": 90
+            },
+            {
+              "exercicioId": "remada-curvada-halteres",
+              "series": 3,
+              "reps": [8, 12],
+              "descansoSeg": 90
+            },
+            {
+              "exercicioId": "desenvolvimento-halteres",
+              "series": 3,
+              "reps": [8, 12],
+              "descansoSeg": 90
+            },
+            {
+              "exercicioId": "abdominal-solo",
+              "series": 3,
+              "reps": [12, 15],
+              "descansoSeg": 45
+            }
+          ]
+        },
+        {
+          "titulo": "Treino B",
+          "foco": "Corpo inteiro",
+          "chamada": "Hoje é dia de corpo inteiro.",
+          "itens": [
+            {
+              "exercicioId": "leg-press-45",
+              "series": 3,
+              "reps": [8, 12],
+              "descansoSeg": 90
+            },
+            {
+              "exercicioId": "stiff",
+              "series": 3,
+              "reps": [8, 12],
+              "descansoSeg": 90
+            },
+            {
+              "exercicioId": "puxada-frontal",
+              "series": 3,
+              "reps": [8, 12],
+              "descansoSeg": 90
+            },
+            {
+              "exercicioId": "voador-peck-deck",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 60
+            },
+            {
+              "exercicioId": "rosca-halteres",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 60
+            },
+            {
+              "exercicioId": "triceps-polia-corda",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 60
+            }
+          ]
+        }
+      ]
+    },
+    "abc": {
+      "nome": "Intermediário ABC",
+      "descricao": "Empurrar, puxar e pernas em rotação, com pesos livres nos exercícios principais. Termine cada série com 1 a 2 repetições sobrando.",
+      "dias": [
+        {
+          "titulo": "Treino A",
+          "foco": "Peito, ombros e tríceps",
+          "chamada": "Hoje é dia de peito e ombro.",
+          "itens": [
+            {
+              "exercicioId": "supino-reto-halteres",
+              "series": 3,
+              "reps": [8, 12],
+              "descansoSeg": 90
+            },
+            {
+              "exercicioId": "voador-peck-deck",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 60
+            },
+            {
+              "exercicioId": "desenvolvimento-halteres",
+              "series": 3,
+              "reps": [8, 12],
+              "descansoSeg": 90
+            },
+            {
+              "exercicioId": "elevacao-lateral-halteres",
+              "series": 3,
+              "reps": [12, 15],
+              "descansoSeg": 60
+            },
+            {
+              "exercicioId": "triceps-polia-corda",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 60
+            },
+            {
+              "exercicioId": "triceps-frances-halter",
+              "series": 2,
+              "reps": [10, 12],
+              "descansoSeg": 60
+            }
+          ]
+        },
+        {
+          "titulo": "Treino B",
+          "foco": "Costas e bíceps",
+          "chamada": "Hoje é dia de costas.",
+          "itens": [
+            {
+              "exercicioId": "puxada-frontal",
+              "series": 3,
+              "reps": [8, 12],
+              "descansoSeg": 90
+            },
+            {
+              "exercicioId": "remada-curvada-halteres",
+              "series": 3,
+              "reps": [8, 12],
+              "descansoSeg": 90
+            },
+            {
+              "exercicioId": "remada-baixa-polia",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 75
+            },
+            {
+              "exercicioId": "rosca-halteres",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 60
+            },
+            {
+              "exercicioId": "rosca-polia-baixa",
+              "series": 2,
+              "reps": [10, 12],
+              "descansoSeg": 60
+            }
+          ]
+        },
+        {
+          "titulo": "Treino C",
+          "foco": "Pernas e glúteos",
+          "chamada": "Hoje é dia de perna.",
+          "itens": [
+            {
+              "exercicioId": "agachamento-goblet",
+              "series": 3,
+              "reps": [8, 12],
+              "descansoSeg": 90
+            },
+            {
+              "exercicioId": "leg-press-45",
+              "series": 3,
+              "reps": [8, 12],
+              "descansoSeg": 90
+            },
+            {
+              "exercicioId": "stiff",
+              "series": 3,
+              "reps": [8, 12],
+              "descansoSeg": 90
+            },
+            {
+              "exercicioId": "mesa-flexora",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 60
+            },
+            {
+              "exercicioId": "panturrilha-em-pe",
+              "series": 3,
+              "reps": [12, 15],
+              "descansoSeg": 60
+            },
+            {
+              "exercicioId": "abdominal-solo",
+              "series": 3,
+              "reps": [12, 15],
+              "descansoSeg": 45
+            }
+          ]
+        }
+      ]
+    },
+    "ul": {
+      "nome": "Intermediário: superior/inferior",
+      "descricao": "Parte superior e inferior alternadas, quatro treinos por semana, com halteres e máquinas.",
+      "dias": [
+        {
+          "titulo": "Superior 1",
+          "foco": "Peito, costas e ombros",
+          "chamada": "Hoje é dia de parte de cima.",
+          "itens": [
+            {
+              "exercicioId": "supino-reto-halteres",
+              "series": 3,
+              "reps": [8, 12],
+              "descansoSeg": 90
+            },
+            {
+              "exercicioId": "remada-curvada-halteres",
+              "series": 3,
+              "reps": [8, 12],
+              "descansoSeg": 90
+            },
+            {
+              "exercicioId": "desenvolvimento-halteres",
+              "series": 3,
+              "reps": [8, 12],
+              "descansoSeg": 90
+            },
+            {
+              "exercicioId": "rosca-halteres",
+              "series": 2,
+              "reps": [10, 12],
+              "descansoSeg": 60
+            },
+            {
+              "exercicioId": "triceps-frances-halter",
+              "series": 2,
+              "reps": [10, 12],
+              "descansoSeg": 60
+            }
+          ]
+        },
+        {
+          "titulo": "Inferior 1",
+          "foco": "Pernas e abdômen",
+          "chamada": "Hoje é dia de perna.",
+          "itens": [
+            {
+              "exercicioId": "agachamento-goblet",
+              "series": 3,
+              "reps": [8, 12],
+              "descansoSeg": 90
+            },
+            {
+              "exercicioId": "stiff",
+              "series": 3,
+              "reps": [8, 12],
+              "descansoSeg": 90
+            },
+            {
+              "exercicioId": "cadeira-extensora",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 60
+            },
+            {
+              "exercicioId": "panturrilha-em-pe",
+              "series": 3,
+              "reps": [12, 15],
+              "descansoSeg": 60
+            },
+            {
+              "exercicioId": "abdominal-solo",
+              "series": 3,
+              "reps": [12, 15],
+              "descansoSeg": 45
+            }
+          ]
+        },
+        {
+          "titulo": "Superior 2",
+          "foco": "Costas, peito e braços",
+          "chamada": "Hoje é dia de parte de cima.",
+          "itens": [
+            {
+              "exercicioId": "puxada-frontal",
+              "series": 3,
+              "reps": [8, 12],
+              "descansoSeg": 90
+            },
+            {
+              "exercicioId": "supino-maquina",
+              "series": 3,
+              "reps": [8, 12],
+              "descansoSeg": 90
+            },
+            {
+              "exercicioId": "remada-baixa-polia",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 75
+            },
+            {
+              "exercicioId": "elevacao-lateral-halteres",
+              "series": 3,
+              "reps": [12, 15],
+              "descansoSeg": 60
+            },
+            {
+              "exercicioId": "triceps-polia-corda",
+              "series": 2,
+              "reps": [10, 12],
+              "descansoSeg": 60
+            }
+          ]
+        },
+        {
+          "titulo": "Inferior 2",
+          "foco": "Pernas e glúteos",
+          "chamada": "Hoje é dia de perna.",
+          "itens": [
+            {
+              "exercicioId": "leg-press-45",
+              "series": 3,
+              "reps": [8, 12],
+              "descansoSeg": 90
+            },
+            {
+              "exercicioId": "mesa-flexora",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 60
+            },
+            {
+              "exercicioId": "elevacao-pelvica",
+              "series": 3,
+              "reps": [12, 15],
+              "descansoSeg": 60
+            },
+            {
+              "exercicioId": "cadeira-abdutora",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 60
+            },
+            {
+              "exercicioId": "panturrilha-sentado",
+              "series": 3,
+              "reps": [12, 15],
+              "descansoSeg": 60
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "avancado": {
+    "ab": {
+      "nome": "Avançado: corpo inteiro A/B",
+      "descricao": "Dois treinos de corpo inteiro com barra nos básicos (4 séries de 6 a 10). Use os suportes de segurança e mantenha 1 a 2 repetições sobrando.",
+      "dias": [
+        {
+          "titulo": "Treino A",
+          "foco": "Corpo inteiro",
+          "chamada": "Hoje é dia de corpo inteiro.",
+          "itens": [
+            {
+              "exercicioId": "leg-press-45",
+              "series": 4,
+              "reps": [8, 10],
+              "descansoSeg": 120
+            },
+            {
+              "exercicioId": "supino-reto-barra",
+              "series": 4,
+              "reps": [6, 10],
+              "descansoSeg": 150
+            },
+            {
+              "exercicioId": "barra-fixa",
+              "series": 4,
+              "reps": [6, 10],
+              "descansoSeg": 120
+            },
+            {
+              "exercicioId": "desenvolvimento-halteres",
+              "series": 3,
+              "reps": [8, 12],
+              "descansoSeg": 90
+            },
+            {
+              "exercicioId": "abdominal-solo",
+              "series": 3,
+              "reps": [12, 15],
+              "descansoSeg": 45
+            }
+          ]
+        },
+        {
+          "titulo": "Treino B",
+          "foco": "Corpo inteiro",
+          "chamada": "Hoje é dia de corpo inteiro.",
+          "itens": [
+            {
+              "exercicioId": "agachamento-goblet",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 90
+            },
+            {
+              "exercicioId": "stiff",
+              "series": 4,
+              "reps": [8, 12],
+              "descansoSeg": 120
+            },
+            {
+              "exercicioId": "remada-curvada-barra",
+              "series": 4,
+              "reps": [6, 10],
+              "descansoSeg": 120
+            },
+            {
+              "exercicioId": "supino-reto-halteres",
+              "series": 3,
+              "reps": [8, 12],
+              "descansoSeg": 90
+            },
+            {
+              "exercicioId": "rosca-direta-barra",
+              "series": 3,
+              "reps": [8, 12],
+              "descansoSeg": 75
+            },
+            {
+              "exercicioId": "triceps-frances-halter",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 60
+            }
+          ]
+        }
+      ]
+    },
+    "abc": {
+      "nome": "Avançado ABC",
+      "descricao": "Empurrar, puxar e pernas com barra livre e barra fixa nos básicos (4 séries de 6 a 10) e acessórios de 10 a 15. Volume maior, sempre com técnica e 1 a 2 repetições sobrando.",
+      "dias": [
+        {
+          "titulo": "Treino A",
+          "foco": "Peito, ombros e tríceps",
+          "chamada": "Hoje é dia de peito e ombro.",
+          "itens": [
+            {
+              "exercicioId": "supino-reto-barra",
+              "series": 4,
+              "reps": [6, 10],
+              "descansoSeg": 150
+            },
+            {
+              "exercicioId": "supino-maquina",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 90
+            },
+            {
+              "exercicioId": "desenvolvimento-halteres",
+              "series": 3,
+              "reps": [8, 12],
+              "descansoSeg": 120
+            },
+            {
+              "exercicioId": "elevacao-lateral-halteres",
+              "series": 3,
+              "reps": [12, 15],
+              "descansoSeg": 60
+            },
+            {
+              "exercicioId": "triceps-frances-halter",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 75
+            },
+            {
+              "exercicioId": "triceps-polia-corda",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 60
+            }
+          ]
+        },
+        {
+          "titulo": "Treino B",
+          "foco": "Costas e bíceps",
+          "chamada": "Hoje é dia de costas.",
+          "itens": [
+            {
+              "exercicioId": "barra-fixa",
+              "series": 4,
+              "reps": [6, 10],
+              "descansoSeg": 120
+            },
+            {
+              "exercicioId": "remada-curvada-barra",
+              "series": 4,
+              "reps": [6, 10],
+              "descansoSeg": 120
+            },
+            {
+              "exercicioId": "puxada-frontal",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 90
+            },
+            {
+              "exercicioId": "rosca-direta-barra",
+              "series": 3,
+              "reps": [8, 12],
+              "descansoSeg": 75
+            },
+            {
+              "exercicioId": "rosca-halteres",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 60
+            }
+          ]
+        },
+        {
+          "titulo": "Treino C",
+          "foco": "Pernas e glúteos",
+          "chamada": "Hoje é dia de perna.",
+          "itens": [
+            {
+              "exercicioId": "leg-press-45",
+              "series": 4,
+              "reps": [8, 10],
+              "descansoSeg": 120
+            },
+            {
+              "exercicioId": "agachamento-goblet",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 90
+            },
+            {
+              "exercicioId": "stiff",
+              "series": 4,
+              "reps": [8, 12],
+              "descansoSeg": 120
+            },
+            {
+              "exercicioId": "mesa-flexora",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 60
+            },
+            {
+              "exercicioId": "elevacao-pelvica",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 60
+            },
+            {
+              "exercicioId": "panturrilha-em-pe",
+              "series": 4,
+              "reps": [12, 15],
+              "descansoSeg": 60
+            }
+          ]
+        }
+      ]
+    },
+    "ul": {
+      "nome": "Avançado: superior/inferior",
+      "descricao": "Superior e inferior alternados, quatro treinos por semana, com barra nos básicos.",
+      "dias": [
+        {
+          "titulo": "Superior 1",
+          "foco": "Peito, costas e ombros",
+          "chamada": "Hoje é dia de parte de cima.",
+          "itens": [
+            {
+              "exercicioId": "supino-reto-barra",
+              "series": 4,
+              "reps": [6, 10],
+              "descansoSeg": 150
+            },
+            {
+              "exercicioId": "remada-curvada-barra",
+              "series": 4,
+              "reps": [6, 10],
+              "descansoSeg": 120
+            },
+            {
+              "exercicioId": "desenvolvimento-halteres",
+              "series": 3,
+              "reps": [8, 12],
+              "descansoSeg": 90
+            },
+            {
+              "exercicioId": "rosca-direta-barra",
+              "series": 3,
+              "reps": [8, 12],
+              "descansoSeg": 75
+            },
+            {
+              "exercicioId": "triceps-frances-halter",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 60
+            }
+          ]
+        },
+        {
+          "titulo": "Inferior 1",
+          "foco": "Pernas e abdômen",
+          "chamada": "Hoje é dia de perna.",
+          "itens": [
+            {
+              "exercicioId": "leg-press-45",
+              "series": 4,
+              "reps": [8, 10],
+              "descansoSeg": 120
+            },
+            {
+              "exercicioId": "stiff",
+              "series": 4,
+              "reps": [8, 12],
+              "descansoSeg": 120
+            },
+            {
+              "exercicioId": "cadeira-extensora",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 60
+            },
+            {
+              "exercicioId": "panturrilha-em-pe",
+              "series": 4,
+              "reps": [12, 15],
+              "descansoSeg": 60
+            },
+            {
+              "exercicioId": "abdominal-solo",
+              "series": 3,
+              "reps": [12, 15],
+              "descansoSeg": 45
+            }
+          ]
+        },
+        {
+          "titulo": "Superior 2",
+          "foco": "Costas, peito e braços",
+          "chamada": "Hoje é dia de parte de cima.",
+          "itens": [
+            {
+              "exercicioId": "barra-fixa",
+              "series": 4,
+              "reps": [6, 10],
+              "descansoSeg": 120
+            },
+            {
+              "exercicioId": "supino-reto-halteres",
+              "series": 3,
+              "reps": [8, 12],
+              "descansoSeg": 90
+            },
+            {
+              "exercicioId": "remada-baixa-polia",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 75
+            },
+            {
+              "exercicioId": "elevacao-lateral-halteres",
+              "series": 3,
+              "reps": [12, 15],
+              "descansoSeg": 60
+            },
+            {
+              "exercicioId": "triceps-polia-corda",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 60
+            }
+          ]
+        },
+        {
+          "titulo": "Inferior 2",
+          "foco": "Pernas e glúteos",
+          "chamada": "Hoje é dia de perna.",
+          "itens": [
+            {
+              "exercicioId": "agachamento-goblet",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 90
+            },
+            {
+              "exercicioId": "mesa-flexora",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 60
+            },
+            {
+              "exercicioId": "elevacao-pelvica",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 60
+            },
+            {
+              "exercicioId": "cadeira-abdutora",
+              "series": 3,
+              "reps": [10, 12],
+              "descansoSeg": 60
+            },
+            {
+              "exercicioId": "panturrilha-sentado",
+              "series": 4,
+              "reps": [12, 15],
+              "descansoSeg": 60
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

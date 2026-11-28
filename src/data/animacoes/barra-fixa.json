@@ -1,0 +1,45 @@
+{
+  "id": "barra-fixa",
+  "enquadramento": [-30, -60, 300, 225],
+  "descricao": "Barra fixa: pendurado com as mãos um pouco além da largura dos ombros, puxa o corpo levando os cotovelos para baixo até o queixo chegar perto da barra e desce devagar.",
+  "musculos": ["dorsal", "biceps"],
+  "equipamento": [
+    {
+      "peca": "estrutura",
+      "pontos": [
+        [116, -44],
+        [200, -44],
+        [200, 164]
+      ],
+      "params": { "l": 4 }
+    },
+    { "peca": "disco", "x": 116, "y": -44, "params": { "r": 3.2, "estilo": 1 } }
+  ],
+  "poses": [
+    {
+      "raiz": [111.81, 66.97],
+      "tronco": -92,
+      "cabeca": 0,
+      "bracoProx": { "ombro": 28, "cotovelo": -41.36, "punho": 15.36 },
+      "bracoDist": { "ombro": 28, "cotovelo": -41.36, "punho": 15.36 },
+      "pernaProx": { "quadril": 170, "joelho": 70, "tornozelo": -80 },
+      "pernaDist": { "quadril": 170, "joelho": 70, "tornozelo": -80 }
+    },
+    {
+      "raiz": [115.03, 39.21],
+      "tronco": -100,
+      "cabeca": 0,
+      "bracoProx": { "ombro": 86.52, "cotovelo": -121.77, "punho": 45.25 },
+      "bracoDist": { "ombro": 86.52, "cotovelo": -121.77, "punho": 45.25 },
+      "pernaProx": { "quadril": 170, "joelho": 70, "tornozelo": -80 },
+      "pernaDist": { "quadril": 170, "joelho": 70, "tornozelo": -80 }
+    }
+  ],
+  "trilhos": ["maoProx", "maoDist"],
+  "troncoInclina": {
+    "maxGraus": 10,
+    "justificativa": "Ao puxar, o corpo inclina levemente para trás (cerca de 8°) para o rosto passar à frente da barra; a coluna fica neutra."
+  },
+  "setaLado": -1,
+  "tempos": { "concentrica": 1.2, "pausaFim": 0.3, "excentrica": 2, "pausaInicio": 0.5 }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "panturrilha-em-pe",
+  "enquadramento": [-20, -24, 280, 210],
+  "descricao": "Panturrilha em pé no degrau: com a ponta dos pés na borda do degrau e as mãos num apoio, desce os calcanhares até alongar e sobe o máximo possível.",
+  "musculos": ["panturrilha"],
+  "equipamento": [
+    {
+      "peca": "estofado",
+      "pontos": [
+        [52, 156],
+        [108, 156]
+      ],
+      "params": { "l": 14 }
+    },
+    {
+      "peca": "estrutura",
+      "pontos": [
+        [146, 164],
+        [146, 20]
+      ],
+      "params": { "l": 3.5 }
+    }
+  ],
+  "poses": [
+    {
+      "raiz": [93.23, 62.22],
+      "tronco": -90,
+      "cabeca": 0,
+      "bracoProx": { "ombro": 120, "cotovelo": -40, "punho": 0 },
+      "bracoDist": { "ombro": 120, "cotovelo": -40, "punho": 0 },
+      "pernaProx": { "quadril": 179, "joelho": 2, "tornozelo": -110 },
+      "pernaDist": { "quadril": 179, "joelho": 2, "tornozelo": -110 }
+    },
+    {
+      "raiz": [94.23, 56.69],
+      "tronco": -90,
+      "cabeca": 0,
+      "bracoProx": { "ombro": 120, "cotovelo": -40, "punho": 0 },
+      "bracoDist": { "ombro": 120, "cotovelo": -40, "punho": 0 },
+      "pernaProx": { "quadril": 179, "joelho": 2, "tornozelo": -88 },
+      "pernaDist": { "quadril": 179, "joelho": 2, "tornozelo": -88 }
+    },
+    {
+      "raiz": [97.22, 51.93],
+      "tronco": -90,
+      "cabeca": 0,
+      "bracoProx": { "ombro": 120, "cotovelo": -40, "punho": 0 },
+      "bracoDist": { "ombro": 120, "cotovelo": -40, "punho": 0 },
+      "pernaProx": { "quadril": 179, "joelho": 2, "tornozelo": -66 },
+      "pernaDist": { "quadril": 179, "joelho": 2, "tornozelo": -66 }
+    }
+  ],
+  "trilhos": [],
+  "setaLado": -1,
+  "setaEfetor": "peProx",
+  "tempos": { "concentrica": 1.2, "pausaFim": 0.3, "excentrica": 2, "pausaInicio": 0.5 }
+}

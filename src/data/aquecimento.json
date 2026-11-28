@@ -1,0 +1,14 @@
+[
+  {
+    "id": "aq-cardio",
+    "nome": "Cardio leve",
+    "instrucao": "Esteira, bicicleta ou elíptico em ritmo leve: dá para conversar durante o exercício.",
+    "tempoSeg": 300
+  },
+  {
+    "id": "aq-mobilidade",
+    "nome": "Mobilidade de ombros e quadril",
+    "instrucao": "Círculos com os braços e com o quadril, devagar e sem dor. Na primeira máquina, faça uma série leve antes das séries válidas.",
+    "tempoSeg": 60
+  }
+]

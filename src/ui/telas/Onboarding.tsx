@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import type { Nivel } from '../../core';
+import { tipoDivisao, type Nivel } from '../../core';
+import { modelos } from '../../data';
 import { useApp } from '../contexto';
 import { Bigorna } from '../svg/Bigorna';
-import { SeloEmBreve } from '../components/SeloEmBreve';
 
 const NIVEIS: { id: Nivel; nome: string; desc: string }[] = [
   {
@@ -73,18 +73,11 @@ export function Onboarding() {
               >
                 <span className="titulo" style={{ fontSize: 'var(--fs-lg)' }}>
                   {n.nome}
-                  {n.id !== 'iniciante' && <SeloEmBreve />}
                 </span>
                 <span className="muted pequeno">{n.desc}</span>
               </button>
             ))}
           </div>
-          {nivel !== 'iniciante' && (
-            <p className="muted pequeno">
-              Programas intermediário e avançado chegam na próxima versão. Até lá, você treina com o
-              Iniciante ABC.
-            </p>
-          )}
         </section>
       )}
 
@@ -108,6 +101,10 @@ export function Onboarding() {
               </button>
             ))}
           </div>
+          <p className="pequeno" aria-live="polite">
+            Sua divisão: <strong>{modelos[nivel][tipoDivisao(meta)].nome}</strong>. O próximo treino
+            é sempre o seguinte da rotação, em qualquer dia.
+          </p>
           <div className="aviso" role="note">
             <p>
               <strong>Aviso de saúde.</strong> O FORJA não substitui avaliação médica ou de um

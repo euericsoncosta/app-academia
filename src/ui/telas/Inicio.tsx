@@ -9,7 +9,7 @@ import {
   resumoSemana,
   sequenciaSemanas,
 } from '../../core';
-import { programaDoNivel, programas } from '../../data';
+import { programaAtual, programaDaSessao } from '../../data';
 import { useApp } from '../contexto';
 import { FaixaSemanal } from '../components/FaixaSemanal';
 import { duracaoHumana, saudacao } from '../formato';
@@ -20,13 +20,13 @@ export function Inicio() {
   const { config, sessoes, sessaoAtiva, recarregar, salvarConfig } = useApp();
   const nav = useNavigate();
   const [agora] = useState(() => Date.now());
-  const programa = programaDoNivel(config.nivel);
+  const programa = programaAtual(config);
   const idx = indiceTreinoDoDia(programa, sessoes);
   const dia = programa.dias[idx]!;
   const semana = resumoSemana(sessoes, agora);
   const seq = sequenciaSemanas(sessoes, config.metaSemanal, agora);
   const ativo = sessaoAtiva
-    ? programas.find((p) => p.id === sessaoAtiva.programaId)?.dias[sessaoAtiva.dia]
+    ? programaDaSessao(sessaoAtiva.programaId)?.dias[sessaoAtiva.dia]
     : undefined;
 
   const lembrarBackup = deveLembrarBackup(sessoes.length, config, agora);

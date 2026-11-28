@@ -1,0 +1,51 @@
+{
+  "id": "elevacao-pelvica",
+  "descricao": "Elevação pélvica: deitado de costas com os joelhos flexionados e os pés no chão, sobe o quadril contraindo os glúteos até alinhar coxas e tronco e desce devagar.",
+  "musculos": ["gluteos", "posterior"],
+  "equipamento": [
+    {
+      "peca": "estofado",
+      "pontos": [
+        [14, 162.5],
+        [176, 162.5]
+      ],
+      "params": { "l": 3 }
+    }
+  ],
+  "poses": [
+    {
+      "raiz": [102, 152],
+      "tronco": 180,
+      "cabeca": 0,
+      "bracoProx": { "ombro": 180, "cotovelo": 0, "punho": 0 },
+      "bracoDist": { "ombro": 180, "cotovelo": 0, "punho": 0 },
+      "pernaProx": { "quadril": 128.18, "joelho": 126.92, "tornozelo": -75.1 },
+      "pernaDist": { "quadril": 128.18, "joelho": 126.92, "tornozelo": -75.1 }
+    },
+    {
+      "raiz": [101.04, 142.08],
+      "tronco": 169,
+      "cabeca": 11,
+      "bracoProx": { "ombro": -169, "cotovelo": 0, "punho": 0 },
+      "bracoDist": { "ombro": -169, "cotovelo": 0, "punho": 0 },
+      "pernaProx": { "quadril": 154.88, "joelho": 121.46, "tornozelo": -85.34 },
+      "pernaDist": { "quadril": 154.88, "joelho": 121.46, "tornozelo": -85.34 }
+    },
+    {
+      "raiz": [98.21, 132.52],
+      "tronco": 158,
+      "cabeca": 15,
+      "bracoProx": { "ombro": -158, "cotovelo": 0, "punho": 0 },
+      "bracoDist": { "ombro": -158, "cotovelo": 0, "punho": 0 },
+      "pernaProx": { "quadril": 179.96, "joelho": 110.67, "tornozelo": -88.63 },
+      "pernaDist": { "quadril": 179.96, "joelho": 110.67, "tornozelo": -88.63 }
+    }
+  ],
+  "trilhos": ["peProx", "peDist"],
+  "troncoInclina": {
+    "maxGraus": 22,
+    "justificativa": "Ao subir o quadril, a linha ombro-quadril inclina 22° com os ombros apoiados no chão; o movimento é de extensão do quadril com a coluna neutra."
+  },
+  "setaLado": 1,
+  "tempos": { "concentrica": 1.2, "pausaFim": 0.3, "excentrica": 2, "pausaInicio": 0.5 }
+}

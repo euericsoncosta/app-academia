@@ -1,0 +1,45 @@
+{
+  "id": "stiff",
+  "enquadramento": [-20, -24, 280, 210],
+  "descricao": "Stiff: em pé com os joelhos levemente flexionados, inclina o tronco à frente levando o quadril para trás com a coluna neutra, desce o peso rente às pernas e sobe contraindo os glúteos.",
+  "musculos": ["posterior", "gluteos"],
+  "equipamento": [
+    { "peca": "pegada", "segue": "maoProx", "params": { "tipo": 9 }, "ancora": { "ao": 3 } }
+  ],
+  "poses": [
+    {
+      "raiz": [95.34, 72.45],
+      "tronco": -88,
+      "cabeca": 0,
+      "bracoProx": { "ombro": 178, "cotovelo": -5, "punho": 0 },
+      "bracoDist": { "ombro": 178, "cotovelo": -5, "punho": 0 },
+      "pernaProx": { "quadril": 170, "joelho": 10, "tornozelo": -92 },
+      "pernaDist": { "quadril": 170, "joelho": 10, "tornozelo": -92 }
+    },
+    {
+      "raiz": [90.07, 73.89],
+      "tronco": -66,
+      "cabeca": 0,
+      "bracoProx": { "ombro": 156, "cotovelo": -5, "punho": 0 },
+      "bracoDist": { "ombro": 156, "cotovelo": -5, "punho": 0 },
+      "pernaProx": { "quadril": 139.5, "joelho": 20, "tornozelo": -93.5 },
+      "pernaDist": { "quadril": 139.5, "joelho": 20, "tornozelo": -93.5 }
+    },
+    {
+      "raiz": [85.07, 76.28],
+      "tronco": -45,
+      "cabeca": 0,
+      "bracoProx": { "ombro": 135, "cotovelo": -5, "punho": 0 },
+      "bracoDist": { "ombro": 135, "cotovelo": -5, "punho": 0 },
+      "pernaProx": { "quadril": 110, "joelho": 30, "tornozelo": -95 },
+      "pernaDist": { "quadril": 110, "joelho": 30, "tornozelo": -95 }
+    }
+  ],
+  "trilhos": ["peProx", "peDist"],
+  "troncoInclina": {
+    "maxGraus": 45,
+    "justificativa": "O stiff é uma dobradiça de quadril: o tronco inclina cerca de 43° pelo quadril, com a coluna neutra o tempo todo."
+  },
+  "setaLado": 1,
+  "tempos": { "concentrica": 1.2, "pausaFim": 0.3, "excentrica": 2, "pausaInicio": 0.5 }
+}

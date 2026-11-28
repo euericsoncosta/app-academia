@@ -125,8 +125,15 @@ const chaveMembro = (e: Efetor) =>
 function SetaMovimento({ anim }: { anim: AnimacaoExercicio }) {
   const e = anim.setaEfetor ?? anim.trilhos[0] ?? 'maoProx';
   const vista = anim.vista ?? 'lateral';
-  const a = pontosDaPose(anim.poses[0]!, vista)[chaveMembro(e)].ponta;
-  const b = pontosDaPose(anim.poses[anim.poses.length - 1]!, vista)[chaveMembro(e)].ponta;
+  const k0 = pontosDaPose(anim.poses[0]!, vista);
+  const k1 = pontosDaPose(anim.poses[anim.poses.length - 1]!, vista);
+  // Mãos e pés presos (flexão, elevação pélvica): a seta segue o ombro ou o quadril.
+  const candidatos: [Vec, Vec][] = [
+    [k0[chaveMembro(e)].ponta, k1[chaveMembro(e)].ponta],
+    [k0.ombro, k1.ombro],
+    [k0.quadril, k1.quadril],
+  ];
+  const [a, b] = candidatos.find(([p, q]) => distancia(p, q) > 1) ?? candidatos[0]!;
   const ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
   const lado = anim.setaLado;
   const off: Vec = [-Math.sin(ang) * 22 * lado, Math.cos(ang) * 22 * lado];

@@ -1,12 +1,20 @@
 import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { validarBackup, type Backup, type Nivel } from '../../core';
+import {
+  EQUIPAMENTOS,
+  equipamentoValido,
+  tipoDivisao,
+  validarBackup,
+  type Backup,
+  type Equipamento,
+  type Nivel,
+} from '../../core';
+import { modelos } from '../../data';
 import { repo } from '../../storage';
 import { vibracao, voz } from '../../platform';
 import { useApp } from '../contexto';
 import { Interruptor } from '../components/Interruptor';
 import { Dialogo } from '../components/Dialogo';
-import { SeloEmBreve } from '../components/SeloEmBreve';
 import { exportarBackup } from '../exportarBackup';
 
 const NIVEIS: { id: Nivel; nome: string }[] = [
@@ -15,6 +23,13 @@ const NIVEIS: { id: Nivel; nome: string }[] = [
   { id: 'avancado', nome: 'Avançado' },
 ];
 const AJUSTES = [-30, -15, 0, 15, 30];
+const NOME_EQUIP: Record<Equipamento, [string, string]> = {
+  maquinas: ['Máquinas', 'Aparelhos guiados (supino, leg press, cadeiras)'],
+  polia: ['Polia', 'Cabos: puxada, remada baixa, tríceps e rosca'],
+  halteres: ['Halteres', 'Pesos livres de mão'],
+  barra: ['Barra livre', 'Barra com anilhas e suporte'],
+  barraFixa: ['Barra fixa', 'Para puxar o peso do corpo'],
+};
 
 export function Perfil() {
   const { config, salvarConfig, recarregar, sessoes } = useApp();
@@ -77,16 +92,9 @@ export function Perfil() {
               onClick={() => salvarConfig({ nivel: n.id })}
             >
               {n.nome}
-              {n.id !== 'iniciante' && <SeloEmBreve />}
             </button>
           ))}
         </div>
-        {config.nivel !== 'iniciante' && (
-          <p className="muted pequeno">
-            Programa próprio para este nível chega na próxima versão. Até lá, você treina com o
-            Iniciante ABC.
-          </p>
-        )}
       </section>
 
       <section className="card pilha" aria-labelledby="t-meta">
@@ -108,6 +116,55 @@ export function Perfil() {
             </button>
           ))}
         </div>
+      </section>
+
+      <section className="card pilha" aria-labelledby="t-divisao">
+        <h2 className="h3" id="t-divisao">
+          Sua divisão
+        </h2>
+        <p>{modelos[config.nivel][tipoDivisao(config.metaSemanal)].nome}</p>
+        <p className="muted pequeno">
+          Gerada a partir do nível, da meta semanal e do equipamento abaixo. Muda sozinha quando
+          você altera qualquer um deles.
+        </p>
+      </section>
+
+      <section className="card pilha" aria-labelledby="t-equip">
+        <h2 className="h3" id="t-equip">
+          Equipamento disponível
+        </h2>
+        <p className="muted pequeno">
+          Os treinos e a troca de exercício usam só o que estiver marcado. Exercícios com o peso do
+          corpo estão sempre disponíveis.
+        </p>
+        {EQUIPAMENTOS.map((e) => (
+          <Interruptor
+            key={e}
+            rotulo={NOME_EQUIP[e][0]}
+            descricao={NOME_EQUIP[e][1]}
+            ligado={config.equipamentos[e]}
+            onMudar={(v) => {
+              const novo = { ...config.equipamentos, [e]: v };
+              if (!equipamentoValido(novo)) {
+                setMsg('Deixe marcado pelo menos máquinas, halteres ou barra livre.');
+                return;
+              }
+              void salvarConfig({ equipamentos: novo });
+            }}
+          />
+        ))}
+      </section>
+
+      <section className="card pilha" aria-labelledby="t-aquec">
+        <h2 className="h3" id="t-aquec">
+          Aquecimento
+        </h2>
+        <Interruptor
+          rotulo="Incluir aquecimento"
+          descricao="Cerca de 6 minutos de cardio leve e mobilidade antes do primeiro exercício"
+          ligado={config.aquecimento}
+          onMudar={(v) => salvarConfig({ aquecimento: v })}
+        />
       </section>
 
       <section className="card pilha" aria-labelledby="t-alertas">

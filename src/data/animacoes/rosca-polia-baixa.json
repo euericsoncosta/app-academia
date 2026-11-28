@@ -56,7 +56,7 @@
   ],
   "poses": [
     {
-      "raiz": [88.4, 72.1],
+      "raiz": [88.4, 72.13],
       "tronco": -90,
       "cabeca": 0,
       "bracoProx": { "ombro": 182, "cotovelo": -10, "punho": 0 },
@@ -65,7 +65,7 @@
       "pernaDist": { "quadril": 176, "joelho": 6, "tornozelo": -92 }
     },
     {
-      "raiz": [88.4, 72.1],
+      "raiz": [88.4, 72.13],
       "tronco": -90,
       "cabeca": 0,
       "bracoProx": { "ombro": 182, "cotovelo": -130, "punho": 0 },

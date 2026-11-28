@@ -1,0 +1,73 @@
+{
+  "id": "triceps-frances-halter",
+  "enquadramento": [-8, -16, 256, 192],
+  "descricao": "Tríceps francês com halter: sentado com as costas retas e os cotovelos apontando para cima, desce o halter atrás da cabeça e estende os braços de volta sem travar.",
+  "musculos": ["triceps"],
+  "equipamento": [
+    {
+      "peca": "estofado",
+      "pontos": [
+        [64, 129.5],
+        [106, 129.5]
+      ],
+      "params": { "l": 9 }
+    },
+    {
+      "peca": "estrutura",
+      "pontos": [
+        [82, 134.5],
+        [82, 164]
+      ],
+      "params": { "l": 4 }
+    },
+    {
+      "peca": "estrutura",
+      "pontos": [
+        [66, 164],
+        [98, 164]
+      ],
+      "params": { "l": 4 }
+    },
+    {
+      "peca": "estofado",
+      "pontos": [
+        [66, 120],
+        [66, 86]
+      ],
+      "params": { "l": 9 }
+    },
+    { "peca": "pegada", "segue": "maoProx", "params": { "tipo": 11 }, "ancora": { "ao": 3 } }
+  ],
+  "poses": [
+    {
+      "raiz": [80, 116],
+      "tronco": -90,
+      "cabeca": 0,
+      "bracoProx": { "ombro": -5, "cotovelo": -140, "punho": 0 },
+      "bracoDist": { "ombro": -5, "cotovelo": -140, "punho": 0 },
+      "pernaProx": { "quadril": 90.56, "joelho": 81.22, "tornozelo": -81.78 },
+      "pernaDist": { "quadril": 90.56, "joelho": 81.22, "tornozelo": -81.78 }
+    },
+    {
+      "raiz": [80, 116],
+      "tronco": -90,
+      "cabeca": 0,
+      "bracoProx": { "ombro": -5, "cotovelo": -15, "punho": 0 },
+      "bracoDist": { "ombro": -5, "cotovelo": -15, "punho": 0 },
+      "pernaProx": { "quadril": 90.56, "joelho": 81.22, "tornozelo": -81.78 },
+      "pernaDist": { "quadril": 90.56, "joelho": 81.22, "tornozelo": -81.78 }
+    }
+  ],
+  "trilhos": [],
+  "colisores": [
+    {
+      "nome": "assento",
+      "a": [40, 125],
+      "b": [120, 125],
+      "ladoProibido": 1,
+      "pontos": ["quadril", "ombro", "cabeca", "cotoveloProx", "cotoveloDist", "maoProx", "maoDist"]
+    }
+  ],
+  "setaLado": -1,
+  "tempos": { "concentrica": 1.2, "pausaFim": 0.3, "excentrica": 2, "pausaInicio": 0.5 }
+}

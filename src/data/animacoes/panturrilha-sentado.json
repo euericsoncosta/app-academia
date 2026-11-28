@@ -77,28 +77,28 @@
       "raiz": [80, 108],
       "tronco": -90,
       "cabeca": 0,
-      "bracoProx": { "ombro": 154.3, "cotovelo": -25.4, "punho": -18.9 },
-      "bracoDist": { "ombro": 154.3, "cotovelo": -25.4, "punho": -18.9 },
-      "pernaProx": { "quadril": 90.6, "joelho": 90.4, "tornozelo": -111 },
-      "pernaDist": { "quadril": 90.6, "joelho": 90.4, "tornozelo": -111 }
+      "bracoProx": { "ombro": 154.34, "cotovelo": -25.43, "punho": -18.91 },
+      "bracoDist": { "ombro": 154.34, "cotovelo": -25.43, "punho": -18.91 },
+      "pernaProx": { "quadril": 90.61, "joelho": 90.38, "tornozelo": -110.99 },
+      "pernaDist": { "quadril": 90.61, "joelho": 90.38, "tornozelo": -110.99 }
     },
     {
       "raiz": [80, 108],
       "tronco": -90,
       "cabeca": 0,
-      "bracoProx": { "ombro": 154.3, "cotovelo": -25.4, "punho": -18.9 },
-      "bracoDist": { "ombro": 154.3, "cotovelo": -25.4, "punho": -18.9 },
-      "pernaProx": { "quadril": 83.2, "joelho": 96.1, "tornozelo": -86.8 },
-      "pernaDist": { "quadril": 83.2, "joelho": 96.1, "tornozelo": -86.8 }
+      "bracoProx": { "ombro": 154.34, "cotovelo": -25.43, "punho": -18.91 },
+      "bracoDist": { "ombro": 154.34, "cotovelo": -25.43, "punho": -18.91 },
+      "pernaProx": { "quadril": 83.21, "joelho": 96.08, "tornozelo": -86.79 },
+      "pernaDist": { "quadril": 83.21, "joelho": 96.08, "tornozelo": -86.79 }
     },
     {
       "raiz": [80, 108],
       "tronco": -90,
       "cabeca": 0,
-      "bracoProx": { "ombro": 154.3, "cotovelo": -25.4, "punho": -18.9 },
-      "bracoDist": { "ombro": 154.3, "cotovelo": -25.4, "punho": -18.9 },
-      "pernaProx": { "quadril": 77.1, "joelho": 97, "tornozelo": -59 },
-      "pernaDist": { "quadril": 77.1, "joelho": 97, "tornozelo": -59 }
+      "bracoProx": { "ombro": 154.34, "cotovelo": -25.43, "punho": -18.91 },
+      "bracoDist": { "ombro": 154.34, "cotovelo": -25.43, "punho": -18.91 },
+      "pernaProx": { "quadril": 77.05, "joelho": 96.97, "tornozelo": -59.02 },
+      "pernaDist": { "quadril": 77.05, "joelho": 96.97, "tornozelo": -59.02 }
     }
   ],
   "trilhos": [],

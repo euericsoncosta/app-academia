@@ -5,19 +5,22 @@ import {
   itemAtual,
   preenchimento,
   reduzirPlayer,
+  alternativas,
+  segundosCronometro,
   segundosRestantes,
   totalSeries,
   type EstadoPlayer,
   type EventoPlayer,
   type SerieRegistrada,
 } from '../../core';
-import { exercicio, programas } from '../../data';
+import { exercicio, exercicios, passoAquecimento, programaDaSessao } from '../../data';
 import { repo } from '../../storage';
 import { criarTelaLigada, som, vibracao, voz } from '../../platform';
 import { useApp } from '../contexto';
 import { kg, mmss, numero } from '../formato';
 import { Dialogo } from '../components/Dialogo';
 import { IlustracaoGrupo } from '../svg/IlustracaoGrupo';
+import { Bigorna } from '../svg/Bigorna';
 import { FiguraExercicio } from '../animacao/FiguraExercicio';
 import { temAnimacao } from '../../data/animacoes/ids';
 import { IconeFechar, IconeMais, IconeMenos } from '../svg/Icones';
@@ -84,6 +87,8 @@ export function Player() {
   const [aviso, setAviso] = useState('');
   const ultimoEvento = useRef<EventoPlayer['tipo'] | null>(null);
   const faseAnterior = useRef<EstadoPlayer['fase'] | null>(null);
+  const exIdxAnterior = useRef<number | null>(null);
+  const [trocar, setTrocar] = useState(false);
   const preenchido = useRef('');
   const finalizando = useRef(false);
 
@@ -118,8 +123,9 @@ export function Player() {
 
   // Relógio do descanso: o tempo vem de timestamps, o intervalo só redesenha.
   const fase = estado?.fase;
+  const cronoAtivo = !!estado?.cronometroFim;
   useEffect(() => {
-    if (fase !== 'descanso') return;
+    if (fase !== 'descanso' && !cronoAtivo) return;
     const tick = () => {
       const t = Date.now();
       setAgora(t);
@@ -132,13 +138,25 @@ export function Player() {
       window.clearInterval(id);
       document.removeEventListener('visibilitychange', tick);
     };
-  }, [fase, despachar]);
+  }, [fase, cronoAtivo, despachar]);
 
   // Persistência + alertas de fim de descanso + finalização.
   useEffect(() => {
     if (!estado) return;
     const antes = faseAnterior.current;
     faseAnterior.current = estado.fase;
+    const idxAntes = exIdxAnterior.current;
+    exIdxAnterior.current = estado.exIdx;
+    if (
+      idxAntes !== null &&
+      idxAntes !== estado.exIdx &&
+      ultimoEvento.current === 'TICK' &&
+      estado.itens[idxAntes]?.aquecimento
+    ) {
+      if (config.som) som.bipe(2);
+      if (config.vibracao) vibracao.vibrar([150]);
+      setAviso('Aquecimento concluído.');
+    }
 
     if (antes === 'descanso' && estado.fase === 'exercicio' && ultimoEvento.current === 'TICK') {
       if (config.som) som.bipe(3);
@@ -189,7 +207,7 @@ export function Player() {
 
   useEffect(() => {
     if (!estado || !item || !anteriores[item.exercicioId]) return;
-    const chave = `${estado.sessaoId}:${estado.exIdx}:${estado.serie}`;
+    const chave = `${estado.sessaoId}:${estado.exIdx}:${estado.serie}:${item.exercicioId}`;
     if (preenchido.current === chave) return;
     preenchido.current = chave;
     const p = preenchimento(item, estado.serie, anteriores[item.exercicioId]!, estado.registradas);
@@ -208,7 +226,27 @@ export function Player() {
   }
 
   const ex = exercicio(item.exercicioId);
-  const dia = programas.find((p) => p.id === estado.programaId)?.dias[estado.dia];
+  const passo = item.aquecimento ? passoAquecimento(item.exercicioId) : undefined;
+  const dia = programaDaSessao(estado.programaId)?.dias[estado.dia];
+  const forca = estado.itens.filter((i) => !i.aquecimento);
+  const nAquec = estado.itens.length - forca.length;
+  const posicao = item.aquecimento
+    ? `Aquecimento ${estado.exIdx + 1} de ${nAquec}`
+    : `Exercício ${estado.exIdx - nAquec + 1} de ${forca.length}`;
+  const opcoes = item.aquecimento
+    ? []
+    : (() => {
+        const noNivel = alternativas(
+          item.exercicioId,
+          exercicios,
+          config.equipamentos,
+          config.nivel,
+        );
+        return noNivel.length
+          ? noNivel
+          : alternativas(item.exercicioId, exercicios, config.equipamentos);
+      })();
+  const crono = segundosCronometro(estado, agora);
   const feitas = estado.registradas.length;
   const total = totalSeries(estado);
   const historico = anteriores[item.exercicioId] ?? [];
@@ -244,7 +282,7 @@ export function Player() {
           </button>
           <div className="cresce">
             <p className="rotulo">
-              {dia?.titulo} · Exercício {estado.exIdx + 1} de {estado.itens.length}
+              {dia?.titulo} · {posicao}
             </p>
             <div
               className="barra"
@@ -319,6 +357,54 @@ export function Player() {
             )}
           </div>
         </section>
+      ) : item.aquecimento ? (
+        <section
+          className="pilha centro cresce"
+          style={{ justifyContent: 'center', gap: 'var(--sp-4)' }}
+        >
+          <Bigorna expressao="animado" tamanho={110} />
+          <div className="pilha centro" style={{ gap: 'var(--sp-1)' }}>
+            <p className="rotulo">Aquecimento</p>
+            <h1 style={{ fontSize: 'var(--fs-xl)' }}>{passo?.nome}</h1>
+            <p className="muted">{passo?.instrucao}</p>
+          </div>
+          <p
+            className="num"
+            role="timer"
+            aria-label={`Aquecimento: ${mmss(crono)} restantes`}
+            style={{ fontSize: 'var(--fs-display)', lineHeight: 1 }}
+          >
+            {mmss(crono)}
+          </p>
+          <div className="rodape-fixo pilha" style={{ width: '100%' }}>
+            {!estado.cronometroFim ? (
+              <button
+                className="btn btn--principal"
+                onClick={() => {
+                  som.destravar();
+                  despachar({ tipo: 'INICIAR_CRONOMETRO', agora: Date.now() });
+                }}
+              >
+                Iniciar aquecimento
+              </button>
+            ) : (
+              <button
+                className="btn btn--principal"
+                onClick={() =>
+                  despachar({ tipo: 'CONCLUIR_SERIE', reps: 0, cargaKg: 0, agora: Date.now() })
+                }
+              >
+                Concluir agora
+              </button>
+            )}
+            <button
+              className="btn btn--fantasma"
+              onClick={() => despachar({ tipo: 'PULAR_EXERCICIO', agora: Date.now() })}
+            >
+              Pular aquecimento
+            </button>
+          </div>
+        </section>
       ) : (
         <section className="pilha cresce" style={{ gap: 'var(--sp-4)' }}>
           {ex && temAnimacao(ex.id) && (
@@ -330,10 +416,18 @@ export function Player() {
                 <IlustracaoGrupo grupo={ex?.grupo ?? 'peito'} tamanho={64} />
               </div>
             )}
-            <div className="pilha" style={{ gap: 'var(--sp-1)' }}>
+            <div className="pilha cresce" style={{ gap: 'var(--sp-1)' }}>
               <span className="rotulo">{ex?.equipamento}</span>
               <h1 style={{ fontSize: 'var(--fs-xl)' }}>{ex?.nome}</h1>
             </div>
+            <button
+              type="button"
+              className="btn btn--compacto"
+              aria-label="Trocar exercício"
+              onClick={() => setTrocar(true)}
+            >
+              Trocar
+            </button>
           </div>
 
           <div className="card linha entre">
@@ -403,6 +497,45 @@ export function Player() {
           </div>
         </section>
       )}
+
+      <Dialogo
+        aberto={trocar}
+        titulo="Trocar exercício"
+        onFechar={() => setTrocar(false)}
+        acoes={
+          <>
+            {opcoes.map((o) => (
+              <button
+                key={o.id}
+                className="btn btn--largo"
+                style={{
+                  justifyContent: 'space-between',
+                  textTransform: 'none',
+                  fontFamily: 'var(--font-body)',
+                  textAlign: 'left',
+                }}
+                onClick={() => {
+                  despachar({ tipo: 'TROCAR_EXERCICIO', exercicioId: o.id });
+                  setTrocar(false);
+                  setAviso(`Trocado por ${o.nome}.`);
+                }}
+              >
+                <span>{o.nome}</span>
+                <span className="muted xs">{o.equipamento}</span>
+              </button>
+            ))}
+            <button className="btn btn--fantasma" onClick={() => setTrocar(false)}>
+              Cancelar
+            </button>
+          </>
+        }
+      >
+        <p className="muted">
+          {opcoes.length
+            ? 'Aparelho ocupado? Escolha outro exercício do mesmo grupo com o seu equipamento. Séries e descanso continuam os mesmos, e a carga fica registrada no exercício que você fizer.'
+            : 'Nenhuma alternativa do mesmo grupo com o equipamento marcado no Perfil.'}
+        </p>
+      </Dialogo>
 
       <Dialogo
         aberto={sair}

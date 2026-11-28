@@ -22,7 +22,7 @@
     {
       "peca": "estrutura",
       "pontos": [
-        [78, 143.8],
+        [78, 143.78],
         [78, 164]
       ],
       "params": { "l": 4 }
@@ -31,55 +31,55 @@
       "peca": "estrutura",
       "pontos": [
         [30, 142],
-        [78, 146.8]
+        [78, 146.78]
       ],
       "params": { "l": 3 }
     },
     {
       "peca": "estrutura",
       "pontos": [
-        [116.2, 109.8],
-        [116.2, 164]
+        [116.17, 109.81],
+        [116.17, 164]
       ],
       "params": { "l": 4 }
     },
     {
       "peca": "estrutura",
       "pontos": [
-        [192.5, 33.4],
-        [192.5, 164]
+        [192.54, 33.44],
+        [192.54, 164]
       ],
       "params": { "l": 4 }
     },
     {
       "peca": "estrutura",
       "pontos": [
-        [84, 147.6],
-        [116.2, 109.8]
+        [84, 147.58],
+        [116.17, 109.81]
       ],
       "params": { "l": 3.5 }
     },
     {
       "peca": "estrutura",
       "pontos": [
-        [116.2, 109.8],
-        [192.5, 33.4]
+        [116.17, 109.81],
+        [192.54, 33.44]
       ],
       "params": { "l": 3 }
     },
     {
       "peca": "estrutura",
       "pontos": [
-        [119.7, 113.3],
-        [196.1, 37]
+        [119.71, 113.34],
+        [196.07, 36.97]
       ],
       "params": { "l": 3 }
     },
     {
       "peca": "estofado",
       "pontos": [
-        [89.3, 144.1],
-        [11.4, 107.7]
+        [89.33, 144.07],
+        [11.39, 107.72]
       ],
       "params": { "l": 10 }
     },
@@ -91,8 +91,8 @@
       "raiz": [88, 128],
       "tronco": -155,
       "cabeca": 8,
-      "bracoProx": { "ombro": 179, "cotovelo": 0, "punho": -14 },
-      "bracoDist": { "ombro": 179, "cotovelo": 0, "punho": -14 },
+      "bracoProx": { "ombro": 179, "cotovelo": -0.02, "punho": -13.98 },
+      "bracoDist": { "ombro": 179, "cotovelo": -0.02, "punho": -13.98 },
       "pernaProx": { "quadril": 52, "joelho": 78, "tornozelo": -110 },
       "pernaDist": { "quadril": 52, "joelho": 78, "tornozelo": -110 }
     },
@@ -100,18 +100,18 @@
       "raiz": [88, 128],
       "tronco": -155,
       "cabeca": 8,
-      "bracoProx": { "ombro": 179, "cotovelo": 0, "punho": -14 },
-      "bracoDist": { "ombro": 179, "cotovelo": 0, "punho": -14 },
-      "pernaProx": { "quadril": 85.5, "joelho": 18, "tornozelo": -83.5 },
-      "pernaDist": { "quadril": 85.5, "joelho": 18, "tornozelo": -83.5 }
+      "bracoProx": { "ombro": 179, "cotovelo": -0.02, "punho": -13.98 },
+      "bracoDist": { "ombro": 179, "cotovelo": -0.02, "punho": -13.98 },
+      "pernaProx": { "quadril": 85.48, "joelho": 18.04, "tornozelo": -83.52 },
+      "pernaDist": { "quadril": 85.48, "joelho": 18.04, "tornozelo": -83.52 }
     }
   ],
   "trilhos": ["peProx", "peDist"],
   "colisores": [
     {
       "nome": "encosto",
-      "a": [94.9, 141.7],
-      "b": [11.5, 102.8],
+      "a": [94.86, 141.68],
+      "b": [11.48, 102.8],
       "ladoProibido": -1,
       "pontos": [
         "quadril",
@@ -125,8 +125,8 @@
     },
     {
       "nome": "plataforma",
-      "a": [135.6, 76.2],
-      "b": [100.3, 40.9],
+      "a": [135.62, 76.22],
+      "b": [100.26, 40.86],
       "ladoProibido": 1,
       "segue": "peProx",
       "pontos": ["quadril", "joelhoProx", "joelhoDist", "maoProx", "cabeca"]

@@ -1,0 +1,80 @@
+{
+  "id": "desenvolvimento-halteres",
+  "enquadramento": [-8, -16, 256, 192],
+  "descricao": "Desenvolvimento com halteres: sentado com as costas apoiadas, empurra os halteres da altura dos ombros para cima até quase estender os cotovelos e desce com controle.",
+  "musculos": ["deltoide", "triceps"],
+  "equipamento": [
+    {
+      "peca": "estofado",
+      "pontos": [
+        [64, 129.5],
+        [106, 129.5]
+      ],
+      "params": { "l": 9 }
+    },
+    {
+      "peca": "estrutura",
+      "pontos": [
+        [82, 134.5],
+        [82, 164]
+      ],
+      "params": { "l": 4 }
+    },
+    {
+      "peca": "estrutura",
+      "pontos": [
+        [66, 164],
+        [98, 164]
+      ],
+      "params": { "l": 4 }
+    },
+    {
+      "peca": "estofado",
+      "pontos": [
+        [66.4, 121.2],
+        [61, 59.44]
+      ],
+      "params": { "l": 9 }
+    },
+    { "peca": "pegada", "segue": "maoProx", "params": { "tipo": 9 }, "ancora": { "ao": 3.5 } }
+  ],
+  "poses": [
+    {
+      "raiz": [80, 116],
+      "tronco": -95,
+      "cabeca": 0,
+      "bracoProx": { "ombro": 154.23, "cotovelo": -146.72, "punho": -2.51 },
+      "bracoDist": { "ombro": 154.23, "cotovelo": -146.72, "punho": -2.51 },
+      "pernaProx": { "quadril": 96, "joelho": 78.01, "tornozelo": -79.01 },
+      "pernaDist": { "quadril": 96, "joelho": 78.01, "tornozelo": -79.01 }
+    },
+    {
+      "raiz": [80, 116],
+      "tronco": -95,
+      "cabeca": 0,
+      "bracoProx": { "ombro": 24.7, "cotovelo": -23.06, "punho": 3.36 },
+      "bracoDist": { "ombro": 24.7, "cotovelo": -23.06, "punho": 3.36 },
+      "pernaProx": { "quadril": 96, "joelho": 78.01, "tornozelo": -79.01 },
+      "pernaDist": { "quadril": 96, "joelho": 78.01, "tornozelo": -79.01 }
+    }
+  ],
+  "trilhos": ["maoProx", "maoDist"],
+  "colisores": [
+    {
+      "nome": "encosto",
+      "a": [71.58, 128.78],
+      "b": [63.56, 37.13],
+      "ladoProibido": -1,
+      "pontos": ["quadril", "ombro", "cabeca", "maoProx", "maoDist"]
+    },
+    {
+      "nome": "assento",
+      "a": [40, 125],
+      "b": [120, 125],
+      "ladoProibido": 1,
+      "pontos": ["quadril", "ombro", "cabeca", "cotoveloProx", "cotoveloDist", "maoProx", "maoDist"]
+    }
+  ],
+  "setaLado": 1,
+  "tempos": { "concentrica": 1.2, "pausaFim": 0.3, "excentrica": 2, "pausaInicio": 0.5 }
+}

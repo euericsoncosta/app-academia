@@ -1,0 +1,43 @@
+{
+  "id": "abdominal-solo",
+  "descricao": "Abdominal no solo: deitado de costas com os joelhos flexionados e os braços cruzados no peito, enrola o tronco tirando as escápulas do chão e volta devagar.",
+  "musculos": ["abdomen"],
+  "equipamento": [
+    {
+      "peca": "estofado",
+      "pontos": [
+        [14, 162.5],
+        [176, 162.5]
+      ],
+      "params": { "l": 3 }
+    }
+  ],
+  "poses": [
+    {
+      "raiz": [110, 152],
+      "tronco": 180,
+      "cabeca": 10,
+      "bracoProx": { "ombro": 150, "cotovelo": -150, "punho": 0 },
+      "bracoDist": { "ombro": 150, "cotovelo": -150, "punho": 0 },
+      "pernaProx": { "quadril": 129.06, "joelho": 123.95, "tornozelo": -73.01 },
+      "pernaDist": { "quadril": 129.06, "joelho": 123.95, "tornozelo": -73.01 }
+    },
+    {
+      "raiz": [110, 152],
+      "tronco": -155,
+      "cabeca": 10,
+      "bracoProx": { "ombro": 150, "cotovelo": -150, "punho": 0 },
+      "bracoDist": { "ombro": 150, "cotovelo": -150, "punho": 0 },
+      "pernaProx": { "quadril": 104.06, "joelho": 123.95, "tornozelo": -73.01 },
+      "pernaDist": { "quadril": 104.06, "joelho": 123.95, "tornozelo": -73.01 }
+    }
+  ],
+  "trilhos": [],
+  "colunaMovel": {
+    "maxGraus": 25,
+    "justificativa": "A flexão do tronco é o próprio movimento. O rig tem um só segmento de tronco, então o enrolamento aparece como rotação do tronco sobre o quadril, limitada a 25°."
+  },
+  "setaLado": 1,
+  "setaEfetor": "maoProx",
+  "tempos": { "concentrica": 1.2, "pausaFim": 0.3, "excentrica": 2, "pausaInicio": 0.5 }
+}
