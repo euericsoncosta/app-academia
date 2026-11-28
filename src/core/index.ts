@@ -11,3 +11,5 @@ export * from './progressao';
 export * from './estatisticas';
 export * from './faixas';
 export * from './biblioteca';
+export * from './conquistas';
+export * from './voz';

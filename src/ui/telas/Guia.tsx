@@ -1,10 +1,42 @@
+import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { guia } from '../../data';
+import { useApp } from '../contexto';
+
+/** "Leitor atento": a seção precisa ficar visível na tela por este tempo, sem sair. */
+export const LEITURA_MS = 3000;
 import { IconeVoltar } from '../svg/Icones';
 
 /** Guia de segurança. Acessível antes do onboarding (link na primeira tela), do Perfil e do aquecimento. */
 export function Guia() {
   const nav = useNavigate();
+  const { config, registrarAcao } = useApp();
+  const jaLeu = config.guiaSinaisVistoEm !== null;
+
+  // Conta a leitura só quando "Sinais para parar" fica visível por 3 s seguidos.
+  useEffect(() => {
+    if (jaLeu || typeof IntersectionObserver === 'undefined') return;
+    const alvo = document.getElementById('guia-parar');
+    if (!alvo) return;
+    let timer: number | undefined;
+    const obs = new IntersectionObserver(
+      ([e]) => {
+        window.clearTimeout(timer);
+        if (e?.isIntersecting) {
+          timer = window.setTimeout(() => {
+            obs.disconnect();
+            void registrarAcao({ guiaSinaisVistoEm: Date.now() });
+          }, LEITURA_MS);
+        }
+      },
+      { threshold: 0.6 },
+    );
+    obs.observe(alvo);
+    return () => {
+      window.clearTimeout(timer);
+      obs.disconnect();
+    };
+  }, [jaLeu, registrarAcao]);
   // Volta para onde o usuário estava (onboarding, Perfil ou aquecimento no player).
   const voltar = () => (window.history.length > 1 ? nav(-1) : nav('/'));
   return (

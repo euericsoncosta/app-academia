@@ -875,3 +875,57 @@ p a:not(.btn) {
   text-underline-offset: 2px;
   font-weight: 600;
 }
+
+/* Conquistas */
+.comemoracao__nome {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  margin: 0;
+  text-align: center;
+}
+.comemoracao p {
+  text-align: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .comemoracao__mascote {
+    animation: comemorar-pulo 700ms ease-out 1;
+  }
+}
+@keyframes comemorar-pulo {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.conquista {
+  align-items: center;
+  gap: var(--sp-3);
+}
+.conquista h3 {
+  margin: 0;
+}
+.conquista--aberta svg {
+  opacity: 0.6;
+}
+.aviso-discreto {
+  margin: 0;
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  font-size: var(--fs-sm);
+  gap: var(--sp-2);
+}
+.aviso-discreto a {
+  color: var(--color-primary);
+  font-weight: 600;
+}

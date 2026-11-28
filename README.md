@@ -22,7 +22,7 @@ npm run dev          # http://localhost:5173/app-academia/
 | `npm run build`   | build de produção em `dist/` (gera o service worker)           |
 | `npm run preview` | serve o `dist/` para testar PWA/offline                        |
 | `npm run check`   | `tsc` (app, core e node) + ESLint + checagem de cores + testes |
-| `npm test`        | testes do core, dos dados e do storage (Vitest)                |
+| `npm test`        | testes do core, dos dados, do storage e do platform (Vitest)   |
 | `npm run icons`   | regenera os ícones PNG do PWA (precisa de Playwright/Chromium) |
 | `npm run format`  | Prettier                                                       |
 
@@ -165,6 +165,30 @@ Tokens em `src/theme/tokens.ts`. Fontes Barlow Condensed e Inter empacotadas via
 - **Guia de segurança** (`/guia`, texto em `src/data/guia.json`): aquecimento, respiração, técnica antes de
   carga, descanso, como progredir, sinais para parar e quando procurar um profissional. Abre pelo Perfil,
   pelo onboarding (antes de concluir) e no último passo do aquecimento.
+
+## Conquistas e voz guiada
+
+- **Conquistas** (`src/core/conquistas.ts`): 9 conquistas derivadas do histórico, com um teste por regra.
+  - **Regra base:** nenhuma conquista premia treinar acima da meta semanal nem o mesmo grupo muscular no
+    mesmo dia ou em dias seguidos. As regras que contam treinos usam só treinos elegíveis: entre os `meta`
+    primeiros da semana e sem repetir grupo com o treino anterior colado. Um teste prova que acrescentar
+    esses treinos nunca adianta nem cria conquista.
+  - **Semana perfeita:** decidida no momento em que o treino nº `meta` da semana termina. Nunca é desfeita
+    (as semanas reconhecidas ficam gravadas). A meta usada é a gravada no próprio treino.
+  - **Retroatividade:** na 1ª abertura da v0.8.0, ou ao importar backup antigo, o que o histórico já cumpre
+    é marcado sem comemoração e aparece um único aviso "Você já tinha X conquistas". Depois, cada conquista
+    comemora uma única vez: no fim do treino, ou na hora da ação fora dele (Leitor atento: "Sinais para
+    parar" visível 3 s; Explorador: 10 exercícios abertos).
+  - A comemoração não toca som, faz só uma vibração curta e respeita `prefers-reduced-motion`.
+  - A tela **Perfil → Conquistas** mostra as obtidas com data e as demais com a regra, sem barra de
+    progresso.
+- **Voz guiada** (desligada por padrão; textos e momentos em `src/core/voz.ts`, síntese em `src/platform`):
+  - anuncia "Exercício, série N de M, X quilos, A a B repetições", conta "3, 2, 1" no fim do descanso,
+    anuncia "Próximo exercício: …" e "Treino concluído.";
+  - só fala com voz e som ligados, e só em português (`escolherVozPortugues`: pt-BR primeiro). Sem voz pt,
+    avisa no Perfil e fica em silêncio;
+  - o botão "Testar voz" fica no Perfil.
+- **Próxima fase:** o plano do porte para Expo está em [`docs/fase-3-expo.md`](docs/fase-3-expo.md).
 
 ## Trava de contagem de testes
 

@@ -22,6 +22,10 @@ export function normalizarConfig(salva: Partial<Config> | null | undefined): Con
     equipamentos: { ...CONFIG_PADRAO.equipamentos, ...(s.equipamentos ?? {}) },
     incrementos: { ...INCREMENTOS_PADRAO, ...(s.incrementos ?? {}) },
     aquecimento,
+    conquistas: { ...(s.conquistas ?? {}) },
+    semanasPerfeitas: [...(s.semanasPerfeitas ?? [])],
+    comemorar: [...(s.comemorar ?? [])],
+    exerciciosVistos: [...(s.exerciciosVistos ?? [])],
   };
 }
 

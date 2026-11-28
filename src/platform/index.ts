@@ -21,8 +21,13 @@ export interface Som {
 }
 
 export interface Voz {
+  /** A API de síntese existe no aparelho. */
   disponivel(): boolean;
+  /** Procura uma voz em português (pt-BR de preferência). null = não há: o app não fala. */
+  vozPortugues(): Promise<string | null>;
+  /** Fala na fila (sem cortar a fala anterior). Sem voz em português, não fala nada. */
   falar(texto: string): void;
+  parar(): void;
 }
 
 type WakeLockSentinelLike = { release(): Promise<void>; released: boolean };
@@ -111,16 +116,80 @@ export const som: Som = {
   },
 };
 
+type VozSintese = { lang: string; name: string; localService?: boolean };
+
+/** pt-BR primeiro; se não houver, outra variante de português. Nunca outro idioma. */
+export function escolherVozPortugues<T extends VozSintese>(vozes: readonly T[]): T | null {
+  const lang = (v: T) => v.lang.replace('_', '-').toLowerCase();
+  return (
+    vozes.find((v) => lang(v) === 'pt-br' && v.localService) ??
+    vozes.find((v) => lang(v) === 'pt-br') ??
+    vozes.find((v) => lang(v).startsWith('pt')) ??
+    null
+  );
+}
+
+let vozEscolhida: SpeechSynthesisVoice | null = null;
+let procura: Promise<SpeechSynthesisVoice | null> | null = null;
+
+function procurarVoz(): Promise<SpeechSynthesisVoice | null> {
+  if (!('speechSynthesis' in window)) return Promise.resolve(null);
+  procura ??= new Promise((res) => {
+    const tentar = () => {
+      const v = escolherVozPortugues(window.speechSynthesis.getVoices());
+      if (v) {
+        vozEscolhida = v;
+        res(v);
+        return true;
+      }
+      return false;
+    };
+    if (tentar()) return;
+    // As vozes chegam de forma assíncrona em vários navegadores.
+    const aoMudar = () => {
+      if (tentar()) window.speechSynthesis.removeEventListener('voiceschanged', aoMudar);
+    };
+    window.speechSynthesis.addEventListener('voiceschanged', aoMudar);
+    window.setTimeout(() => {
+      window.speechSynthesis.removeEventListener('voiceschanged', aoMudar);
+      if (!vozEscolhida) {
+        procura = null; // tenta de novo numa próxima vez
+        res(null);
+      }
+    }, 2000);
+  });
+  return procura;
+}
+
 export const voz: Voz = {
   disponivel: () => typeof window !== 'undefined' && 'speechSynthesis' in window,
+  async vozPortugues() {
+    try {
+      return (await procurarVoz())?.lang ?? null;
+    } catch {
+      return null;
+    }
+  },
   falar(texto) {
     try {
       if (!('speechSynthesis' in window)) return;
-      window.speechSynthesis.cancel();
+      if (!vozEscolhida) {
+        // Ainda sem voz: tenta já e, se encontrar, fala; senão fica quieto (nunca em outro idioma).
+        void procurarVoz().then((v) => v && voz.falar(texto));
+        return;
+      }
       const u = new SpeechSynthesisUtterance(texto);
-      u.lang = 'pt-BR';
+      u.voice = vozEscolhida;
+      u.lang = vozEscolhida.lang;
       u.rate = 1.05;
       window.speechSynthesis.speak(u);
+    } catch {
+      /* ignorado */
+    }
+  },
+  parar() {
+    try {
+      window.speechSynthesis?.cancel();
     } catch {
       /* ignorado */
     }
