@@ -1,0 +1,517 @@
+{
+  "supino-maquina": {
+    "instrucoes": [
+      "Ajuste o banco para as pegadas ficarem na linha do meio do peito.",
+      "Costas e cabeça apoiadas, pés firmes no chão.",
+      "Empurre à frente soltando o ar, sem travar os cotovelos.",
+      "Volte devagar, em 2 a 3 segundos."
+    ],
+    "dica": "Ombros encaixados para trás e para baixo durante todo o movimento.",
+    "respiracao": "Solte o ar ao empurrar; puxe o ar ao voltar devagar.",
+    "erros": [
+      "Banco alto ou baixo demais, com as pegadas longe da linha do peito.",
+      "Tirar as costas do encosto para empurrar mais carga.",
+      "Travar os cotovelos com força no fim do movimento."
+    ]
+  },
+  "voador-peck-deck": {
+    "instrucoes": [
+      "Ajuste o banco para os braços ficarem na altura dos ombros.",
+      "Cotovelos levemente flexionados, costas apoiadas.",
+      "Feche os braços à frente do peito de forma controlada.",
+      "Abra devagar até sentir um alongamento leve, sem passar da linha do corpo."
+    ],
+    "dica": "Pense em abraçar uma árvore, não em bater as mãos.",
+    "respiracao": "Solte o ar ao fechar os braços; puxe o ar ao abrir.",
+    "erros": [
+      "Abrir demais os braços, passando da linha dos ombros.",
+      "Cotovelos esticados por completo, sobrecarregando a articulação.",
+      "Bater os pegadores um no outro e soltar o peso de volta."
+    ]
+  },
+  "crossover-polia": {
+    "instrucoes": [
+      "Em pé entre as polias, um pé levemente à frente, tronco firme.",
+      "Segure as pegadas com os braços abertos e os cotovelos levemente flexionados.",
+      "Traga as mãos em arco até se encontrarem à frente do corpo, soltando o ar.",
+      "Abra devagar até a linha do corpo, sem passar dos ombros."
+    ],
+    "dica": "Os cotovelos ficam no mesmo ângulo do começo ao fim: o movimento é dos ombros.",
+    "respiracao": "Solte o ar ao fechar os braços; puxe o ar ao abrir.",
+    "erros": [
+      "Abrir demais os braços, passando da linha dos ombros.",
+      "Dobrar e esticar os cotovelos, virando um supino.",
+      "Inclinar o tronco à frente para usar o peso do corpo."
+    ]
+  },
+  "desenvolvimento-maquina": {
+    "instrucoes": [
+      "Ajuste o banco para as pegadas ficarem na altura dos ombros.",
+      "Costas apoiadas e abdômen firme.",
+      "Empurre para cima sem travar os cotovelos.",
+      "Desça com controle até as mãos voltarem à altura dos ombros."
+    ],
+    "dica": "Não arqueie a lombar para empurrar mais peso.",
+    "respiracao": "Solte o ar ao empurrar para cima; puxe o ar ao descer.",
+    "erros": [
+      "Arquear a lombar para longe do encosto.",
+      "Descer as pegadas muito abaixo da linha do queixo.",
+      "Encolher os ombros em direção às orelhas."
+    ]
+  },
+  "elevacao-lateral-maquina": {
+    "instrucoes": [
+      "Sente com as costas apoiadas e as almofadas por fora dos braços, perto dos cotovelos.",
+      "Eleve os braços pelos lados até a linha dos ombros.",
+      "Desça devagar, sem deixar o peso bater."
+    ],
+    "dica": "Carga leve. Ombro não é lugar de ego.",
+    "respiracao": "Solte o ar ao elevar os braços; puxe o ar ao descer.",
+    "erros": [
+      "Subir acima da linha dos ombros.",
+      "Encolher os ombros durante a subida.",
+      "Usar impulso do tronco em vez de controlar o movimento."
+    ]
+  },
+  "triceps-polia-corda": {
+    "instrucoes": [
+      "Em pé, pés na largura do quadril, joelhos levemente flexionados.",
+      "Cotovelos colados ao corpo.",
+      "Estenda os braços para baixo, abrindo a corda no final.",
+      "Volte até os antebraços passarem um pouco da horizontal."
+    ],
+    "dica": "Só o antebraço se move. Cotovelo parado.",
+    "respiracao": "Solte o ar ao estender os cotovelos; puxe o ar ao voltar.",
+    "erros": [
+      "Afastar os cotovelos do corpo durante a extensão.",
+      "Inclinar o tronco à frente para usar o peso do corpo.",
+      "Deixar a corda subir rápido demais na volta."
+    ]
+  },
+  "puxada-frontal": {
+    "instrucoes": [
+      "Ajuste o apoio das coxas e segure a barra um pouco além da largura dos ombros.",
+      "Tronco levemente inclinado para trás, peito aberto.",
+      "Puxe a barra pela frente do rosto até a parte alta do peito, levando os cotovelos para baixo.",
+      "Suba devagar até estender os braços."
+    ],
+    "dica": "Nunca puxe a barra atrás da nuca.",
+    "respiracao": "Solte o ar ao puxar a barra; puxe o ar ao subir devagar.",
+    "erros": [
+      "Jogar o tronco para trás para ajudar a puxar.",
+      "Puxar a barra para trás da nuca.",
+      "Soltar a barra de uma vez na subida."
+    ]
+  },
+  "remada-sentada-maquina": {
+    "instrucoes": [
+      "Ajuste o banco para as pegadas ficarem na altura do peito.",
+      "Peito apoiado na almofada.",
+      "Puxe levando os cotovelos para trás e aproximando as escápulas.",
+      "Estenda os braços devagar."
+    ],
+    "dica": "Puxe com as costas, não com o pescoço: ombros longe das orelhas.",
+    "respiracao": "Solte o ar ao puxar; puxe o ar ao estender os braços.",
+    "erros": [
+      "Tirar o peito do apoio para puxar mais.",
+      "Encolher os ombros em vez de aproximar as escápulas.",
+      "Puxar só com os braços, sem levar os cotovelos para trás."
+    ]
+  },
+  "remada-baixa-polia": {
+    "instrucoes": [
+      "Sente com os pés apoiados e joelhos levemente flexionados.",
+      "Coluna neutra, tronco parado.",
+      "Puxe o triângulo até o abdômen.",
+      "Volte devagar sem curvar as costas."
+    ],
+    "dica": "O tronco não balança. Se balançar, reduza a carga.",
+    "respiracao": "Solte o ar ao puxar o triângulo; puxe o ar ao voltar.",
+    "erros": [
+      "Balançar o tronco para frente e para trás.",
+      "Arredondar as costas na volta.",
+      "Travar os joelhos por completo."
+    ]
+  },
+  "rosca-biceps-maquina": {
+    "instrucoes": [
+      "Ajuste o banco para os cotovelos ficarem alinhados ao eixo da máquina.",
+      "Braços apoiados na almofada.",
+      "Flexione os cotovelos trazendo as pegadas em direção aos ombros.",
+      "Desça devagar, sem estender de forma brusca."
+    ],
+    "dica": "A descida controlada vale tanto quanto a subida.",
+    "respiracao": "Solte o ar ao flexionar os cotovelos; puxe o ar ao descer.",
+    "erros": [
+      "Tirar os braços do apoio para ajudar a subir.",
+      "Descer rápido e deixar o peso cair.",
+      "Esticar o cotovelo com tranco no fim da descida."
+    ]
+  },
+  "rosca-polia-baixa": {
+    "instrucoes": [
+      "Em pé, de frente para a polia, cotovelos ao lado do corpo.",
+      "Flexione os cotovelos sem mover os ombros.",
+      "Desça devagar até quase estender."
+    ],
+    "dica": "Sem impulso com o quadril.",
+    "respiracao": "Solte o ar ao subir a barra; puxe o ar ao descer.",
+    "erros": [
+      "Levar os cotovelos à frente do corpo durante a subida.",
+      "Balançar o tronco para trás para ganhar impulso.",
+      "Dobrar os punhos em vez de mantê-los firmes."
+    ]
+  },
+  "leg-press-45": {
+    "instrucoes": [
+      "Costas e quadril bem apoiados no encosto.",
+      "Pés na largura dos ombros, no meio da plataforma.",
+      "Destrave e desça devagar até os joelhos ficarem um pouco antes de 90°.",
+      "Empurre a plataforma sem travar os joelhos no final."
+    ],
+    "dica": "Se o quadril desgruda do banco, você desceu demais.",
+    "respiracao": "Puxe o ar ao descer a plataforma; solte o ar ao empurrar.",
+    "erros": [
+      "Descer tanto que o quadril sai do banco.",
+      "Deixar os joelhos caírem para dentro ao empurrar.",
+      "Travar os joelhos com força no fim da subida."
+    ]
+  },
+  "cadeira-extensora": {
+    "instrucoes": [
+      "Ajuste o encosto para o joelho ficar alinhado ao eixo da máquina.",
+      "Rolo apoiado logo acima do tornozelo.",
+      "Estenda as pernas e segure um instante no alto.",
+      "Desça devagar."
+    ],
+    "dica": "Segure nas pegadas laterais para manter o quadril no banco.",
+    "respiracao": "Solte o ar ao estender as pernas; puxe o ar ao descer.",
+    "erros": [
+      "Encosto mal ajustado, com o joelho fora do eixo da máquina.",
+      "Chutar o peso para cima com impulso.",
+      "Deixar o peso cair na descida."
+    ]
+  },
+  "mesa-flexora": {
+    "instrucoes": [
+      "Deite de bruços com o joelho logo após a borda do banco.",
+      "Rolo apoiado acima do calcanhar.",
+      "Flexione os joelhos trazendo o rolo em direção ao glúteo.",
+      "Desça devagar até quase estender."
+    ],
+    "dica": "Quadril colado no banco do início ao fim.",
+    "respiracao": "Solte o ar ao flexionar os joelhos; puxe o ar ao estender.",
+    "erros": [
+      "Levantar o quadril do banco durante a flexão.",
+      "Rolo mal posicionado, longe do tornozelo.",
+      "Voltar rápido, sem controlar a descida."
+    ]
+  },
+  "cadeira-flexora": {
+    "instrucoes": [
+      "Ajuste o encosto para o joelho ficar alinhado ao eixo da máquina.",
+      "Rolo de cima sobre as coxas e rolo de baixo atrás dos tornozelos.",
+      "Flexione os joelhos levando o rolo para baixo e para trás, soltando o ar.",
+      "Volte devagar até quase esticar, sem travar os joelhos."
+    ],
+    "dica": "Mantenha o quadril encostado no assento durante todo o movimento.",
+    "respiracao": "Solte o ar ao flexionar os joelhos; puxe o ar ao estender.",
+    "erros": [
+      "Encosto mal ajustado, com o joelho fora do eixo da máquina.",
+      "Tirar o quadril do assento para puxar mais.",
+      "Soltar o peso de volta sem controlar a subida."
+    ]
+  },
+  "cadeira-abdutora": {
+    "instrucoes": [
+      "Sente com as costas apoiadas e as almofadas por fora dos joelhos.",
+      "Abra as pernas de forma controlada.",
+      "Volte devagar sem deixar as placas baterem."
+    ],
+    "dica": "Movimento curto e controlado rende mais que amplitude com tranco.",
+    "respiracao": "Solte o ar ao abrir as pernas; puxe o ar ao fechar.",
+    "erros": [
+      "Abrir com tranco, batendo no fim do curso.",
+      "Inclinar o tronco para frente para empurrar mais.",
+      "Deixar as pernas voltarem de uma vez."
+    ]
+  },
+  "panturrilha-sentado": {
+    "instrucoes": [
+      "Ponta dos pés na plataforma e almofada sobre as coxas.",
+      "Desça os calcanhares até alongar.",
+      "Suba o máximo que conseguir e segure um instante."
+    ],
+    "dica": "Amplitude completa. Sem quicar embaixo.",
+    "respiracao": "Solte o ar ao subir os calcanhares; puxe o ar ao descer.",
+    "erros": [
+      "Fazer meio movimento, sem descer nem subir por completo.",
+      "Quicar no ponto mais baixo.",
+      "Apoiar só a ponta dos dedos, sem a base do pé."
+    ]
+  },
+  "cadeira-adutora": {
+    "instrucoes": [
+      "Sente com as costas apoiadas e as almofadas por dentro dos joelhos.",
+      "Feche as pernas de forma controlada.",
+      "Abra devagar até um alongamento confortável."
+    ],
+    "dica": "Comece com a abertura menor e aumente aos poucos.",
+    "respiracao": "Solte o ar ao fechar as pernas; puxe o ar ao abrir.",
+    "erros": [
+      "Abrir as pernas além do que é confortável.",
+      "Fechar com tranco, batendo os apoios.",
+      "Tirar as costas do encosto."
+    ]
+  },
+  "abdominal-maquina": {
+    "instrucoes": [
+      "Ajuste o banco e segure as pegadas.",
+      "Enrole o tronco para a frente soltando o ar.",
+      "Volte devagar sem soltar a tensão."
+    ],
+    "dica": "Quem trabalha é o abdômen, não os braços.",
+    "respiracao": "Solte o ar ao enrolar o tronco; puxe o ar ao voltar.",
+    "erros": [
+      "Puxar com os braços em vez de usar o abdômen.",
+      "Usar carga alta e perder o controle do movimento.",
+      "Voltar soltando o peso de uma vez."
+    ]
+  },
+  "supino-reto-halteres": {
+    "instrucoes": [
+      "Deite no banco com os pés firmes no chão e os halteres na altura do peito.",
+      "Escápulas encaixadas para trás e para baixo.",
+      "Empurre os halteres para cima até quase estender os cotovelos.",
+      "Desça devagar até os halteres voltarem perto do peito."
+    ],
+    "dica": "Comece leve: os halteres exigem mais equilíbrio que a máquina.",
+    "respiracao": "Puxe o ar ao descer os halteres; solte o ar ao empurrar.",
+    "erros": [
+      "Abrir demais os cotovelos, em linha com os ombros.",
+      "Tirar o quadril do banco ao empurrar.",
+      "Bater um halter no outro no alto."
+    ]
+  },
+  "supino-reto-barra": {
+    "instrucoes": [
+      "Deite com os olhos logo abaixo da barra e os pés firmes no chão.",
+      "Pegada um pouco mais larga que os ombros, escápulas encaixadas.",
+      "Desça a barra com controle até perto do peito.",
+      "Empurre de volta sem travar os cotovelos."
+    ],
+    "dica": "Use as travas de segurança do suporte e peça ajuda em cargas altas.",
+    "respiracao": "Puxe o ar ao descer a barra; solte o ar ao empurrar.",
+    "erros": [
+      "Treinar carga alta sem alguém para ajudar ou sem as travas de segurança.",
+      "Quicar a barra no peito.",
+      "Tirar o quadril do banco ao empurrar."
+    ]
+  },
+  "flexao-de-bracos": {
+    "instrucoes": [
+      "Mãos no chão um pouco além da largura dos ombros, corpo em linha reta.",
+      "Abdômen e glúteos firmes durante todo o movimento.",
+      "Desça o peito em direção ao chão dobrando os cotovelos.",
+      "Empurre o chão até estender os braços sem travar."
+    ],
+    "dica": "Se estiver difícil, apoie os joelhos no chão ou as mãos num banco.",
+    "respiracao": "Puxe o ar ao descer; solte o ar ao empurrar o chão.",
+    "erros": [
+      "Deixar o quadril cair ou subir, sem alinhar o corpo.",
+      "Abrir os cotovelos em linha com os ombros.",
+      "Descer só um pouco, sem amplitude."
+    ]
+  },
+  "remada-curvada-halteres": {
+    "instrucoes": [
+      "Em pé, joelhos levemente flexionados, incline o tronco à frente pelo quadril.",
+      "Coluna neutra e olhar à frente do corpo, sem arredondar as costas.",
+      "Puxe os halteres em direção ao quadril levando os cotovelos para trás.",
+      "Desça devagar até estender os braços."
+    ],
+    "dica": "O tronco fica parado: quem se move são os braços.",
+    "respiracao": "Solte o ar ao puxar os halteres; puxe o ar ao descer.",
+    "erros": [
+      "Arredondar as costas com o tronco inclinado.",
+      "Levantar o tronco a cada repetição para ajudar.",
+      "Puxar com os punhos dobrados."
+    ]
+  },
+  "remada-curvada-barra": {
+    "instrucoes": [
+      "Em pé, joelhos levemente flexionados, incline o tronco à frente pelo quadril.",
+      "Coluna neutra durante toda a série.",
+      "Puxe a barra em direção à parte baixa do abdômen.",
+      "Desça devagar até estender os braços."
+    ],
+    "dica": "Se a lombar cansar antes das costas, reduza a carga.",
+    "respiracao": "Solte o ar ao puxar a barra; puxe o ar ao descer.",
+    "erros": [
+      "Arredondar a lombar.",
+      "Usar impulso do quadril para subir a barra.",
+      "Carga acima do que permite manter o tronco parado."
+    ]
+  },
+  "barra-fixa": {
+    "instrucoes": [
+      "Segure a barra com as mãos um pouco além da largura dos ombros.",
+      "Comece pendurado com os braços quase estendidos.",
+      "Puxe o corpo levando os cotovelos para baixo até o queixo chegar perto da barra.",
+      "Desça devagar, sem soltar o corpo de uma vez."
+    ],
+    "dica": "Sem balançar o corpo. Se ainda não conseguir, use a puxada frontal.",
+    "respiracao": "Solte o ar ao subir; puxe o ar ao descer devagar.",
+    "erros": [
+      "Balançar as pernas para ganhar impulso.",
+      "Subir só até a metade do caminho.",
+      "Soltar o corpo na descida e cair no fim do movimento."
+    ]
+  },
+  "desenvolvimento-halteres": {
+    "instrucoes": [
+      "Sente com as costas apoiadas e os halteres na altura dos ombros.",
+      "Abdômen firme, sem arquear a lombar.",
+      "Empurre os halteres para cima sem travar os cotovelos.",
+      "Desça com controle até a altura dos ombros."
+    ],
+    "dica": "Prefira a pegada neutra (palmas uma de frente para a outra) se o ombro incomodar.",
+    "respiracao": "Solte o ar ao empurrar para cima; puxe o ar ao descer.",
+    "erros": [
+      "Arquear a lombar para longe do encosto.",
+      "Descer os halteres muito abaixo da linha das orelhas.",
+      "Bater os halteres no alto."
+    ]
+  },
+  "elevacao-lateral-halteres": {
+    "instrucoes": [
+      "Em pé, halteres ao lado do corpo e cotovelos levemente flexionados.",
+      "Eleve os braços pelos lados até a linha dos ombros.",
+      "Desça devagar, sem deixar os halteres caírem."
+    ],
+    "dica": "Carga leve e movimento limpo rendem mais que impulso.",
+    "respiracao": "Solte o ar ao elevar os braços; puxe o ar ao descer.",
+    "erros": [
+      "Balançar o corpo para subir os halteres.",
+      "Subir acima da linha dos ombros.",
+      "Encolher os ombros durante a subida."
+    ]
+  },
+  "rosca-halteres": {
+    "instrucoes": [
+      "Em pé, cotovelos ao lado do corpo e palmas para a frente.",
+      "Flexione os cotovelos trazendo os halteres em direção aos ombros.",
+      "Desça devagar até quase estender."
+    ],
+    "dica": "Os cotovelos ficam parados, sem jogar o corpo para trás.",
+    "respiracao": "Solte o ar ao subir os halteres; puxe o ar ao descer.",
+    "erros": [
+      "Levar os cotovelos à frente do corpo.",
+      "Balançar o tronco para ganhar impulso.",
+      "Descer rápido, sem controle."
+    ]
+  },
+  "rosca-direta-barra": {
+    "instrucoes": [
+      "Em pé, pegada na largura dos ombros e cotovelos ao lado do corpo.",
+      "Flexione os cotovelos sem mover os ombros.",
+      "Desça devagar até quase estender."
+    ],
+    "dica": "Sem impulso com o quadril. Se precisar balançar, a carga está alta.",
+    "respiracao": "Solte o ar ao subir a barra; puxe o ar ao descer.",
+    "erros": [
+      "Jogar o tronco para trás para subir a barra.",
+      "Afastar os cotovelos do corpo.",
+      "Descer deixando a barra cair."
+    ]
+  },
+  "triceps-frances-halter": {
+    "instrucoes": [
+      "Sente com as costas retas e segure um halter com as duas mãos acima da cabeça.",
+      "Mantenha os cotovelos apontando para cima, perto da cabeça.",
+      "Desça o halter atrás da cabeça dobrando os cotovelos.",
+      "Estenda os braços de volta sem travar."
+    ],
+    "dica": "Desça só até onde o ombro fica confortável.",
+    "respiracao": "Puxe o ar ao descer o halter; solte o ar ao estender.",
+    "erros": [
+      "Abrir os cotovelos para os lados.",
+      "Arquear a lombar para ajudar a subir.",
+      "Descer rápido demais atrás da cabeça."
+    ]
+  },
+  "agachamento-goblet": {
+    "instrucoes": [
+      "Em pé, pés na largura dos ombros, segurando um halter junto ao peito.",
+      "Desça levando o quadril para trás e para baixo, joelhos na direção dos pés.",
+      "Coluna neutra e calcanhares no chão.",
+      "Suba empurrando o chão até ficar em pé."
+    ],
+    "dica": "Desça só até onde consegue manter a coluna neutra e os calcanhares no chão.",
+    "respiracao": "Puxe o ar ao descer; solte o ar ao subir.",
+    "erros": [
+      "Deixar os joelhos caírem para dentro.",
+      "Tirar os calcanhares do chão.",
+      "Arredondar as costas no ponto mais baixo."
+    ]
+  },
+  "stiff": {
+    "instrucoes": [
+      "Em pé, joelhos levemente flexionados, peso junto às coxas.",
+      "Incline o tronco à frente levando o quadril para trás, com a coluna neutra.",
+      "Desça o peso rente às pernas até sentir alongar atrás das coxas.",
+      "Suba contraindo os glúteos, sem arredondar as costas."
+    ],
+    "dica": "O movimento vem do quadril. Se a lombar arredondar, você desceu demais.",
+    "respiracao": "Puxe o ar ao descer; solte o ar ao subir.",
+    "erros": [
+      "Arredondar a lombar para descer mais.",
+      "Afastar o peso das pernas.",
+      "Dobrar demais os joelhos e transformar o movimento num agachamento."
+    ]
+  },
+  "elevacao-pelvica": {
+    "instrucoes": [
+      "Deite de costas, joelhos flexionados e pés firmes no chão.",
+      "Braços ao lado do corpo.",
+      "Suba o quadril contraindo os glúteos até alinhar coxas e tronco.",
+      "Desça devagar sem relaxar no chão."
+    ],
+    "dica": "Não arqueie a lombar no alto: quem sobe o quadril são os glúteos.",
+    "respiracao": "Solte o ar ao subir o quadril; puxe o ar ao descer.",
+    "erros": [
+      "Arquear a lombar no alto em vez de contrair os glúteos.",
+      "Pés longe demais do quadril.",
+      "Descer de uma vez, sem controle."
+    ]
+  },
+  "panturrilha-em-pe": {
+    "instrucoes": [
+      "Apoie a ponta dos pés na borda de um degrau e segure num apoio.",
+      "Desça os calcanhares até alongar.",
+      "Suba o máximo que conseguir e segure um instante."
+    ],
+    "dica": "Amplitude completa e sem quicar embaixo.",
+    "respiracao": "Solte o ar ao subir na ponta dos pés; puxe o ar ao descer.",
+    "erros": [
+      "Fazer só meio movimento.",
+      "Quicar no ponto mais baixo.",
+      "Fazer sem apoio para as mãos e perder o equilíbrio."
+    ]
+  },
+  "abdominal-solo": {
+    "instrucoes": [
+      "Deite de costas com os joelhos flexionados e os pés no chão.",
+      "Cruze os braços sobre o peito.",
+      "Enrole o tronco tirando as escápulas do chão, soltando o ar.",
+      "Volte devagar sem relaxar totalmente."
+    ],
+    "dica": "O queixo fica afastado do peito: não puxe o pescoço.",
+    "respiracao": "Solte o ar ao enrolar o tronco; puxe o ar ao voltar.",
+    "erros": [
+      "Puxar o pescoço com as mãos.",
+      "Subir com impulso, sem controle.",
+      "Prender a respiração durante a série."
+    ]
+  }
+}

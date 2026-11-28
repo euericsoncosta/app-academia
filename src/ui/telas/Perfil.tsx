@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import {
   aquecimentoAtivo,
   EQUIPAMENTOS,
+  avisoMetaAlta,
   divisaoEfetiva,
   equipamentoValido,
   mudarTreino,
@@ -130,6 +131,11 @@ export function Perfil() {
             </button>
           ))}
         </div>
+        {avisoMetaAlta(config.nivel, config.metaSemanal) && (
+          <p className="aviso-discreto" role="note" data-aviso-meta-alta>
+            {avisoMetaAlta(config.nivel, config.metaSemanal)}
+          </p>
+        )}
       </section>
 
       <section className="card pilha" aria-labelledby="t-divisao">

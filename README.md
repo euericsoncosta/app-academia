@@ -30,7 +30,8 @@ npm run dev          # http://localhost:5173/app-academia/
 
 O workflow `.github/workflows/deploy.yml` tem dois jobs:
 
-- **verificar**: `tsc --noEmit`, ESLint, Vitest e checagem de cores. Roda em PRs para `main` e em push na `main`.
+- **verificar**: `tsc --noEmit`, ESLint, Vitest com a trava de contagem de testes, checagem de cores,
+  build e trava de tamanho do bundle. Roda em PRs para `main` e em push na `main`.
 - **deploy** (`needs: verificar`): build e publicação no GitHub Pages, só em push na `main` (ou manualmente
   via _Run workflow_). Se a verificação falhar, nada é publicado.
 
@@ -126,10 +127,15 @@ Tokens em `src/theme/tokens.ts`. Fontes Barlow Condensed e Inter empacotadas via
 - **Divisões novas** = treinos já existentes do nível recombinados (`compostas` no catálogo): mesmos
   exercícios, faixas e descansos.
 - **Volume semanal** (`volumeSemanal`, `FAIXAS_VOLUME`, `ajustarVolume`):
-  - teto por nível nos grupos principais: iniciante 10, intermediário 14, avançado 18 (mínimo 3);
-  - nos demais grupos, teto de 6, 9 e 12;
+  - grupos principais: piso de 3 na meta 2 e, com meta ≥ 3, de 6 (iniciante), 8 (intermediário) e 10
+    (avançado); teto de 10, 14 e 18;
+  - nos demais grupos, piso 0 e teto de 6, 9 e 12;
   - acima do teto, as séries caem (até 2), depois saem acessórios. Mais dias por semana significa sessões
     mais curtas, não mais volume;
+  - abaixo do piso, as séries sobem (até 4 por exercício), depois entra um acessório do grupo num dia que
+    já treina esse grupo, sem passar do teto e só com o equipamento marcado;
+  - **aviso de meta alta** (`avisoMetaAlta`): iniciante com 5 ou 6 dias vê, no onboarding e no Perfil,
+    a sugestão de começar com 3 a 4 dias. Não bloqueia a escolha;
   - tabela completa gerada em [`docs/volume-semanal.md`](docs/volume-semanal.md) (`npm run docs:volume`).
 - **Variação por ciclo:**
   - exercícios principais (multiarticulares) são fixos;
@@ -209,6 +215,21 @@ Tokens em `src/theme/tokens.ts`. Fontes Barlow Condensed e Inter empacotadas via
     avisa no Perfil e fica em silêncio;
   - o botão "Testar voz" fica no Perfil.
 - **Próxima fase:** o plano do porte para Expo está em [`docs/fase-3-expo.md`](docs/fase-3-expo.md).
+
+## Trava de tamanho do bundle
+
+O job `verificar` faz o build e roda `npm run bundle:contagem` (`scripts/checar-bundle.mjs`). Ele falha se
+o chunk principal (cru ou gzip) ou o precache total do service worker passarem dos limites em
+`limites-bundle.json`, registrados como medido + 2%. Para aumentar o bundle conscientemente:
+
+```bash
+npm run build
+npm run bundle:registrar
+```
+
+Explique o motivo no PR. Fora do chunk principal (sob demanda, todos no precache, funcionam offline):
+onboarding, prévia, player, fim, histórico, perfil, exercícios, guia, conquistas e o lab. Os textos longos
+dos exercícios ficam em `src/data/exercicios-textos.json` (`textosDe`), e o guia em `src/data/guia.ts`.
 
 ## Trava de contagem de testes
 

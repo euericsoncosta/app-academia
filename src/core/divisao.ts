@@ -235,21 +235,26 @@ export const GRUPOS: readonly GrupoMuscular[] = [
 ];
 
 /**
- * Faixas conservadoras de séries SEMANAIS por grupo (contando o grupo principal de cada exercício).
- * Mínimo 3 nos grupos principais (um exercício de 3 séries por semana); máximo menor no iniciante.
- * Os grupos menores têm mínimo 0 porque recebem trabalho indireto dos multiarticulares.
+ * Faixas de séries SEMANAIS por grupo (contando o grupo principal de cada exercício), com meta ≥ 3.
+ * Piso dos grupos principais por nível (6 / 8 / 10): volume suficiente para hipertrofia; teto
+ * (10 / 14 / 18) conservador, menor no iniciante. Os grupos menores têm piso 0 porque recebem
+ * trabalho indireto dos multiarticulares. Com meta 2, o piso dos principais é 3 (ver PISO_META_2).
  */
 export const FAIXAS_VOLUME: Readonly<
   Record<Nivel, { principal: [number, number]; secundario: [number, number] }>
 > = {
-  iniciante: { principal: [3, 10], secundario: [0, 6] },
-  intermediario: { principal: [3, 14], secundario: [0, 9] },
-  avancado: { principal: [3, 18], secundario: [0, 12] },
+  iniciante: { principal: [6, 10], secundario: [0, 6] },
+  intermediario: { principal: [8, 14], secundario: [0, 9] },
+  avancado: { principal: [10, 18], secundario: [0, 12] },
 };
 
-export function faixaVolume(nivel: Nivel, grupo: GrupoMuscular): [number, number] {
+/** Meta 2 (dois treinos de corpo inteiro): piso de 3 séries por grupo principal, em todos os níveis. */
+export const PISO_META_2 = 3;
+
+export function faixaVolume(nivel: Nivel, grupo: GrupoMuscular, meta = 3): [number, number] {
   const f = FAIXAS_VOLUME[nivel];
-  return GRUPOS_PRINCIPAIS.includes(grupo) ? f.principal : f.secundario;
+  if (!GRUPOS_PRINCIPAIS.includes(grupo)) return f.secundario;
+  return meta <= 2 ? [PISO_META_2, f.principal[1]] : f.principal;
 }
 
 /** Séries por semana de cada grupo: soma do ciclo × meta ÷ treinos no ciclo (média semanal). */
@@ -271,18 +276,25 @@ export function volumeSemanal(
 }
 
 const MIN_SERIES = 2;
+/** Teto de séries de um exercício quando o ajuste precisa SUBIR volume. */
+export const MAX_SERIES = 4;
 
 /**
- * Mantém cada grupo abaixo do teto da faixa do nível: primeiro tira 1 série dos acessórios,
- * depois dos principais (nunca abaixo de 2), então remove acessórios e, por último, um principal
- * repetido do mesmo grupo no mesmo dia. Todo dia mantém ao menos 1 principal de cada grupo seu.
- * Mais treinos na semana não significam mais volume: as sessões ficam mais curtas.
+ * Põe cada grupo dentro da faixa do nível e da meta.
+ * - Acima do teto: tira 1 série dos acessórios, depois dos principais (nunca abaixo de 2), então
+ *   remove acessórios e, por último, um principal repetido do mesmo grupo no mesmo dia. Todo dia
+ *   mantém ao menos 1 principal de cada grupo seu. Mais treinos não significam mais volume.
+ * - Grupo principal abaixo do piso: sobe séries (até 4 por exercício, o de menos séries primeiro)
+ *   e, se não bastar, adiciona um acessório do grupo num dia que JÁ treina esse grupo (não cria
+ *   grupo novo em treinos seguidos), sempre sem passar do teto e só com equipamento disponível e
+ *   nível até o do usuário.
  */
 export function ajustarVolume(
   dias: readonly DiaPrograma[],
   meta: number,
   nivel: Nivel,
   catalogo: readonly Exercicio[],
+  equip: EquipamentoDisponivel = TODO_EQUIPAMENTO,
 ): DiaPrograma[] {
   const porId = new Map(catalogo.map((e) => [e.id, e]));
   const grupoDe = (id: string) => porId.get(id)?.grupo;
@@ -317,6 +329,51 @@ export function ajustarVolume(
       const sai = itens.filter((x) => !x.principal).pop() ?? repetido.pop();
       if (!sai) break;
       sai.d.itens = sai.d.itens.filter((i) => i !== sai.i);
+    }
+  }
+  // Sentido inverso: grupos principais abaixo do piso.
+  if (res.length === 0) return res;
+  const porSessao = meta / res.length; // séries/semana que 1 série a mais num dia representa
+  for (const g of GRUPOS_PRINCIPAIS) {
+    const [piso, teto] = faixaVolume(nivel, g, meta);
+    const vol = () => volumeSemanal(res, meta, grupoDe)[g];
+    for (let guarda = 0; guarda < 100 && vol() < piso; guarda++) {
+      const itens = res.flatMap((d) =>
+        d.itens
+          .filter((i) => !i.aquecimento && grupoDe(i.exercicioId) === g)
+          .map((i) => ({ d, i, principal: ehPrincipal(porId.get(i.exercicioId)!) })),
+      );
+      if (vol() + porSessao > teto + 1e-9) break;
+      // 1) sobe séries: o de menos séries primeiro; empate, o principal primeiro
+      const sobe = itens
+        .filter((x) => x.i.series < MAX_SERIES)
+        .sort((a, b) => a.i.series - b.i.series || Number(b.principal) - Number(a.principal))[0];
+      if (sobe) {
+        sobe.i.series++;
+        continue;
+      }
+      // 2) adiciona um acessório do grupo no dia (que já treina o grupo) com menos exercícios
+      const usadosNoPrograma = new Set(res.flatMap((d) => d.itens.map((i) => i.exercicioId)));
+      const dia = [...new Set(itens.map((x) => x.d))].sort(
+        (a, b) => a.itens.length - b.itens.length,
+      )[0];
+      if (!dia) break;
+      const modelo = itens.find((x) => x.d === dia)!.i;
+      const noDia = new Set(dia.itens.map((i) => i.exercicioId));
+      const candidatos = alternativas(modelo.exercicioId, catalogo, equip, nivel)
+        .filter((e) => !noDia.has(e.id))
+        .sort(
+          (a, b) =>
+            Number(ehPrincipal(a)) - Number(ehPrincipal(b)) ||
+            Number(usadosNoPrograma.has(a.id)) - Number(usadosNoPrograma.has(b.id)),
+        );
+      const novo = candidatos[0];
+      if (!novo) break;
+      const falta = Math.ceil((piso - vol()) / porSessao - 1e-9);
+      let series = Math.min(MAX_SERIES, Math.max(MIN_SERIES, falta));
+      while (series > MIN_SERIES && vol() + series * porSessao > teto + 1e-9) series--;
+      if (vol() + series * porSessao > teto + 1e-9) break;
+      dia.itens.push({ ...modelo, exercicioId: novo.id, series });
     }
   }
   return res;
@@ -363,7 +420,7 @@ export function gerarDivisao(
     nome: modelo.nome,
     nivel,
     diasPorSemana: metaSemanal,
-    dias: ajustarVolume(dias, metaSemanal, nivel, catalogo),
+    dias: ajustarVolume(dias, metaSemanal, nivel, catalogo, equip),
   };
 }
 

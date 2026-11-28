@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import {
   DIVISOES_POR_META,
   FAIXAS_VOLUME,
+  PISO_META_2,
   GRUPOS,
   GRUPOS_PRINCIPAIS,
   gerarDivisao,
@@ -57,12 +58,15 @@ function gerarDoc(): string {
     '',
     '## Faixas por nível',
     '',
-    '| Nível | Grupos principais | Demais grupos |',
-    '| --- | --- | --- |',
+    '| Nível | Grupos principais, meta 2 | Grupos principais, meta 3 a 6 | Demais grupos |',
+    '| --- | --- | --- | --- |',
     ...NIVEIS.map(
       ([n, nome]) =>
-        `| ${nome} | ${FAIXAS_VOLUME[n].principal.join(' a ')} | ${FAIXAS_VOLUME[n].secundario.join(' a ')} |`,
+        `| ${nome} | ${PISO_META_2} a ${FAIXAS_VOLUME[n].principal[1]} | ${FAIXAS_VOLUME[n].principal.join(' a ')} | ${FAIXAS_VOLUME[n].secundario.join(' a ')} |`,
     ),
+    '',
+    'Abaixo do piso, o gerador sobe séries (até 4 por exercício) e depois adiciona um acessório do grupo;',
+    'acima do teto, tira séries (até 2) e depois remove acessórios.',
     '',
   ];
   for (const [n, nome] of NIVEIS) {

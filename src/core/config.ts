@@ -65,3 +65,12 @@ export function mudarTreino(
   }
   return res;
 }
+
+/**
+ * Aviso (sem bloquear) para quem é iniciante e escolhe 5 ou 6 dias: começar com 3 a 4 dias costuma
+ * bastar e deixa tempo para recuperar. Devolve o texto, ou null quando não há aviso.
+ */
+export function avisoMetaAlta(nivel: Config['nivel'], meta: number): string | null {
+  if (nivel !== 'iniciante' || meta < 5) return null;
+  return 'Começando agora? 3 a 4 dias por semana costumam bastar e deixam tempo para o corpo se recuperar. Dá para aumentar depois.';
+}

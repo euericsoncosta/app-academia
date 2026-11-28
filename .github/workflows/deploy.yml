@@ -33,6 +33,10 @@ jobs:
         run: npm run test:contagem
       - name: Cores fora dos tokens
         run: npm run check:colors
+      - name: Build
+        run: npm run build
+      - name: Trava de tamanho do bundle (limites-bundle.json)
+        run: npm run bundle:contagem
 
   deploy:
     name: deploy
