@@ -1,0 +1,59 @@
+{
+  "id": "crossover-polia",
+  "vista": "frontal",
+  "enquadramento": [-20, -24, 280, 210],
+  "descricao": "Crucifixo na polia visto de frente: em pé entre as polias altas, traz as mãos em arco, de cima e de fora, até se encontrarem à frente do corpo, com os cotovelos levemente flexionados, e abre devagar até a linha dos ombros.",
+  "musculos": ["peitoral"],
+  "equipamento": [
+    {
+      "peca": "estrutura",
+      "pontos": [
+        [214, 164],
+        [214, -6]
+      ],
+      "params": { "l": 4 }
+    },
+    {
+      "peca": "estrutura",
+      "pontos": [
+        [26, 164],
+        [26, -6]
+      ],
+      "params": { "l": 4 }
+    },
+    { "peca": "disco", "x": 208, "y": -2, "params": { "r": 4, "estilo": 1 } },
+    { "peca": "disco", "x": 32, "y": -2, "params": { "r": 4, "estilo": 1 } },
+    {
+      "peca": "cabo",
+      "segue": "maoProx",
+      "params": { "ox": 208, "oy": -2 },
+      "ancora": { "ao": 3 }
+    },
+    { "peca": "cabo", "segue": "maoDist", "params": { "ox": 32, "oy": -2 }, "ancora": { "ao": 3 } },
+    { "peca": "pegada", "segue": "maoProx", "params": { "tipo": 0 }, "ancora": { "ao": 3 } },
+    { "peca": "pegada", "segue": "maoDist", "params": { "tipo": 0 }, "ancora": { "ao": 3 } }
+  ],
+  "poses": [
+    {
+      "raiz": [120, 72],
+      "tronco": -90,
+      "cabeca": 0,
+      "bracoProx": { "ombro": 82, "cotovelo": -15, "punho": 0, "proj": [1, 1, 1] },
+      "bracoDist": { "ombro": 82, "cotovelo": -15, "punho": 0, "proj": [1, 1, 1] },
+      "pernaProx": { "quadril": 180, "joelho": 4, "tornozelo": -94, "proj": [1, 1, 0.35] },
+      "pernaDist": { "quadril": 180, "joelho": 4, "tornozelo": -94, "proj": [1, 1, 0.35] }
+    },
+    {
+      "raiz": [120, 72],
+      "tronco": -90,
+      "cabeca": 0,
+      "bracoProx": { "ombro": 200, "cotovelo": -15, "punho": 0, "proj": [0.55, 0.55, 0.6] },
+      "bracoDist": { "ombro": 200, "cotovelo": -15, "punho": 0, "proj": [0.55, 0.55, 0.6] },
+      "pernaProx": { "quadril": 180, "joelho": 4, "tornozelo": -94, "proj": [1, 1, 0.35] },
+      "pernaDist": { "quadril": 180, "joelho": 4, "tornozelo": -94, "proj": [1, 1, 0.35] }
+    }
+  ],
+  "trilhos": [],
+  "setaLado": -1,
+  "tempos": { "concentrica": 1.2, "pausaFim": 0.3, "excentrica": 2, "pausaInicio": 0.5 }
+}

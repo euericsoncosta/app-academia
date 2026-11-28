@@ -1,14 +1,125 @@
-import type { Config, Exercicio, ItemTreino, Nivel, Programa } from '../core/tipos';
+import type {
+  Config,
+  DiaPrograma,
+  Exercicio,
+  GrupoMuscular,
+  ItemTreino,
+  Nivel,
+  Programa,
+} from '../core/tipos';
 import { faixaDoItem, type Faixa } from '../core/faixas';
-import { gerarDivisao, programaPorId, type Modelos, type TipoDivisao } from '../core/divisao';
+import {
+  divisaoEfetiva,
+  frequenciaSemanal,
+  gerarDivisao,
+  programaPorId,
+  type ModeloDivisao,
+  type Modelos,
+  type TipoDivisao,
+} from '../core/divisao';
 import exerciciosJson from './exercicios.json';
 import divisoesJson from './divisoes.json';
+import catalogoJson from './divisoes-catalogo.json';
 import aquecimentoJson from './aquecimento.json';
 import guiaJson from './guia.json';
 
 export const exercicios = exerciciosJson as Exercicio[];
-export const modelos = divisoesJson as unknown as Modelos;
+const porId = new Map(exercicios.map((e) => [e.id, e]));
+const grupoDe = (id: string) => porId.get(id)?.grupo;
 
+type Base = 'ab' | 'abc' | 'ul';
+const base = divisoesJson as unknown as Record<Nivel, Record<Base, ModeloDivisao>>;
+
+interface Parte {
+  de: Base;
+  dia: number;
+  grupos?: GrupoMuscular[];
+  semGrupos?: GrupoMuscular[];
+}
+interface DiaComposto {
+  titulo: string;
+  foco?: string;
+  chamada?: string;
+  corpoInteiro?: boolean;
+  variar?: number;
+  partes: Parte[];
+}
+interface TextoDivisao {
+  nome: string;
+  nomePorMeta?: Record<string, string>;
+  paraQuem: string;
+  paraQuemPorMeta?: Record<string, string>;
+}
+const catalogo = catalogoJson as unknown as {
+  textos: Record<TipoDivisao, TextoDivisao>;
+  compostas: Record<Exclude<TipoDivisao, Base>, DiaComposto[]>;
+};
+
+const NOME_NIVEL: Record<Nivel, string> = {
+  iniciante: 'Iniciante',
+  intermediario: 'Intermediário',
+  avancado: 'Avançado',
+};
+
+/** Divisões novas (v0.9.0) montadas com os treinos já existentes do nível: mesmos exercícios e faixas. */
+function compor(nivel: Nivel, tipo: Exclude<TipoDivisao, Base>): ModeloDivisao {
+  const dias: DiaPrograma[] = catalogo.compostas[tipo].map((c) => {
+    const fonte = base[nivel][c.partes[0]!.de].dias[c.partes[0]!.dia]!;
+    const itens: ItemTreino[] = c.partes.flatMap((p) =>
+      base[nivel][p.de].dias[p.dia]!.itens.filter((i) => {
+        const g = grupoDe(i.exercicioId);
+        if (!g) return false;
+        if (p.grupos && !p.grupos.includes(g)) return false;
+        return !p.semGrupos?.includes(g);
+      }),
+    );
+    return {
+      titulo: c.titulo,
+      foco: c.foco ?? fonte.foco,
+      chamada: c.chamada ?? fonte.chamada,
+      ...(c.corpoInteiro ? { corpoInteiro: true } : {}),
+      ...(c.variar ? { variar: c.variar } : {}),
+      itens: itens.map((i) => ({ ...i })),
+    };
+  });
+  return {
+    nome: `${NOME_NIVEL[nivel]}: ${catalogo.textos[tipo].nome.toLowerCase()}`,
+    descricao: catalogo.textos[tipo].paraQuem,
+    dias,
+  };
+}
+
+const NIVEIS: Nivel[] = ['iniciante', 'intermediario', 'avancado'];
+/** Todas as divisões de todos os níveis. As de corpo inteiro marcam os dias como `corpoInteiro`. */
+export const modelos: Modelos = Object.fromEntries(
+  NIVEIS.map((n) => [
+    n,
+    {
+      ab: { ...base[n].ab, dias: base[n].ab.dias.map((d) => ({ ...d, corpoInteiro: true })) },
+      abc: base[n].abc,
+      ul: base[n].ul,
+      ulf: compor(n, 'ulf'),
+      abcd: compor(n, 'abcd'),
+      ulppl: compor(n, 'ulppl'),
+      ppl2: compor(n, 'ppl2'),
+    },
+  ]),
+) as Modelos;
+
+/** Nome da divisão para a meta (ex.: corpo inteiro na meta 3 é "A/B/A (alternando)"). */
+export function nomeDivisao(tipo: TipoDivisao, meta: number): string {
+  const t = catalogo.textos[tipo];
+  return t.nomePorMeta?.[String(meta)] ?? t.nome;
+}
+
+/** Uma linha: para quem serve + quantas vezes por semana cada grupo principal é treinado. */
+export function explicacaoDivisao(tipo: TipoDivisao, meta: number, nivel: Nivel): string {
+  const t = catalogo.textos[tipo];
+  const [min, max] = frequenciaSemanal(modelos[nivel][tipo].dias, meta, grupoDe);
+  const fmt = (x: number) => String(Math.round(x * 10) / 10).replace('.', ',');
+  const freq = Math.abs(max - min) < 0.05 ? `${fmt(min)}×` : `${fmt(min)} a ${fmt(max)}×`;
+  return `${t.paraQuemPorMeta?.[String(meta)] ?? t.paraQuem} Grupos principais: ${freq} por semana.`;
+}
 export interface PassoAquecimento {
   id: string;
   nome: string;
@@ -16,8 +127,6 @@ export interface PassoAquecimento {
   tempoSeg: number;
 }
 export const aquecimento = aquecimentoJson as PassoAquecimento[];
-
-const porId = new Map(exercicios.map((e) => [e.id, e]));
 
 export function exercicio(id: string): Exercicio | undefined {
   return porId.get(id);
@@ -27,11 +136,15 @@ export function passoAquecimento(id: string): PassoAquecimento | undefined {
   return aquecimento.find((a) => a.id === id);
 }
 
-/** Divisão do usuário: nível + meta semanal + equipamento disponível. */
+/** Divisão do usuário: nível + meta + divisão escolhida + variação + equipamento disponível. */
 export function programaAtual(
-  config: Pick<Config, 'nivel' | 'metaSemanal' | 'equipamentos'>,
+  config: Pick<Config, 'nivel' | 'metaSemanal' | 'equipamentos'> &
+    Partial<Pick<Config, 'divisao' | 'variacao'>>,
 ): Programa {
-  return gerarDivisao(config.nivel, config.metaSemanal, modelos, exercicios, config.equipamentos);
+  return gerarDivisao(config.nivel, config.metaSemanal, modelos, exercicios, config.equipamentos, {
+    tipo: divisaoEfetiva({ divisao: config.divisao ?? null, metaSemanal: config.metaSemanal }),
+    variacao: config.variacao ?? 0,
+  });
 }
 
 /** Programa (títulos dos dias) de uma sessão do histórico. */
@@ -82,8 +195,6 @@ export interface FaixaDoNivel {
   /** 'exercicio': o exercício está nas divisões do nível; 'grupo': faixa usual do grupo no nível. */
   origem: 'exercicio' | 'grupo' | null;
 }
-
-const NIVEIS: Nivel[] = ['iniciante', 'intermediario', 'avancado'];
 
 /**
  * Faixa de repetições sugerida para o exercício em cada nível, tirada das próprias divisões do

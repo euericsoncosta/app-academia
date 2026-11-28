@@ -1,9 +1,17 @@
 import type { DiaPrograma, ItemTreino, Programa, Sessao, SerieRegistrada } from './tipos';
 
-/** Próximo dia da rotação (A → B → C → A...) com base na última sessão do programa. */
-export function indiceTreinoDoDia(programa: Programa, sessoes: Sessao[]): number {
+/**
+ * Próximo dia da rotação (A → B → C → A...) com base na última sessão do programa.
+ * `desde`: início da divisão atual. Ao escolher outra divisão, a rotação recomeça no 1º treino,
+ * mesmo que o usuário volte a uma divisão que já usou antes.
+ */
+export function indiceTreinoDoDia(
+  programa: Programa,
+  sessoes: Sessao[],
+  desde: number | null = null,
+): number {
   const doPrograma = sessoes
-    .filter((s) => s.programaId === programa.id)
+    .filter((s) => s.programaId === programa.id && (desde === null || s.inicio >= desde))
     .sort((a, b) => b.inicio - a.inicio);
   const ultima = doPrograma[0];
   if (!ultima || programa.dias.length === 0) return 0;

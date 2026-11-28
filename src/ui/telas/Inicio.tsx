@@ -5,7 +5,10 @@ import {
   deveLembrarBackup,
   duracaoEstimadaSeg,
   indiceDiaSemana,
+  deveOferecerVariacao,
   indiceTreinoDoDia,
+  manterVariacao,
+  novaVariacao,
   minutosExibidos,
   resumoSemana,
   sequenciaSemanas,
@@ -22,7 +25,13 @@ export function Inicio() {
   const nav = useNavigate();
   const [agora] = useState(() => Date.now());
   const programa = programaAtual(config);
-  const idx = indiceTreinoDoDia(programa, sessoes);
+  const idx = indiceTreinoDoDia(programa, sessoes, config.divisaoDesde);
+  const oferecerVariacao = deveOferecerVariacao(
+    sessoes,
+    programa.id,
+    config.cicloDesde ?? config.divisaoDesde,
+    agora,
+  );
   const dia = programa.dias[idx]!;
   const semana = resumoSemana(sessoes, agora);
   const seq = sequenciaSemanas(sessoes, config.metaSemanal, agora);
@@ -49,6 +58,32 @@ export function Inicio() {
         <p className="muted">{saudacao()}</p>
         <h1>{dia.chamada}</h1>
       </header>
+
+      {oferecerVariacao && (
+        <section className="card pilha" aria-labelledby="t-variacao" data-oferta-variacao>
+          <h2 id="t-variacao" className="h3">
+            Nova variação disponível
+          </h2>
+          <p className="muted pequeno">
+            Você completou 6 semanas nesta divisão. Os exercícios principais ficam; os acessórios
+            trocam por outros do mesmo grupo e do mesmo movimento.
+          </p>
+          <button
+            className="btn btn--principal"
+            onClick={() =>
+              void salvarConfig(novaVariacao(config, Date.now()), { depoisDeGravar: true })
+            }
+          >
+            Aceitar nova variação
+          </button>
+          <button
+            className="btn btn--fantasma"
+            onClick={() => void salvarConfig(manterVariacao(Date.now()), { depoisDeGravar: true })}
+          >
+            Manter os exercícios
+          </button>
+        </section>
+      )}
 
       {config.avisoRetroativo !== null && (
         <p className="aviso-discreto linha entre" role="status" data-aviso-retroativo>

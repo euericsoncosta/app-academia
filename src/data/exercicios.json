@@ -14,6 +14,7 @@
     "dica": "Ombros encaixados para trás e para baixo durante todo o movimento.",
     "ilustracao": "peito",
     "requer": ["maquinas"],
+    "padrao": "empurrar-horizontal",
     "musculos": ["peitoral", "triceps"],
     "auxiliares": ["deltoide"],
     "respiracao": "Solte o ar ao empurrar; puxe o ar ao voltar devagar.",
@@ -38,6 +39,7 @@
     "dica": "Pense em abraçar uma árvore, não em bater as mãos.",
     "ilustracao": "peito",
     "requer": ["maquinas"],
+    "padrao": "crucifixo",
     "musculos": ["peitoral"],
     "auxiliares": ["deltoide"],
     "respiracao": "Solte o ar ao fechar os braços; puxe o ar ao abrir.",
@@ -45,6 +47,31 @@
       "Abrir demais os braços, passando da linha dos ombros.",
       "Cotovelos esticados por completo, sobrecarregando a articulação.",
       "Bater os pegadores um no outro e soltar o peso de volta."
+    ]
+  },
+  {
+    "id": "crossover-polia",
+    "nome": "Crucifixo na polia (crossover)",
+    "grupo": "peito",
+    "nivel": "intermediario",
+    "equipamento": "Polias altas dos dois lados",
+    "requer": ["polia"],
+    "padrao": "crucifixo",
+    "instrucoes": [
+      "Em pé entre as polias, um pé levemente à frente, tronco firme.",
+      "Segure as pegadas com os braços abertos e os cotovelos levemente flexionados.",
+      "Traga as mãos em arco até se encontrarem à frente do corpo, soltando o ar.",
+      "Abra devagar até a linha do corpo, sem passar dos ombros."
+    ],
+    "dica": "Os cotovelos ficam no mesmo ângulo do começo ao fim: o movimento é dos ombros.",
+    "ilustracao": "peito",
+    "musculos": ["peitoral"],
+    "auxiliares": ["deltoide"],
+    "respiracao": "Solte o ar ao fechar os braços; puxe o ar ao abrir.",
+    "erros": [
+      "Abrir demais os braços, passando da linha dos ombros.",
+      "Dobrar e esticar os cotovelos, virando um supino.",
+      "Inclinar o tronco à frente para usar o peso do corpo."
     ]
   },
   {
@@ -62,6 +89,7 @@
     "dica": "Não arqueie a lombar para empurrar mais peso.",
     "ilustracao": "ombros",
     "requer": ["maquinas"],
+    "padrao": "empurrar-vertical",
     "musculos": ["deltoide", "triceps"],
     "auxiliares": ["trapezio"],
     "respiracao": "Solte o ar ao empurrar para cima; puxe o ar ao descer.",
@@ -85,6 +113,7 @@
     "dica": "Carga leve. Ombro não é lugar de ego.",
     "ilustracao": "ombros",
     "requer": ["maquinas"],
+    "padrao": "elevacao-lateral",
     "musculos": ["deltoide"],
     "auxiliares": ["trapezio"],
     "respiracao": "Solte o ar ao elevar os braços; puxe o ar ao descer.",
@@ -109,6 +138,7 @@
     "dica": "Só o antebraço se move. Cotovelo parado.",
     "ilustracao": "triceps",
     "requer": ["polia"],
+    "padrao": "extensao-cotovelo",
     "musculos": ["triceps"],
     "auxiliares": [],
     "respiracao": "Solte o ar ao estender os cotovelos; puxe o ar ao voltar.",
@@ -133,6 +163,7 @@
     "dica": "Nunca puxe a barra atrás da nuca.",
     "ilustracao": "costas",
     "requer": ["polia"],
+    "padrao": "puxar-vertical",
     "musculos": ["dorsal", "biceps"],
     "auxiliares": ["trapezio", "deltoide"],
     "respiracao": "Solte o ar ao puxar a barra; puxe o ar ao subir devagar.",
@@ -157,6 +188,7 @@
     "dica": "Puxe com as costas, não com o pescoço: ombros longe das orelhas.",
     "ilustracao": "costas",
     "requer": ["maquinas"],
+    "padrao": "puxar-horizontal",
     "musculos": ["dorsal", "biceps"],
     "auxiliares": ["trapezio", "deltoide"],
     "respiracao": "Solte o ar ao puxar; puxe o ar ao estender os braços.",
@@ -181,6 +213,7 @@
     "dica": "O tronco não balança. Se balançar, reduza a carga.",
     "ilustracao": "costas",
     "requer": ["polia"],
+    "padrao": "puxar-horizontal",
     "musculos": ["dorsal", "biceps"],
     "auxiliares": ["trapezio", "deltoide"],
     "respiracao": "Solte o ar ao puxar o triângulo; puxe o ar ao voltar.",
@@ -205,6 +238,7 @@
     "dica": "A descida controlada vale tanto quanto a subida.",
     "ilustracao": "biceps",
     "requer": ["maquinas"],
+    "padrao": "flexao-cotovelo",
     "musculos": ["biceps"],
     "auxiliares": ["antebraco"],
     "respiracao": "Solte o ar ao flexionar os cotovelos; puxe o ar ao descer.",
@@ -228,6 +262,7 @@
     "dica": "Sem impulso com o quadril.",
     "ilustracao": "biceps",
     "requer": ["polia"],
+    "padrao": "flexao-cotovelo",
     "musculos": ["biceps"],
     "auxiliares": ["antebraco"],
     "respiracao": "Solte o ar ao subir a barra; puxe o ar ao descer.",
@@ -252,6 +287,7 @@
     "dica": "Se o quadril desgruda do banco, você desceu demais.",
     "ilustracao": "quadriceps",
     "requer": ["maquinas"],
+    "padrao": "agachar",
     "musculos": ["quadriceps", "gluteos"],
     "auxiliares": ["posterior"],
     "respiracao": "Puxe o ar ao descer a plataforma; solte o ar ao empurrar.",
@@ -276,6 +312,7 @@
     "dica": "Segure nas pegadas laterais para manter o quadril no banco.",
     "ilustracao": "quadriceps",
     "requer": ["maquinas"],
+    "padrao": "extensao-joelho",
     "musculos": ["quadriceps"],
     "auxiliares": [],
     "respiracao": "Solte o ar ao estender as pernas; puxe o ar ao descer.",
@@ -300,6 +337,7 @@
     "dica": "Quadril colado no banco do início ao fim.",
     "ilustracao": "posterior",
     "requer": ["maquinas"],
+    "padrao": "flexao-joelho",
     "musculos": ["posterior"],
     "auxiliares": ["panturrilha"],
     "respiracao": "Solte o ar ao flexionar os joelhos; puxe o ar ao estender.",
@@ -307,6 +345,31 @@
       "Levantar o quadril do banco durante a flexão.",
       "Rolo mal posicionado, longe do tornozelo.",
       "Voltar rápido, sem controlar a descida."
+    ]
+  },
+  {
+    "id": "cadeira-flexora",
+    "nome": "Cadeira flexora",
+    "grupo": "posterior",
+    "nivel": "iniciante",
+    "equipamento": "Cadeira flexora (sentado)",
+    "requer": ["maquinas"],
+    "padrao": "flexao-joelho",
+    "instrucoes": [
+      "Ajuste o encosto para o joelho ficar alinhado ao eixo da máquina.",
+      "Rolo de cima sobre as coxas e rolo de baixo atrás dos tornozelos.",
+      "Flexione os joelhos levando o rolo para baixo e para trás, soltando o ar.",
+      "Volte devagar até quase esticar, sem travar os joelhos."
+    ],
+    "dica": "Mantenha o quadril encostado no assento durante todo o movimento.",
+    "ilustracao": "posterior",
+    "musculos": ["posterior"],
+    "auxiliares": ["panturrilha"],
+    "respiracao": "Solte o ar ao flexionar os joelhos; puxe o ar ao estender.",
+    "erros": [
+      "Encosto mal ajustado, com o joelho fora do eixo da máquina.",
+      "Tirar o quadril do assento para puxar mais.",
+      "Soltar o peso de volta sem controlar a subida."
     ]
   },
   {
@@ -323,6 +386,7 @@
     "dica": "Movimento curto e controlado rende mais que amplitude com tranco.",
     "ilustracao": "gluteos",
     "requer": ["maquinas"],
+    "padrao": "abducao-quadril",
     "musculos": ["gluteos"],
     "auxiliares": [],
     "respiracao": "Solte o ar ao abrir as pernas; puxe o ar ao fechar.",
@@ -346,6 +410,7 @@
     "dica": "Amplitude completa. Sem quicar embaixo.",
     "ilustracao": "panturrilha",
     "requer": ["maquinas"],
+    "padrao": "panturrilha",
     "musculos": ["panturrilha"],
     "auxiliares": [],
     "respiracao": "Solte o ar ao subir os calcanhares; puxe o ar ao descer.",
@@ -369,6 +434,7 @@
     "dica": "Comece com a abertura menor e aumente aos poucos.",
     "ilustracao": "gluteos",
     "requer": ["maquinas"],
+    "padrao": "aducao-quadril",
     "musculos": ["adutores"],
     "auxiliares": [],
     "respiracao": "Solte o ar ao fechar as pernas; puxe o ar ao abrir.",
@@ -392,6 +458,7 @@
     "dica": "Quem trabalha é o abdômen, não os braços.",
     "ilustracao": "abdomen",
     "requer": ["maquinas"],
+    "padrao": "abdominal",
     "musculos": ["abdomen"],
     "auxiliares": [],
     "respiracao": "Solte o ar ao enrolar o tronco; puxe o ar ao voltar.",
@@ -408,6 +475,7 @@
     "nivel": "intermediario",
     "equipamento": "Banco reto e halteres",
     "requer": ["halteres"],
+    "padrao": "empurrar-horizontal",
     "instrucoes": [
       "Deite no banco com os pés firmes no chão e os halteres na altura do peito.",
       "Escápulas encaixadas para trás e para baixo.",
@@ -432,6 +500,7 @@
     "nivel": "intermediario",
     "equipamento": "Banco reto com suporte e barra",
     "requer": ["barra"],
+    "padrao": "empurrar-horizontal",
     "instrucoes": [
       "Deite com os olhos logo abaixo da barra e os pés firmes no chão.",
       "Pegada um pouco mais larga que os ombros, escápulas encaixadas.",
@@ -456,6 +525,7 @@
     "nivel": "iniciante",
     "equipamento": "Peso corporal",
     "requer": [],
+    "padrao": "empurrar-horizontal",
     "instrucoes": [
       "Mãos no chão um pouco além da largura dos ombros, corpo em linha reta.",
       "Abdômen e glúteos firmes durante todo o movimento.",
@@ -480,6 +550,7 @@
     "nivel": "intermediario",
     "equipamento": "Halteres",
     "requer": ["halteres"],
+    "padrao": "puxar-horizontal",
     "instrucoes": [
       "Em pé, joelhos levemente flexionados, incline o tronco à frente pelo quadril.",
       "Coluna neutra e olhar à frente do corpo, sem arredondar as costas.",
@@ -504,6 +575,7 @@
     "nivel": "intermediario",
     "equipamento": "Barra",
     "requer": ["barra"],
+    "padrao": "puxar-horizontal",
     "instrucoes": [
       "Em pé, joelhos levemente flexionados, incline o tronco à frente pelo quadril.",
       "Coluna neutra durante toda a série.",
@@ -528,6 +600,7 @@
     "nivel": "avancado",
     "equipamento": "Barra fixa",
     "requer": ["barraFixa"],
+    "padrao": "puxar-vertical",
     "instrucoes": [
       "Segure a barra com as mãos um pouco além da largura dos ombros.",
       "Comece pendurado com os braços quase estendidos.",
@@ -552,6 +625,7 @@
     "nivel": "intermediario",
     "equipamento": "Banco com encosto e halteres",
     "requer": ["halteres"],
+    "padrao": "empurrar-vertical",
     "instrucoes": [
       "Sente com as costas apoiadas e os halteres na altura dos ombros.",
       "Abdômen firme, sem arquear a lombar.",
@@ -576,6 +650,7 @@
     "nivel": "intermediario",
     "equipamento": "Halteres",
     "requer": ["halteres"],
+    "padrao": "elevacao-lateral",
     "instrucoes": [
       "Em pé, halteres ao lado do corpo e cotovelos levemente flexionados.",
       "Eleve os braços pelos lados até a linha dos ombros.",
@@ -599,6 +674,7 @@
     "nivel": "intermediario",
     "equipamento": "Halteres",
     "requer": ["halteres"],
+    "padrao": "flexao-cotovelo",
     "instrucoes": [
       "Em pé, cotovelos ao lado do corpo e palmas para a frente.",
       "Flexione os cotovelos trazendo os halteres em direção aos ombros.",
@@ -622,6 +698,7 @@
     "nivel": "intermediario",
     "equipamento": "Barra",
     "requer": ["barra"],
+    "padrao": "flexao-cotovelo",
     "instrucoes": [
       "Em pé, pegada na largura dos ombros e cotovelos ao lado do corpo.",
       "Flexione os cotovelos sem mover os ombros.",
@@ -645,6 +722,7 @@
     "nivel": "intermediario",
     "equipamento": "Banco e halter",
     "requer": ["halteres"],
+    "padrao": "extensao-cotovelo",
     "instrucoes": [
       "Sente com as costas retas e segure um halter com as duas mãos acima da cabeça.",
       "Mantenha os cotovelos apontando para cima, perto da cabeça.",
@@ -669,6 +747,7 @@
     "nivel": "intermediario",
     "equipamento": "Halter",
     "requer": ["halteres"],
+    "padrao": "agachar",
     "instrucoes": [
       "Em pé, pés na largura dos ombros, segurando um halter junto ao peito.",
       "Desça levando o quadril para trás e para baixo, joelhos na direção dos pés.",
@@ -693,6 +772,7 @@
     "nivel": "intermediario",
     "equipamento": "Halteres ou barra",
     "requer": ["halteres", "barra"],
+    "padrao": "dobradica-quadril",
     "instrucoes": [
       "Em pé, joelhos levemente flexionados, peso junto às coxas.",
       "Incline o tronco à frente levando o quadril para trás, com a coluna neutra.",
@@ -717,6 +797,7 @@
     "nivel": "iniciante",
     "equipamento": "Peso corporal",
     "requer": [],
+    "padrao": "extensao-quadril",
     "instrucoes": [
       "Deite de costas, joelhos flexionados e pés firmes no chão.",
       "Braços ao lado do corpo.",
@@ -741,6 +822,7 @@
     "nivel": "iniciante",
     "equipamento": "Degrau (peso corporal)",
     "requer": [],
+    "padrao": "panturrilha",
     "instrucoes": [
       "Apoie a ponta dos pés na borda de um degrau e segure num apoio.",
       "Desça os calcanhares até alongar.",
@@ -764,6 +846,7 @@
     "nivel": "iniciante",
     "equipamento": "Peso corporal",
     "requer": [],
+    "padrao": "abdominal",
     "instrucoes": [
       "Deite de costas com os joelhos flexionados e os pés no chão.",
       "Cruze os braços sobre o peito.",

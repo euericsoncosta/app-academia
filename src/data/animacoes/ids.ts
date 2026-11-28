@@ -7,6 +7,8 @@ export const IDS_ANIMADOS: readonly string[] = [
   'cadeira-abdutora',
   'cadeira-adutora',
   'cadeira-extensora',
+  'cadeira-flexora',
+  'crossover-polia',
   'desenvolvimento-halteres',
   'desenvolvimento-maquina',
   'elevacao-lateral-halteres',

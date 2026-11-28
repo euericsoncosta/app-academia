@@ -1,0 +1,237 @@
+{
+  "textos": {
+    "ab": {
+      "nome": "Corpo inteiro A/B",
+      "nomePorMeta": {
+        "3": "Corpo inteiro A/B/A (alternando)"
+      },
+      "paraQuem": "Para quem está começando ou tem pouco tempo: todo treino trabalha o corpo todo. Deixe 1 dia livre entre as sessões."
+    },
+    "abc": {
+      "nome": "ABC: empurrar, puxar e pernas",
+      "nomePorMeta": {
+        "5": "ABC em rotação",
+        "6": "ABC ×2"
+      },
+      "paraQuem": "Para quem prefere treinos focados: cada dia trabalha um conjunto de músculos.",
+      "paraQuemPorMeta": {
+        "6": "Os mesmos três treinos focados, duas vezes na semana."
+      }
+    },
+    "ulf": {
+      "nome": "Superior, inferior e corpo inteiro",
+      "paraQuem": "Para quem quer treinar os grupos principais 2× por semana em 3 dias. Deixe 1 dia livre antes do corpo inteiro."
+    },
+    "ul": {
+      "nome": "Superior/inferior ×2",
+      "paraQuem": "Para quem treina 4 dias: alterna a parte de cima e a de baixo do corpo."
+    },
+    "abcd": {
+      "nome": "ABCD",
+      "paraQuem": "Para quem prefere sessões curtas e focadas: peito, costas, pernas e ombros com braços em dias separados."
+    },
+    "ulppl": {
+      "nome": "Superior/inferior + empurrar/puxar/pernas",
+      "paraQuem": "Para quem treina 5 dias: dois treinos amplos e três focados."
+    },
+    "ppl2": {
+      "nome": "Empurrar/puxar/pernas ×2",
+      "paraQuem": "Para quem treina 6 dias: seis treinos, com acessórios diferentes na segunda metade da semana."
+    }
+  },
+  "compostas": {
+    "ulf": [
+      {
+        "titulo": "Superior",
+        "partes": [
+          {
+            "de": "ul",
+            "dia": 0
+          }
+        ]
+      },
+      {
+        "titulo": "Inferior",
+        "partes": [
+          {
+            "de": "ul",
+            "dia": 1
+          }
+        ]
+      },
+      {
+        "titulo": "Corpo inteiro",
+        "foco": "Corpo inteiro",
+        "chamada": "Hoje é dia de corpo inteiro.",
+        "corpoInteiro": true,
+        "partes": [
+          {
+            "de": "ab",
+            "dia": 0
+          }
+        ]
+      }
+    ],
+    "abcd": [
+      {
+        "titulo": "Treino A",
+        "foco": "Peito e tríceps",
+        "chamada": "Hoje é dia de peito.",
+        "partes": [
+          {
+            "de": "abc",
+            "dia": 0,
+            "grupos": ["peito", "triceps"]
+          }
+        ]
+      },
+      {
+        "titulo": "Treino B",
+        "partes": [
+          {
+            "de": "abc",
+            "dia": 1
+          }
+        ]
+      },
+      {
+        "titulo": "Treino C",
+        "partes": [
+          {
+            "de": "abc",
+            "dia": 2,
+            "semGrupos": ["abdomen"]
+          }
+        ]
+      },
+      {
+        "titulo": "Treino D",
+        "foco": "Ombros, bíceps e abdômen",
+        "chamada": "Hoje é dia de ombro.",
+        "partes": [
+          {
+            "de": "abc",
+            "dia": 0,
+            "grupos": ["ombros"]
+          },
+          {
+            "de": "abc",
+            "dia": 1,
+            "grupos": ["biceps"]
+          },
+          {
+            "de": "ab",
+            "dia": 0,
+            "grupos": ["abdomen"]
+          }
+        ]
+      }
+    ],
+    "ulppl": [
+      {
+        "titulo": "Superior",
+        "partes": [
+          {
+            "de": "ul",
+            "dia": 0
+          }
+        ]
+      },
+      {
+        "titulo": "Inferior",
+        "partes": [
+          {
+            "de": "ul",
+            "dia": 1
+          }
+        ]
+      },
+      {
+        "titulo": "Empurrar",
+        "partes": [
+          {
+            "de": "abc",
+            "dia": 0
+          }
+        ]
+      },
+      {
+        "titulo": "Puxar",
+        "partes": [
+          {
+            "de": "abc",
+            "dia": 1
+          }
+        ]
+      },
+      {
+        "titulo": "Pernas",
+        "partes": [
+          {
+            "de": "abc",
+            "dia": 2
+          }
+        ]
+      }
+    ],
+    "ppl2": [
+      {
+        "titulo": "Empurrar 1",
+        "partes": [
+          {
+            "de": "abc",
+            "dia": 0
+          }
+        ]
+      },
+      {
+        "titulo": "Puxar 1",
+        "partes": [
+          {
+            "de": "abc",
+            "dia": 1
+          }
+        ]
+      },
+      {
+        "titulo": "Pernas 1",
+        "partes": [
+          {
+            "de": "abc",
+            "dia": 2
+          }
+        ]
+      },
+      {
+        "titulo": "Empurrar 2",
+        "variar": 1,
+        "partes": [
+          {
+            "de": "abc",
+            "dia": 0
+          }
+        ]
+      },
+      {
+        "titulo": "Puxar 2",
+        "variar": 1,
+        "partes": [
+          {
+            "de": "abc",
+            "dia": 1
+          }
+        ]
+      },
+      {
+        "titulo": "Pernas 2",
+        "variar": 1,
+        "partes": [
+          {
+            "de": "abc",
+            "dia": 2
+          }
+        ]
+      }
+    ]
+  }
+}

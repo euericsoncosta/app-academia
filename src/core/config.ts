@@ -1,5 +1,6 @@
 import type { Config } from './tipos';
 import { CONFIG_PADRAO, INCREMENTOS_PADRAO, VERSAO_SCHEMA } from './tipos';
+import { divisaoEfetiva, tipoDivisao } from './divisao';
 
 /**
  * Normaliza uma config salva (de qualquer versão) para a atual.
@@ -26,10 +27,41 @@ export function normalizarConfig(salva: Partial<Config> | null | undefined): Con
     semanasPerfeitas: [...(s.semanasPerfeitas ?? [])],
     comemorar: [...(s.comemorar ?? [])],
     exerciciosVistos: [...(s.exerciciosVistos ?? [])],
+    // Até a v0.8.0 não havia escolha: quem já usava o app continua na divisão que usava (a legada
+    // da meta) até escolher outra. Usuário novo (onboarding não concluído) fica na recomendada.
+    divisao:
+      s.divisao !== undefined
+        ? s.divisao
+        : s.onboardingConcluido
+          ? tipoDivisao(s.metaSemanal ?? CONFIG_PADRAO.metaSemanal)
+          : null,
   };
 }
 
 /** Aquecimento efetivo: escolha do usuário ou, se automático, ligado só para Iniciante. */
 export function aquecimentoAtivo(config: Pick<Config, 'aquecimento' | 'nivel'>): boolean {
   return config.aquecimento ?? config.nivel === 'iniciante';
+}
+
+/**
+ * Mudança de nível, meta ou divisão. Se o treino muda de fato (outra divisão em uso ou outro
+ * nível), a rotação recomeça no 1º treino, o ciclo de variação recomeça e a variação volta à 0.
+ * Mudar só a meta mantendo a mesma divisão (ex.: ABC de 3 para 6 dias) não recomeça nada.
+ * O histórico nunca é apagado.
+ */
+export function mudarTreino(
+  atual: Pick<Config, 'nivel' | 'metaSemanal' | 'divisao'>,
+  parcial: Partial<Pick<Config, 'nivel' | 'metaSemanal' | 'divisao'>>,
+  agora: number,
+): Partial<Config> {
+  const nova = { ...atual, ...parcial };
+  const antes = divisaoEfetiva(atual);
+  const depois = divisaoEfetiva(nova);
+  const res: Partial<Config> = { ...parcial, divisao: depois };
+  if (antes !== depois || atual.nivel !== nova.nivel) {
+    res.divisaoDesde = agora;
+    res.cicloDesde = agora;
+    res.variacao = 0;
+  }
+  return res;
 }

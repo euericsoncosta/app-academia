@@ -27,6 +27,19 @@ O app web foi construído desde a Fase 1 para este porte. Há quatro garantias:
 | `Repositorio` (interface)  | contrato de 14 métodos                                                                                                                                                                                                         | mesmo contrato, nova implementação                                |
 | Formato do backup          | `{app, versao, config, sessoes, series, sessaoAtiva}`                                                                                                                                                                          | igual: backup do web importa no móvel e vice-versa                |
 
+**Divisões e variação (v0.9.0) entram inteiras no `packages/core`:**
+
+- opções por meta e recomendada (`DIVISOES_POR_META`, `divisaoEfetiva`);
+- faixas e ajuste de volume semanal (`FAIXAS_VOLUME`, `ajustarVolume`, `volumeSemanal`);
+- principais × acessórios e variação por padrão de movimento (`ehPrincipal`, `variarExercicio`);
+- ciclo de 6 semanas (`semanasConcluidasNoCiclo`, `novaVariacao`, `manterVariacao`);
+- mudança de nível/meta/divisão (`mudarTreino`) e rotação a partir do início da divisão
+  (`indiceTreinoDoDia(..., desde)`).
+
+O catálogo de divisões (`divisoes.json` e `divisoes-catalogo.json`) e a montagem das divisões compostas vão
+para o `packages/data`. O teste que gera e confere `docs/volume-semanal.md` passa a rodar no pacote `core`.
+No móvel, só as telas de escolha (onboarding, Perfil) e o card de "Nova variação" são reescritos.
+
 **Recomendação:** montar um monorepo (`packages/core`, `packages/data`, `apps/web`, `apps/mobile`) com
 npm workspaces. O web continua publicado no Pages enquanto o móvel cresce, e as duas plataformas ficam no
 mesmo core. A trava de contagem de testes passa a valer para o pacote `core`.
@@ -186,6 +199,23 @@ Substituir o axe por:
   - o build de produção passa na revisão de teste interno da Google Play e no TestFlight;
   - não há crash em 1 semana de uso por um grupo pequeno (Sentry ou crash reports das lojas);
   - o web continua publicado e com os mesmos testes verdes.
+
+#### Custos e contas necessárias (valores a confirmar antes de começar a 3e)
+
+| Item                               | Para quê                                                | Custo estimado                                                                                         |
+| ---------------------------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Conta de desenvolvedor Google Play | publicar no Android (teste interno, fechado e produção) | taxa única de cerca de US$ 25 (a confirmar)                                                            |
+| Apple Developer Program            | TestFlight e App Store                                  | cerca de US$ 99 por ano (a confirmar)                                                                  |
+| Expo / EAS (Build e Submit)        | builds de iOS e Android na nuvem, sem precisar de Mac   | plano gratuito com limite de builds por mês; planos pagos mensais se o limite não bastar (a confirmar) |
+| Página da política de privacidade  | exigida pelas duas lojas                                | sem custo, se ficar no próprio GitHub Pages (a confirmar)                                              |
+| Monitoramento de falhas (opcional) | crashes na 3e                                           | plano gratuito do Sentry, ou só os relatórios das lojas (a confirmar)                                  |
+| Aparelhos de teste                 | Android de entrada e um iPhone                          | usar aparelhos já disponíveis; sem compra prevista (a confirmar)                                       |
+
+- **Quem cria as contas:** você, como titular (pessoa física), com cartão internacional. A Apple pode pedir
+  verificação de identidade e levar alguns dias. Conta de organização exige D-U-N-S (a confirmar se
+  necessário).
+- **Credenciais:** certificados e chaves de assinatura ficam no EAS (gerenciados) ou com você; nunca no
+  repositório público.
 
 ## 6. O que fica de fora da Fase 3
 

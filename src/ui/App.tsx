@@ -10,8 +10,6 @@ import { Treinos } from './telas/Treinos';
 import { Previa } from './telas/Previa';
 import { Player } from './telas/Player';
 import { Fim } from './telas/Fim';
-import { Historico, HistoricoDetalhe } from './telas/Historico';
-import { Perfil } from './telas/Perfil';
 // Telas de consulta carregadas sob demanda (ficam no precache do PWA, funcionam offline).
 const Exercicios = lazy(() =>
   import('./telas/Exercicios').then((m) => ({ default: m.Exercicios })),
@@ -19,6 +17,11 @@ const Exercicios = lazy(() =>
 const ExercicioDetalhe = lazy(() =>
   import('./telas/Exercicios').then((m) => ({ default: m.ExercicioDetalhe })),
 );
+const Historico = lazy(() => import('./telas/Historico').then((m) => ({ default: m.Historico })));
+const HistoricoDetalhe = lazy(() =>
+  import('./telas/Historico').then((m) => ({ default: m.HistoricoDetalhe })),
+);
+const Perfil = lazy(() => import('./telas/Perfil').then((m) => ({ default: m.Perfil })));
 const Guia = lazy(() => import('./telas/Guia').then((m) => ({ default: m.Guia })));
 const Conquistas = lazy(() =>
   import('./telas/Conquistas').then((m) => ({ default: m.Conquistas })),
@@ -59,9 +62,30 @@ function Rotas() {
         <Route path="/treino/:dia" element={<Previa />} />
         <Route path="/player" element={<Player />} />
         <Route path="/fim/:id" element={<Fim />} />
-        <Route path="/historico" element={<Historico />} />
-        <Route path="/historico/:id" element={<HistoricoDetalhe />} />
-        <Route path="/perfil" element={<Perfil />} />
+        <Route
+          path="/historico"
+          element={
+            <Suspense fallback={null}>
+              <Historico />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/historico/:id"
+          element={
+            <Suspense fallback={null}>
+              <HistoricoDetalhe />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/perfil"
+          element={
+            <Suspense fallback={null}>
+              <Perfil />
+            </Suspense>
+          }
+        />
         <Route
           path="/exercicios"
           element={

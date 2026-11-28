@@ -3,15 +3,18 @@ import { Link, useNavigate } from 'react-router-dom';
 import {
   aquecimentoAtivo,
   EQUIPAMENTOS,
+  divisaoEfetiva,
   equipamentoValido,
-  tipoDivisao,
+  mudarTreino,
+  novaVariacao,
   validarBackup,
   type Backup,
   type CategoriaCarga,
   type Equipamento,
   type Nivel,
 } from '../../core';
-import { modelos } from '../../data';
+import { nomeDivisao } from '../../data';
+import { EscolhaDivisao } from '../components/EscolhaDivisao';
 import { repo } from '../../storage';
 import { vibracao } from '../../platform';
 import { SecaoVoz } from '../components/SecaoVoz';
@@ -47,6 +50,8 @@ export function Perfil() {
   const [msg, setMsg] = useState('');
   const [pendente, setPendente] = useState<Backup | null>(null);
   const [apagar, setApagar] = useState(false);
+  const [variar, setVariar] = useState(false);
+  const [msgDivisao, setMsgDivisao] = useState('');
 
   async function exportar() {
     const n = await exportarBackup();
@@ -98,7 +103,7 @@ export function Perfil() {
               role="radio"
               aria-checked={config.nivel === n.id}
               className="chip"
-              onClick={() => salvarConfig({ nivel: n.id })}
+              onClick={() => salvarConfig(mudarTreino(config, { nivel: n.id }, Date.now()))}
             >
               {n.nome}
             </button>
@@ -119,7 +124,7 @@ export function Perfil() {
               aria-checked={config.metaSemanal === n}
               aria-label={`${n} dias`}
               className="chip num"
-              onClick={() => salvarConfig({ metaSemanal: n })}
+              onClick={() => salvarConfig(mudarTreino(config, { metaSemanal: n }, Date.now()))}
             >
               {n}
             </button>
@@ -131,11 +136,41 @@ export function Perfil() {
         <h2 className="h3" id="t-divisao">
           Sua divisão
         </h2>
-        <p>{modelos[config.nivel][tipoDivisao(config.metaSemanal)].nome}</p>
         <p className="muted pequeno">
-          Gerada a partir do nível, da meta semanal e do equipamento abaixo. Muda sozinha quando
-          você altera qualquer um deles.
+          Opções para {config.metaSemanal} dias por semana. Mudar de divisão não apaga o histórico:
+          a rotação recomeça no primeiro treino da nova divisão.
         </p>
+        <EscolhaDivisao
+          meta={config.metaSemanal}
+          nivel={config.nivel}
+          valor={divisaoEfetiva(config)}
+          rotuloId="t-divisao"
+          onEscolher={(t) => {
+            if (t === divisaoEfetiva(config)) return;
+            void salvarConfig(mudarTreino(config, { divisao: t }, Date.now()), {
+              depoisDeGravar: true,
+            });
+            setMsgDivisao(
+              `Divisão alterada: ${nomeDivisao(t, config.metaSemanal)}. A rotação recomeça no 1º treino.`,
+            );
+          }}
+        />
+        <p className="muted xs" role="status" aria-live="polite">
+          {msgDivisao}
+        </p>
+        <div className="pilha" style={{ gap: 'var(--sp-1)' }} data-variacao={config.variacao}>
+          <span style={{ fontWeight: 600 }}>
+            Variação dos exercícios:{' '}
+            {config.variacao === 0 ? 'original' : `${config.variacao + 1}ª`}
+          </span>
+          <span className="muted pequeno">
+            Os exercícios principais ficam; os acessórios trocam por outros do mesmo grupo e do
+            mesmo movimento. O app oferece uma nova variação a cada 6 semanas.
+          </span>
+          <button type="button" className="btn" onClick={() => setVariar(true)}>
+            Nova variação
+          </button>
+        </div>
       </section>
 
       <section className="card pilha" aria-labelledby="t-equip">
@@ -330,6 +365,34 @@ export function Perfil() {
           {msg}
         </p>
       )}
+
+      <Dialogo
+        aberto={variar}
+        titulo="Nova variação?"
+        onFechar={() => setVariar(false)}
+        acoes={
+          <>
+            <button
+              className="btn btn--principal"
+              onClick={() => {
+                setVariar(false);
+                void salvarConfig(novaVariacao(config, Date.now()), { depoisDeGravar: true });
+                setMsgDivisao('Nova variação aplicada: veja os treinos.');
+              }}
+            >
+              Trocar os acessórios
+            </button>
+            <button className="btn btn--fantasma" onClick={() => setVariar(false)}>
+              Manter como está
+            </button>
+          </>
+        }
+      >
+        <p>
+          Os exercícios principais continuam. Os acessórios trocam por outros do mesmo grupo e
+          movimento. O histórico e a sugestão de carga continuam por exercício.
+        </p>
+      </Dialogo>
 
       <Dialogo
         aberto={!!pendente}
