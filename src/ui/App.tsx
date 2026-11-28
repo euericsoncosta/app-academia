@@ -12,8 +12,18 @@ import { Player } from './telas/Player';
 import { Fim } from './telas/Fim';
 import { Historico, HistoricoDetalhe } from './telas/Historico';
 import { Perfil } from './telas/Perfil';
-import { Exercicios, ExercicioDetalhe } from './telas/Exercicios';
-import { Guia } from './telas/Guia';
+// Telas de consulta carregadas sob demanda (ficam no precache do PWA, funcionam offline).
+const Exercicios = lazy(() =>
+  import('./telas/Exercicios').then((m) => ({ default: m.Exercicios })),
+);
+const ExercicioDetalhe = lazy(() =>
+  import('./telas/Exercicios').then((m) => ({ default: m.ExercicioDetalhe })),
+);
+const Guia = lazy(() => import('./telas/Guia').then((m) => ({ default: m.Guia })));
+const Conquistas = lazy(() =>
+  import('./telas/Conquistas').then((m) => ({ default: m.Conquistas })),
+);
+import { Comemoracao } from './components/Comemoracao';
 
 const LabAnimacoes = lazy(() => import('./telas/LabAnimacoes'));
 
@@ -52,9 +62,38 @@ function Rotas() {
         <Route path="/historico" element={<Historico />} />
         <Route path="/historico/:id" element={<HistoricoDetalhe />} />
         <Route path="/perfil" element={<Perfil />} />
-        <Route path="/exercicios" element={<Exercicios />} />
-        <Route path="/exercicios/:id" element={<ExercicioDetalhe />} />
-        <Route path="/guia" element={<Guia />} />
+        <Route
+          path="/exercicios"
+          element={
+            <Suspense fallback={null}>
+              <Exercicios />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/exercicios/:id"
+          element={
+            <Suspense fallback={null}>
+              <ExercicioDetalhe />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/guia"
+          element={
+            <Suspense fallback={null}>
+              <Guia />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/conquistas"
+          element={
+            <Suspense fallback={null}>
+              <Conquistas />
+            </Suspense>
+          }
+        />
         <Route
           path="/lab/animacoes"
           element={
@@ -67,6 +106,7 @@ function Rotas() {
       </Routes>
       {mostrarNav && <NavInferior />}
       <AvisoAtualizacao />
+      <Comemoracao />
     </>
   );
 }

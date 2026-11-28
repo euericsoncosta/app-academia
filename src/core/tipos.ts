@@ -101,6 +101,36 @@ export interface Sessao {
   inicio: number;
   fim: number;
   duracaoSeg: number;
+  /** Meta semanal vigente quando o treino foi feito (v0.8.0+; antes, vale a meta atual). */
+  metaSemanal?: number;
+  /** Aquecimento do treino: feito até o fim, pulado, ou ausente (treino sem aquecimento). */
+  aquecimento?: 'completo' | 'pulado';
+  /** Decisões sobre sugestões de carga tomadas neste treino. */
+  decisoesCarga?: DecisaoCarga[];
+}
+
+export interface DecisaoCarga {
+  exercicioId: string;
+  tipo: 'subir' | 'manter' | 'reduzir';
+  aceita: boolean;
+}
+
+export type IdConquista =
+  | 'primeira-faisca'
+  | 'semana-perfeita'
+  | 'ritmo-de-forja'
+  | 'tecnica-primeiro'
+  | 'leitor-atento'
+  | 'carga-honesta'
+  | 'primeiro-degrau'
+  | 'explorador'
+  | 'volta-por-cima';
+
+export interface ConquistaObtida {
+  /** Quando a condição foi cumprida (para as retroativas, a data do treino que a cumpriu). */
+  em: number;
+  /** Calculada do histórico na primeira abertura da v0.8.0: marcada sem comemoração. */
+  retroativa: boolean;
 }
 
 export interface SerieRegistrada {
@@ -141,6 +171,20 @@ export interface Config {
   aquecimento: boolean | null;
   /** Incremento de carga sugerido por tipo de equipamento (kg). */
   incrementos: Incrementos;
+  /** Conquistas já obtidas (nunca são desfeitas). */
+  conquistas: Partial<Record<IdConquista, ConquistaObtida>>;
+  /** Inícios (segunda 00:00) das semanas perfeitas já reconhecidas (nunca são desfeitas). */
+  semanasPerfeitas: number[];
+  /** false até a 1ª avaliação (retroativa) das conquistas nesta config. */
+  conquistasIniciadas: boolean;
+  /** Aviso "Você já tinha X conquistas" ainda não visto (null = nada a mostrar). */
+  avisoRetroativo: number | null;
+  /** Conquistas obtidas e ainda não comemoradas (fila; cada uma comemora uma vez). */
+  comemorar: IdConquista[];
+  /** Quando "Sinais para parar" ficou 3 s visível no guia. */
+  guiaSinaisVistoEm: number | null;
+  /** Exercícios cujo detalhe foi aberto na biblioteca (ids únicos). */
+  exerciciosVistos: string[];
 }
 
 /** Categoria de carga de um exercício, para a progressão. */
@@ -167,4 +211,11 @@ export const CONFIG_PADRAO: Config = {
   equipamentos: { maquinas: true, polia: true, halteres: true, barra: true, barraFixa: true },
   aquecimento: null,
   incrementos: { maquina: 5, barra: 2.5, halteres: 2 },
+  conquistas: {},
+  semanasPerfeitas: [],
+  conquistasIniciadas: false,
+  avisoRetroativo: null,
+  comemorar: [],
+  guiaSinaisVistoEm: null,
+  exerciciosVistos: [],
 };

@@ -199,6 +199,17 @@ export function ExercicioDetalhe() {
       vivo = false;
     };
   }, [id]);
+  // "Explorador": conta cada exercício diferente aberto na biblioteca.
+  const { registrarAcao } = useApp();
+  const jaVisto = config.exerciciosVistos.includes(id);
+  useEffect(() => {
+    if (ex && !jaVisto)
+      void registrarAcao((c) =>
+        c.exerciciosVistos.includes(id) ? {} : { exerciciosVistos: [...c.exerciciosVistos, id] },
+      );
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- só ao abrir um exercício novo
+  }, [id, jaVisto, !!ex]);
+
   // Ao trocar de exercício pela lista de alternativas, volta ao topo.
   useEffect(() => {
     window.scrollTo(0, 0);

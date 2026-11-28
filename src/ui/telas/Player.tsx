@@ -8,8 +8,12 @@ import {
   alternativasParaUsuario,
   segundosCronometro,
   segundosRestantes,
+  contagemRegressiva,
+  falasDaTransicao,
+  sessaoDoPlayer,
   sugerirCarga,
   totalSeries,
+  vozAtiva,
   type EstadoPlayer,
   type EventoPlayer,
   type SerieRegistrada,
@@ -84,7 +88,6 @@ export function Player() {
   const [agora, setAgora] = useState(() => Date.now());
   const [anteriores, setAnteriores] = useState<Record<string, SerieRegistrada[]>>({});
   const [historicos, setHistoricos] = useState<Record<string, SessaoDoExercicio[]>>({});
-  const [decisoes, setDecisoes] = useState<Record<string, 'aceita' | 'ignorada'>>({});
   const [carga, setCarga] = useState('0');
   const [reps, setReps] = useState('10');
   const [sair, setSair] = useState(false);
@@ -94,6 +97,9 @@ export function Player() {
   const exIdxAnterior = useRef<number | null>(null);
   const [trocar, setTrocar] = useState(false);
   const preenchido = useRef('');
+  const cargaFalada = useRef<{ chave: string; carga: number } | null>(null);
+  const vozAnterior = useRef<EstadoPlayer | null>(null);
+  const restanteAnterior = useRef(0);
   const finalizando = useRef(false);
 
   const despachar = useCallback((ev: EventoPlayer) => {
@@ -165,9 +171,7 @@ export function Player() {
     if (antes === 'descanso' && estado.fase === 'exercicio' && ultimoEvento.current === 'TICK') {
       if (config.som) som.bipe(3);
       if (config.vibracao) vibracao.vibrar([200, 100, 200]);
-      const prox = exercicio(itemAtual(estado)?.exercicioId ?? '');
       setAviso('Descanso encerrado. Bora.');
-      if (config.voz) voz.falar(`Descanso encerrado. ${prox?.nome ?? ''}, série ${estado.serie}.`);
     }
 
     if (estado.fase !== 'fim') {
@@ -183,23 +187,15 @@ export function Player() {
         nav('/', { replace: true });
         return;
       }
-      const fim = estado.fim ?? Date.now();
       await repo.salvarSessao(
-        {
-          id: estado.sessaoId,
-          programaId: estado.programaId,
-          dia: estado.dia,
-          inicio: estado.inicio,
-          fim,
-          duracaoSeg: Math.round((fim - estado.inicio) / 1000),
-        },
+        sessaoDoPlayer({ ...estado, fim: estado.fim ?? Date.now() }, config.metaSemanal),
         estado.registradas,
       );
       await repo.limparSessaoAtiva();
       await recarregar();
       nav(`/fim/${estado.sessaoId}`, { replace: true });
     })();
-  }, [estado, config.som, config.vibracao, config.voz, nav, recarregar]);
+  }, [estado, config.som, config.vibracao, config.metaSemanal, nav, recarregar]);
 
   // Pré-preenche carga e reps quando muda o exercício ou a série.
   const item = estado ? itemAtual(estado) : undefined;
@@ -220,7 +216,9 @@ export function Player() {
     item && exItem && historicos[exItem.id]
       ? sugerirCarga(item, exItem, historicos[exItem.id]!, config.incrementos)
       : null;
-  const decisao = exId ? decisoes[exId] : undefined;
+  // As decisões ficam no estado do player (persistem ao retomar e vão para a sessão salva).
+  const decisaoReg = exId ? estado?.decisoes?.find((d) => d.exercicioId === exId) : undefined;
+  const decisao = decisaoReg ? (decisaoReg.aceita ? 'aceita' : 'ignorada') : undefined;
 
   useEffect(() => {
     if (!estado || !item || !anteriores[item.exercicioId]) return;
@@ -236,7 +234,40 @@ export function Player() {
     }
     setCarga(String(cargaInicial));
     setReps(String(p.reps));
+    cargaFalada.current = { chave, carga: cargaInicial };
   }, [estado, item, anteriores, sugestao, decisao]);
+
+  // Voz guiada: o core decide o que falar a cada transição; aqui só se espera a carga do
+  // exercício (pré-preenchimento) ficar pronta antes de anunciar a série.
+  const ativa = vozAtiva(config);
+  useEffect(() => {
+    if (!estado) return;
+    const antes = vozAnterior.current;
+    const it = estado.itens[estado.exIdx];
+    const esperandoCarga =
+      estado.fase === 'exercicio' && it && !it.aquecimento && !anteriores[it.exercicioId];
+    if (esperandoCarga) return;
+    vozAnterior.current = estado;
+    if (!ativa) return;
+    const chave = `${estado.sessaoId}:${estado.exIdx}:${estado.serie}:${it?.exercicioId}`;
+    const falas = falasDaTransicao(
+      antes,
+      estado,
+      (id) => exercicio(id)?.nome ?? passoAquecimento(id)?.nome,
+      () => (cargaFalada.current?.chave === chave ? cargaFalada.current.carga : null),
+    );
+    for (const f of falas) voz.falar(f);
+  }, [estado, anteriores, ativa]);
+
+  // Contagem "3, 2, 1" no fim do descanso.
+  const restanteVoz = estado ? segundosRestantes(estado, agora) : 0;
+  useEffect(() => {
+    const antes = restanteAnterior.current;
+    restanteAnterior.current = restanteVoz;
+    if (!ativa || fase !== 'descanso') return;
+    const n = contagemRegressiva(antes, restanteVoz);
+    if (n) voz.falar(n);
+  }, [restanteVoz, fase, ativa]);
 
   if (!estado || !item || estado.fase === 'fim') {
     return (
@@ -501,7 +532,14 @@ export function Player() {
                     type="button"
                     className="btn btn--compacto btn--principal cresce"
                     onClick={() => {
-                      setDecisoes((d) => ({ ...d, [item.exercicioId]: 'aceita' }));
+                      despachar({
+                        tipo: 'DECIDIR_SUGESTAO',
+                        decisao: {
+                          exercicioId: item.exercicioId,
+                          tipo: sugestao.tipo,
+                          aceita: true,
+                        },
+                      });
                       if (sugestao.tipo !== 'manter') setCarga(String(sugestao.cargaKg));
                       setAviso(`Sugestão aceita: ${kg(sugestao.cargaKg)}.`);
                     }}
@@ -513,7 +551,14 @@ export function Player() {
                       type="button"
                       className="btn btn--compacto cresce"
                       onClick={() => {
-                        setDecisoes((d) => ({ ...d, [item.exercicioId]: 'ignorada' }));
+                        despachar({
+                          tipo: 'DECIDIR_SUGESTAO',
+                          decisao: {
+                            exercicioId: item.exercicioId,
+                            tipo: sugestao.tipo,
+                            aceita: false,
+                          },
+                        });
                         setCarga(String(sugestao.cargaAnteriorKg));
                         setAviso(
                           `Sugestão ignorada: carga de volta para ${kg(sugestao.cargaAnteriorKg)}.`,

@@ -13,7 +13,9 @@ import {
 } from '../../core';
 import { modelos } from '../../data';
 import { repo } from '../../storage';
-import { vibracao, voz } from '../../platform';
+import { vibracao } from '../../platform';
+import { SecaoVoz } from '../components/SecaoVoz';
+import { CONQUISTAS } from '../../core';
 import { useApp } from '../contexto';
 import { Interruptor } from '../components/Interruptor';
 import { Dialogo } from '../components/Dialogo';
@@ -222,7 +224,7 @@ export function Perfil() {
 
       <section className="card pilha" aria-labelledby="t-alertas">
         <h2 className="h3" id="t-alertas">
-          Alertas do descanso
+          Alertas e voz
         </h2>
         <Interruptor
           rotulo="Som"
@@ -240,15 +242,7 @@ export function Perfil() {
           ligado={config.vibracao}
           onMudar={(v) => salvarConfig({ vibracao: v })}
         />
-        <Interruptor
-          rotulo="Voz"
-          descricao={voz.disponivel() ? 'Anuncia a próxima série' : 'Indisponível neste navegador'}
-          ligado={config.voz}
-          onMudar={(v) => {
-            void salvarConfig({ voz: v });
-            if (v) voz.falar('Voz ligada.');
-          }}
-        />
+        <SecaoVoz />
         <div className="pilha" style={{ gap: 'var(--sp-2)' }}>
           <span id="t-ajuste" style={{ fontWeight: 600 }}>
             Ajuste do descanso
@@ -268,6 +262,18 @@ export function Perfil() {
             ))}
           </div>
         </div>
+      </section>
+
+      <section className="card pilha" aria-labelledby="t-conquistas">
+        <h2 className="h3" id="t-conquistas">
+          Conquistas
+        </h2>
+        <p className="muted pequeno">
+          {Object.keys(config.conquistas).length} de {CONQUISTAS.length} obtidas.
+        </p>
+        <Link to="/conquistas" className="btn btn--largo">
+          Ver conquistas
+        </Link>
       </section>
 
       <section className="card pilha" aria-labelledby="t-seguranca">

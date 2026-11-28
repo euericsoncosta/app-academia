@@ -50,6 +50,26 @@ export function Inicio() {
         <h1>{dia.chamada}</h1>
       </header>
 
+      {config.avisoRetroativo !== null && (
+        <p className="aviso-discreto linha entre" role="status" data-aviso-retroativo>
+          <span>
+            Você já tinha {config.avisoRetroativo}{' '}
+            {config.avisoRetroativo === 1 ? 'conquista' : 'conquistas'}.{' '}
+            <Link to="/conquistas" onClick={() => void salvarConfig({ avisoRetroativo: null })}>
+              Ver
+            </Link>
+          </span>
+          <button
+            type="button"
+            className="btn btn--fantasma btn--compacto"
+            aria-label="Dispensar aviso de conquistas"
+            onClick={() => void salvarConfig({ avisoRetroativo: null })}
+          >
+            Ok
+          </button>
+        </p>
+      )}
+
       {sessaoAtiva && (
         <section className="card card--alerta pilha" aria-label="Treino em andamento">
           <p className="rotulo">Treino em andamento</p>
