@@ -29,8 +29,8 @@ jobs:
         run: npm run typecheck
       - name: ESLint
         run: npm run lint
-      - name: Vitest
-        run: npm test
+      - name: Vitest + trava de contagem mínima de testes (testes-minimos.json)
+        run: npm run test:contagem
       - name: Cores fora dos tokens
         run: npm run check:colors
 

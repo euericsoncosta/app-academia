@@ -37,6 +37,24 @@ export function programaDaSessao(programaId: string): Programa | undefined {
   return programaPorId(programaId, modelos);
 }
 
+/**
+ * Mínimo da faixa de repetições de um exercício: da divisão atual do usuário; se não estiver
+ * nela, do primeiro modelo que o usa; senão 1.
+ */
+export function minimoRepsDe(
+  exercicioId: string,
+  config: Pick<Config, 'nivel' | 'metaSemanal' | 'equipamentos'>,
+): number {
+  const doItem = (reps: ItemTreino['reps']) => (Array.isArray(reps) ? reps[0] : (reps ?? 1));
+  for (const d of programaAtual(config).dias)
+    for (const i of d.itens) if (i.exercicioId === exercicioId) return doItem(i.reps);
+  for (const nivel of Object.values(modelos))
+    for (const m of Object.values(nivel))
+      for (const d of m.dias)
+        for (const i of d.itens) if (i.exercicioId === exercicioId) return doItem(i.reps);
+  return 1;
+}
+
 /** Itens de aquecimento cronometrados, antes do primeiro exercício de força. */
 export function itensAquecimento(): ItemTreino[] {
   return aquecimento.map((a) => ({

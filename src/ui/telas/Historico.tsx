@@ -7,6 +7,7 @@ import { useApp } from '../contexto';
 import { Bigorna } from '../svg/Bigorna';
 import { IconeVoltar } from '../svg/Icones';
 import { dataCurta, duracaoHumana, kg, numero } from '../formato';
+import { Progresso } from './Progresso';
 
 const tituloDia = (s: Sessao) => {
   const d = programaDaSessao(s.programaId)?.dias[s.dia];
@@ -27,7 +28,9 @@ export function Historico() {
 
   return (
     <main className="tela">
-      <h1>Histórico</h1>
+      <h1>Histórico e progresso</h1>
+      {sessoes.length > 0 && <Progresso sessoes={sessoes} series={series} />}
+      {sessoes.length > 0 && <h2>Sessões</h2>}
       {sessoes.length === 0 ? (
         <section className="card pilha centro" style={{ padding: 'var(--sp-8) var(--sp-4)' }}>
           <Bigorna expressao="cansado" tamanho={120} />
@@ -49,7 +52,7 @@ export function Historico() {
                   style={{ gap: 'var(--sp-1)' }}
                 >
                   <span className="rotulo">{dataCurta(s.inicio)}</span>
-                  <h2 className="h3">{tituloDia(s)}</h2>
+                  <h3>{tituloDia(s)}</h3>
                   <span className="muted pequeno">
                     {duracaoHumana(s.duracaoSeg)} · {ss.length} séries · {kg(volumeTotalKg(ss))}
                   </span>

@@ -713,3 +713,108 @@ dialog::backdrop {
   border-color: var(--color-secondary);
   color: var(--color-secondary);
 }
+
+/* Sugestão de carga no player */
+.sugestao {
+  gap: var(--sp-2);
+}
+.sugestao--subir {
+  border-color: var(--color-primary);
+}
+.sugestao--reduzir {
+  border-color: var(--color-warning);
+}
+.selo-sugestao {
+  display: inline-block;
+  padding: 2px var(--sp-3);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+.sugestao--manter .selo-sugestao {
+  background: var(--color-surface-alt);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}
+.sugestao--reduzir .selo-sugestao {
+  background: var(--color-warning);
+}
+
+/* Gráficos (SVG próprio) */
+.grafico {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.grafico__grade {
+  stroke: var(--color-border);
+  stroke-width: 1;
+}
+.grafico__texto {
+  fill: var(--color-text-muted);
+  font-size: 10px;
+  font-family: var(--font-body);
+}
+.grafico__barra {
+  fill: var(--color-primary);
+}
+.grafico__linha {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.grafico__ponto {
+  fill: var(--color-bg);
+  stroke: var(--color-primary);
+  stroke-width: 2.5;
+}
+
+/* Calendário do mês */
+.calendario {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.calendario th {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+  font-weight: 600;
+  padding: var(--sp-1) 0;
+}
+.calendario td {
+  text-align: center;
+  padding: 2px 0;
+}
+.calendario__dia {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+}
+.calendario__dia--treino {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: 600;
+}
+.calendario__dia--hoje {
+  box-shadow: inset 0 0 0 1.5px var(--color-text);
+}
+.seletor {
+  width: 100%;
+  min-height: 44px;
+  background: var(--color-surface-alt);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 0 var(--sp-3);
+  font: inherit;
+}

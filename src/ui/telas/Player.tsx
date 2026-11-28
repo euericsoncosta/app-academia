@@ -8,10 +8,12 @@ import {
   alternativas,
   segundosCronometro,
   segundosRestantes,
+  sugerirCarga,
   totalSeries,
   type EstadoPlayer,
   type EventoPlayer,
   type SerieRegistrada,
+  type SessaoDoExercicio,
 } from '../../core';
 import { exercicio, exercicios, passoAquecimento, programaDaSessao } from '../../data';
 import { repo } from '../../storage';
@@ -81,6 +83,8 @@ export function Player() {
   const [estado, setEstado] = useState<EstadoPlayer | null>(null);
   const [agora, setAgora] = useState(() => Date.now());
   const [anteriores, setAnteriores] = useState<Record<string, SerieRegistrada[]>>({});
+  const [historicos, setHistoricos] = useState<Record<string, SessaoDoExercicio[]>>({});
+  const [decisoes, setDecisoes] = useState<Record<string, 'aceita' | 'ignorada'>>({});
   const [carga, setCarga] = useState('0');
   const [reps, setReps] = useState('10');
   const [sair, setSair] = useState(false);
@@ -202,8 +206,21 @@ export function Player() {
   const exId = item?.exercicioId;
   useEffect(() => {
     if (!exId || anteriores[exId]) return;
-    void repo.obterUltimasCargas(exId).then((s) => setAnteriores((m) => ({ ...m, [exId]: s })));
+    void Promise.all([repo.obterUltimasCargas(exId), repo.obterHistoricoExercicio(exId, 3)]).then(
+      ([s, h]) => {
+        setHistoricos((m) => ({ ...m, [exId]: h }));
+        setAnteriores((m) => ({ ...m, [exId]: s }));
+      },
+    );
   }, [exId, anteriores]);
+
+  // Sugestão de progressão (só com o histórico DESTE exercício).
+  const exItem = exId ? exercicio(exId) : undefined;
+  const sugestao =
+    item && exItem && historicos[exItem.id]
+      ? sugerirCarga(item, exItem, historicos[exItem.id]!, config.incrementos)
+      : null;
+  const decisao = exId ? decisoes[exId] : undefined;
 
   useEffect(() => {
     if (!estado || !item || !anteriores[item.exercicioId]) return;
@@ -211,9 +228,15 @@ export function Player() {
     if (preenchido.current === chave) return;
     preenchido.current = chave;
     const p = preenchimento(item, estado.serie, anteriores[item.exercicioId]!, estado.registradas);
-    setCarga(String(p.cargaKg));
+    let cargaInicial = p.cargaKg;
+    // Sugestão de subir/reduzir: aparece pré-preenchida (com o selo visível) até o usuário ignorar.
+    if (sugestao && sugestao.tipo !== 'manter' && decisao !== 'ignorada') {
+      const hoje = estado.registradas.filter((r) => r.exercicioId === item.exercicioId);
+      cargaInicial = hoje.length ? hoje[hoje.length - 1]!.cargaKg : sugestao.cargaKg;
+    }
+    setCarga(String(cargaInicial));
     setReps(String(p.reps));
-  }, [estado, item, anteriores]);
+  }, [estado, item, anteriores, sugestao, decisao]);
 
   if (!estado || !item || estado.fase === 'fim') {
     return (
@@ -408,7 +431,11 @@ export function Player() {
       ) : (
         <section className="pilha cresce" style={{ gap: 'var(--sp-4)' }}>
           {ex && temAnimacao(ex.id) && (
-            <FiguraExercicio exercicioId={ex.id} grupo={ex.grupo} largura={300} />
+            <FiguraExercicio
+              exercicioId={ex.id}
+              grupo={ex.grupo}
+              largura={sugestao && decisao === undefined ? 200 : 300}
+            />
           )}
           <div className="item-ex">
             {!(ex && temAnimacao(ex.id)) && (
@@ -450,6 +477,64 @@ export function Player() {
               </p>
             </div>
           </div>
+
+          {sugestao && (
+            <section
+              className={`card pilha sugestao sugestao--${sugestao.tipo}`}
+              aria-labelledby="t-sugestao"
+              data-sugestao={sugestao.tipo}
+            >
+              <div className="linha entre">
+                <span className="selo-sugestao" id="t-sugestao">
+                  {sugestao.tipo === 'subir'
+                    ? 'Subir carga'
+                    : sugestao.tipo === 'reduzir'
+                      ? 'Reduzir carga'
+                      : 'Manter'}
+                </span>
+                <span className="num">
+                  {sugestao.tipo === 'manter'
+                    ? kg(sugestao.cargaKg)
+                    : `${numero(sugestao.cargaAnteriorKg)} → ${kg(sugestao.cargaKg)}`}
+                </span>
+              </div>
+              <p className="muted pequeno">{sugestao.motivo}</p>
+              {decisao === undefined ? (
+                <div className="linha">
+                  <button
+                    type="button"
+                    className="btn btn--compacto btn--principal cresce"
+                    onClick={() => {
+                      setDecisoes((d) => ({ ...d, [item.exercicioId]: 'aceita' }));
+                      if (sugestao.tipo !== 'manter') setCarga(String(sugestao.cargaKg));
+                      setAviso(`Sugestão aceita: ${kg(sugestao.cargaKg)}.`);
+                    }}
+                  >
+                    {sugestao.tipo === 'manter' ? 'Ok' : 'Aceitar'}
+                  </button>
+                  {sugestao.tipo !== 'manter' && (
+                    <button
+                      type="button"
+                      className="btn btn--compacto cresce"
+                      onClick={() => {
+                        setDecisoes((d) => ({ ...d, [item.exercicioId]: 'ignorada' }));
+                        setCarga(String(sugestao.cargaAnteriorKg));
+                        setAviso(
+                          `Sugestão ignorada: carga de volta para ${kg(sugestao.cargaAnteriorKg)}.`,
+                        );
+                      }}
+                    >
+                      Ignorar ({numero(sugestao.cargaAnteriorKg)} kg)
+                    </button>
+                  )}
+                </div>
+              ) : (
+                <p className="pequeno" role="status">
+                  {decisao === 'aceita' ? 'Sugestão aceita.' : 'Sugestão ignorada: carga anterior.'}
+                </p>
+              )}
+            </section>
+          )}
 
           <div className="campos">
             <Stepper

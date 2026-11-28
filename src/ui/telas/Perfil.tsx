@@ -1,11 +1,13 @@
 import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
+  aquecimentoAtivo,
   EQUIPAMENTOS,
   equipamentoValido,
   tipoDivisao,
   validarBackup,
   type Backup,
+  type CategoriaCarga,
   type Equipamento,
   type Nivel,
 } from '../../core';
@@ -30,6 +32,11 @@ const NOME_EQUIP: Record<Equipamento, [string, string]> = {
   barra: ['Barra livre', 'Barra com anilhas e suporte'],
   barraFixa: ['Barra fixa', 'Para puxar o peso do corpo'],
 };
+const INCREMENTO_OPCOES: { cat: CategoriaCarga; rotulo: string; opcoes: number[] }[] = [
+  { cat: 'maquina', rotulo: 'Máquinas e polia', opcoes: [2.5, 5, 10] },
+  { cat: 'barra', rotulo: 'Barra livre (total)', opcoes: [2, 2.5, 5] },
+  { cat: 'halteres', rotulo: 'Halteres (por halter)', opcoes: [1, 2, 2.5] },
+];
 
 export function Perfil() {
   const { config, salvarConfig, recarregar, sessoes } = useApp();
@@ -161,10 +168,56 @@ export function Perfil() {
         </h2>
         <Interruptor
           rotulo="Incluir aquecimento"
-          descricao="Cerca de 6 minutos de cardio leve e mobilidade antes do primeiro exercício"
-          ligado={config.aquecimento}
+          descricao={
+            config.aquecimento === null
+              ? `Automático: ${aquecimentoAtivo(config) ? 'ligado' : 'desligado'} para o seu nível. Cerca de 6 minutos de cardio leve e mobilidade.`
+              : 'Cerca de 6 minutos de cardio leve e mobilidade antes do primeiro exercício'
+          }
+          ligado={aquecimentoAtivo(config)}
           onMudar={(v) => salvarConfig({ aquecimento: v })}
         />
+        {config.aquecimento !== null && (
+          <button
+            type="button"
+            className="btn btn--fantasma"
+            onClick={() => salvarConfig({ aquecimento: null })}
+          >
+            Usar o padrão do nível
+          </button>
+        )}
+      </section>
+
+      <section className="card pilha" aria-labelledby="t-incr">
+        <h2 className="h3" id="t-incr">
+          Aumento de carga sugerido
+        </h2>
+        <p className="muted pequeno">
+          Quando você completar todas as séries no topo da faixa em 2 treinos seguidos, o FORJA
+          sugere subir este tanto.
+        </p>
+        {INCREMENTO_OPCOES.map(({ cat, rotulo, opcoes }) => (
+          <div key={cat} className="pilha" style={{ gap: 'var(--sp-2)' }}>
+            <span id={`incr-${cat}`} style={{ fontWeight: 600 }}>
+              {rotulo}
+            </span>
+            <div className="chips" role="radiogroup" aria-labelledby={`incr-${cat}`}>
+              {opcoes.map((kgOp) => (
+                <button
+                  key={kgOp}
+                  type="button"
+                  role="radio"
+                  aria-checked={config.incrementos[cat] === kgOp}
+                  className="chip num"
+                  onClick={() =>
+                    salvarConfig({ incrementos: { ...config.incrementos, [cat]: kgOp } })
+                  }
+                >
+                  +{String(kgOp).replace('.', ',')} kg
+                </button>
+              ))}
+            </div>
+          </div>
+        ))}
       </section>
 
       <section className="card pilha" aria-labelledby="t-alertas">

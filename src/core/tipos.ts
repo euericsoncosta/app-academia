@@ -101,9 +101,21 @@ export interface Config {
   /** Lembrete de backup dispensado até este timestamp. */
   lembreteBackupAdiadoAte: number | null;
   equipamentos: EquipamentoDisponivel;
-  /** Incluir aquecimento antes do primeiro exercício de força. */
-  aquecimento: boolean;
+  /**
+   * Incluir aquecimento antes do primeiro exercício de força.
+   * null = automático pelo nível (ligado no Iniciante, desligado nos demais); boolean = escolha do usuário.
+   */
+  aquecimento: boolean | null;
+  /** Incremento de carga sugerido por tipo de equipamento (kg). */
+  incrementos: Incrementos;
 }
+
+/** Categoria de carga de um exercício, para a progressão. */
+export type CategoriaCarga = 'maquina' | 'barra' | 'halteres';
+
+export type Incrementos = Record<CategoriaCarga, number>;
+
+export const INCREMENTOS_PADRAO: Incrementos = { maquina: 5, barra: 2.5, halteres: 2 };
 
 export const VERSAO_SCHEMA = 1;
 
@@ -119,5 +131,6 @@ export const CONFIG_PADRAO: Config = {
   ultimoBackup: null,
   lembreteBackupAdiadoAte: null,
   equipamentos: { maquinas: true, polia: true, halteres: true, barra: true, barraFixa: true },
-  aquecimento: false,
+  aquecimento: null,
+  incrementos: { maquina: 5, barra: 2.5, halteres: 2 },
 };
