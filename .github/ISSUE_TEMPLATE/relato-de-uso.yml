@@ -1,0 +1,65 @@
+name: Relato de uso
+description: Algo que aconteceu usando o FORJA no treino (problema, incômodo ou sugestão).
+title: '[Uso] '
+labels: ['uso-real']
+body:
+  - type: dropdown
+    id: tela
+    attributes:
+      label: Tela onde aconteceu
+      options:
+        - Início
+        - Treinos
+        - Prévia do treino
+        - Aquecimento
+        - Player (durante a série)
+        - Descanso
+        - Fim do treino
+        - Histórico / Progresso
+        - Exercícios (biblioteca)
+        - Guia de segurança
+        - Conquistas
+        - Perfil
+        - Onboarding
+        - Outra
+    validations:
+      required: true
+  - type: textarea
+    id: fiz
+    attributes:
+      label: O que eu fiz
+      placeholder: 'Ex.: terminei a 2ª série do supino e toquei em Concluir série.'
+    validations:
+      required: true
+  - type: textarea
+    id: esperava
+    attributes:
+      label: O que eu esperava
+      placeholder: 'Ex.: começar o descanso de 1:30.'
+    validations:
+      required: true
+  - type: textarea
+    id: aconteceu
+    attributes:
+      label: O que aconteceu
+      placeholder: 'Ex.: o descanso não começou.'
+    validations:
+      required: true
+  - type: dropdown
+    id: gravidade
+    attributes:
+      label: Gravidade
+      options:
+        - Atrapalhou o treino
+        - Incomodou
+        - Sugestão
+    validations:
+      required: true
+  - type: input
+    id: versao
+    attributes:
+      label: Versão mostrada no Perfil
+      description: 'No fim da tela Perfil (ex.: v0.10.0 (4bd1e57)).'
+      placeholder: 'v0.10.0 (4bd1e57)'
+    validations:
+      required: true

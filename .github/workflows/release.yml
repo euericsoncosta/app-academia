@@ -1,0 +1,41 @@
+name: Release
+
+# Disparo manual (Actions → Release → Run workflow). Cria a tag no commit indicado e a Release com o
+# texto de docs/releases/<tag>.md, e garante o rótulo "uso-real" usado pelo template "Relato de uso".
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag (ex.: v0.10.0)'
+        required: true
+      alvo:
+        description: Commit da tag (SHA completo ou curto)
+        required: true
+      titulo:
+        description: Título da Release
+        required: true
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Rótulo uso-real
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh label create uso-real --color 0E8A16 --description "Relato de uso real na academia" --force
+      - name: Tag e Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          ALVO: ${{ inputs.alvo }}
+          TITULO: ${{ inputs.titulo }}
+        run: |
+          SHA=$(git rev-parse --verify "$ALVO^{commit}")
+          gh release create "$TAG" --target "$SHA" --title "$TITULO" --notes-file "docs/releases/$TAG.md"
