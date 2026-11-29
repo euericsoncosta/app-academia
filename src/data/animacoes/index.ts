@@ -13,6 +13,8 @@ import desenvolvimentoMaquina from './desenvolvimento-maquina.json';
 import elevacaoLateralHalteres from './elevacao-lateral-halteres.json';
 import elevacaoLateralMaquina from './elevacao-lateral-maquina.json';
 import elevacaoPelvica from './elevacao-pelvica.json';
+import facePullPolia from './face-pull-polia.json';
+import hiperextensao45 from './hiperextensao-45.json';
 import flexaoDeBracos from './flexao-de-bracos.json';
 import legPress45 from './leg-press-45.json';
 import mesaFlexora from './mesa-flexora.json';
@@ -53,6 +55,8 @@ export const animacoes: Record<string, AnimacaoExercicio> = Object.fromEntries(
       elevacaoLateralHalteres,
       elevacaoLateralMaquina,
       elevacaoPelvica,
+      facePullPolia,
+      hiperextensao45,
       flexaoDeBracos,
       legPress45,
       mesaFlexora,

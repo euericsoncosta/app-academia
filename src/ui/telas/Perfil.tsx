@@ -16,6 +16,7 @@ import {
 } from '../../core';
 import { nomeDivisao } from '../../data';
 import { EscolhaDivisao } from '../components/EscolhaDivisao';
+import { ResumoTreino } from '../components/ResumoTreino';
 import { repo } from '../../storage';
 import { vibracao } from '../../platform';
 import { SecaoVoz } from '../components/SecaoVoz';
@@ -53,6 +54,7 @@ export function Perfil() {
   const [apagar, setApagar] = useState(false);
   const [variar, setVariar] = useState(false);
   const [msgDivisao, setMsgDivisao] = useState('');
+  const [ultimaMudanca, setUltimaMudanca] = useState<'nivel' | 'equip' | null>(null);
 
   async function exportar() {
     const n = await exportarBackup();
@@ -104,12 +106,16 @@ export function Perfil() {
               role="radio"
               aria-checked={config.nivel === n.id}
               className="chip"
-              onClick={() => salvarConfig(mudarTreino(config, { nivel: n.id }, Date.now()))}
+              onClick={() => {
+                setUltimaMudanca('nivel');
+                void salvarConfig(mudarTreino(config, { nivel: n.id }, Date.now()));
+              }}
             >
               {n.nome}
             </button>
           ))}
         </div>
+        <ResumoTreino anunciar={ultimaMudanca === 'nivel'} />
       </section>
 
       <section className="card pilha" aria-labelledby="t-meta">
@@ -199,10 +205,12 @@ export function Perfil() {
                 setMsg('Deixe marcado pelo menos máquinas, halteres ou barra livre.');
                 return;
               }
+              setUltimaMudanca('equip');
               void salvarConfig({ equipamentos: novo });
             }}
           />
         ))}
+        <ResumoTreino anunciar={ultimaMudanca === 'equip'} />
       </section>
 
       <section className="card pilha" aria-labelledby="t-aquec">

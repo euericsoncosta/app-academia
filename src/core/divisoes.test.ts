@@ -2,7 +2,11 @@
 import { describe, expect, it } from 'vitest';
 import {
   ajustarVolume,
+  semelhancaProgramas,
+  DIFERENCA_MAXIMA_SERIES,
   DIVISOES_POR_META,
+  divisoesDaMeta,
+  parametrosAdicionado,
   divisaoEfetiva,
   divisaoRecomendada,
   ehPrincipal,
@@ -22,7 +26,14 @@ import { mudarTreino, normalizarConfig } from './config';
 import { avaliarConquistas } from './conquistas';
 import { somarDias } from './datas';
 import type { Nivel, Sessao, SerieRegistrada, TipoDivisao } from './tipos';
-import { exercicio, exercicios, modelos } from '../data';
+import {
+  exercicio,
+  exercicios,
+  explicacaoDivisao,
+  LIMITE_PARECIDO,
+  modelos,
+  resumoDoTreino,
+} from '../data';
 
 const NIVEIS: Nivel[] = ['iniciante', 'intermediario', 'avancado'];
 const COMBOS = Object.entries(DIVISOES_POR_META).flatMap(([m, tipos]) =>
@@ -41,7 +52,13 @@ describe('divisões à escolha por meta', () => {
       5: ['ulppl', 'abc'],
       6: ['ppl2', 'abc'],
     });
-    expect([2, 3, 4, 5, 6].map(divisaoRecomendada)).toEqual(['ab', 'ab', 'ul', 'ulppl', 'ppl2']);
+    expect([2, 3, 4, 5, 6].map((m) => divisaoRecomendada(m))).toEqual([
+      'ab',
+      'ab',
+      'ul',
+      'ulppl',
+      'ppl2',
+    ]);
   });
   it('divisão escolhida vale só se existir para a meta; senão a recomendada', () => {
     expect(divisaoEfetiva({ divisao: 'ulf', metaSemanal: 3 })).toBe('ulf');
@@ -364,9 +381,16 @@ describe('piso de volume (sentido inverso do ajuste)', () => {
     const posterior = r[0]!.itens.filter((i) => ex(i.exercicioId).grupo === 'posterior');
     expect(posterior[0]).toMatchObject({ exercicioId: 'mesa-flexora', series: 4 });
     expect(vol(r, 3).posterior).toBeGreaterThanOrEqual(6);
-    expect(posterior.length).toBe(2); // 4 séries não bastam (4/sem): entra um acessório
-    expect(ehPrincipal(ex(posterior[1]!.exercicioId))).toBe(false);
-    expect(posterior[1]!.exercicioId).toBe('cadeira-flexora'); // mesmo grupo, nível ≤ iniciante
+    expect(posterior.length).toBe(2); // 4 séries não bastam (4/sem): entra outro exercício
+    // v0.10.1: a cadeira flexora tem o MESMO padrão da mesa (flexão de joelho) e não entra; entra
+    // a hiperextensão 45° (dobradiça de quadril, nível iniciante), com os parâmetros dela.
+    expect(posterior[1]).toMatchObject({
+      exercicioId: 'hiperextensao-45',
+      adicionado: true,
+      reps: [10, 12],
+      descansoSeg: 90,
+    });
+    expect(posterior[1]!.series).toBeGreaterThanOrEqual(3);
   });
 
   it('o acessório entra num dia que já treina o grupo (não cria grupo em treino seguido)', () => {
@@ -413,5 +437,161 @@ describe('piso de volume (sentido inverso do ajuste)', () => {
     const c = p.dias[2]!.itens.map((i) => `${i.exercicioId}×${i.series}`);
     expect(c).toContain('mesa-flexora×4');
     expect(vol(p.dias, 3).posterior).toBeGreaterThanOrEqual(6);
+  });
+});
+
+describe('v0.10.1: exercícios adicionados, padrões e equilíbrio entre dias', () => {
+  const todas = () => {
+    const r: {
+      nivel: Nivel;
+      meta: number;
+      tipo: TipoDivisao;
+      equip: ReturnType<typeof todasCombinacoesDeEquipamento>[number];
+      p: ReturnType<typeof gerar>;
+    }[] = [];
+    for (const nivel of NIVEIS)
+      for (const { meta, tipo } of COMBOS)
+        for (const equip of todasCombinacoesDeEquipamento())
+          r.push({ nivel, meta, tipo, equip, p: gerar(nivel, meta, tipo, 0, equip) });
+    return r;
+  };
+  const faixaMin = (i: { reps?: number | [number, number] }) =>
+    Array.isArray(i.reps) ? i.reps[0] : (i.reps ?? 99);
+
+  it('nenhum exercício isolado com descanso acima de 90s nem faixa abaixo de 8 repetições', () => {
+    let isolados = 0;
+    for (const { nivel, meta, tipo, p } of todas())
+      for (const d of p.dias)
+        for (const i of d.itens) {
+          if (ehPrincipal(exercicio(i.exercicioId)!)) continue;
+          isolados++;
+          const ctx = `${nivel} m${meta} ${tipo} ${d.titulo} ${i.exercicioId}`;
+          expect(i.descansoSeg, ctx).toBeLessThanOrEqual(90);
+          expect(faixaMin(i), ctx).toBeGreaterThanOrEqual(8);
+        }
+    expect(isolados).toBeGreaterThan(1000);
+  });
+
+  it('exercício adicionado usa os parâmetros próprios do nível e tem pelo menos 3 séries', () => {
+    let adicionados = 0;
+    for (const { nivel, p } of todas())
+      for (const d of p.dias)
+        for (const i of d.itens) {
+          if (!i.adicionado) continue;
+          adicionados++;
+          const esperado = parametrosAdicionado(exercicio(i.exercicioId)!, nivel);
+          expect({ reps: i.reps, descansoSeg: i.descansoSeg }).toEqual(esperado);
+          expect(i.series).toBeGreaterThanOrEqual(3);
+        }
+    expect(adicionados).toBeGreaterThan(50);
+  });
+
+  it('o ajuste nunca adiciona exercício de um padrão de movimento que o dia já tem', () => {
+    for (const { nivel, meta, tipo, p } of todas())
+      for (const d of p.dias)
+        for (const i of d.itens.filter((x) => x.adicionado)) {
+          const padrao = exercicio(i.exercicioId)!.padrao;
+          const mesmos = d.itens.filter((x) => exercicio(x.exercicioId)!.padrao === padrao);
+          expect(mesmos.length, `${nivel} m${meta} ${tipo} ${d.titulo}: ${padrao}`).toBe(1);
+        }
+  });
+
+  it('o caso relatado: avançado ABC não repete elevação lateral nem herda 150s', () => {
+    const a = gerar('avancado', 3, 'abc').dias[0]!.itens;
+    const laterais = a.filter((i) => exercicio(i.exercicioId)!.padrao === 'elevacao-lateral');
+    expect(laterais.length).toBe(1);
+    for (const i of a.filter((x) => !ehPrincipal(exercicio(x.exercicioId)!)))
+      expect(i.descansoSeg).toBeLessThanOrEqual(90);
+  });
+
+  it(`equilíbrio: no máximo ${DIFERENCA_MAXIMA_SERIES} séries de diferença entre os dias da divisão`, () => {
+    expect(DIFERENCA_MAXIMA_SERIES).toBe(6);
+    for (const nivel of NIVEIS)
+      for (const { meta, tipo } of COMBOS) {
+        const s = gerar(nivel, meta, tipo).dias.map((d) =>
+          d.itens.reduce((a, i) => a + i.series, 0),
+        );
+        expect(
+          Math.max(...s) - Math.min(...s),
+          `${nivel} m${meta} ${tipo}: ${s.join(',')}`,
+        ).toBeLessThanOrEqual(DIFERENCA_MAXIMA_SERIES);
+      }
+  });
+
+  it('equilibrar não tira ninguém da faixa (piso e teto continuam valendo)', () => {
+    for (const nivel of NIVEIS)
+      for (const { meta, tipo } of COMBOS) {
+        const v = volumeSemanal(gerar(nivel, meta, tipo).dias, meta, grupoDe);
+        for (const g of GRUPOS) {
+          const [min, max] = faixaVolume(nivel, g, meta);
+          expect(v[g]).toBeGreaterThanOrEqual(min);
+          expect(v[g]).toBeLessThanOrEqual(max);
+        }
+      }
+  });
+});
+
+describe('v0.10.1: recomendada e "para quem serve" por nível', () => {
+  it('meta 3: iniciante no corpo inteiro A/B/A; intermediário e avançado em sup./inf./corpo inteiro', () => {
+    expect(divisaoRecomendada(3, 'iniciante')).toBe('ab');
+    expect(divisaoRecomendada(3, 'intermediario')).toBe('ulf');
+    expect(divisaoRecomendada(3, 'avancado')).toBe('ulf');
+    for (const n of NIVEIS) {
+      expect([...divisoesDaMeta(3, n)].sort()).toEqual(['ab', 'abc', 'ulf']); // mesmas opções
+      for (const m of [2, 4, 5, 6]) expect(divisaoRecomendada(m, n)).toBe(divisaoRecomendada(m));
+    }
+  });
+  it('quem já escolheu uma divisão continua nela ao mudar de nível', () => {
+    expect(divisaoEfetiva({ divisao: 'ab', metaSemanal: 3, nivel: 'avancado' })).toBe('ab');
+    expect(divisaoEfetiva({ divisao: null, metaSemanal: 3, nivel: 'avancado' })).toBe('ulf');
+    expect(
+      mudarTreino({ nivel: 'iniciante', metaSemanal: 3, divisao: 'ab' }, { nivel: 'avancado' }, 9)
+        .divisao,
+    ).toBe('ab');
+  });
+  it('o texto considera o nível: nada de "começando" para intermediário e avançado', () => {
+    expect(explicacaoDivisao('ab', 3, 'iniciante')).toMatch(/começando/);
+    for (const n of ['intermediario', 'avancado'] as const)
+      for (const { meta, tipo } of COMBOS)
+        expect(explicacaoDivisao(tipo, meta, n)).not.toMatch(/começando/i);
+  });
+});
+
+describe('v0.10.1: resumo do efeito de nível e equipamento (Perfil)', () => {
+  const cfg = (nivel: Nivel, equip = TODO_EQUIPAMENTO) => ({
+    nivel,
+    metaSemanal: 3,
+    equipamentos: equip,
+    divisao: 'abc' as TipoDivisao,
+    variacao: 0,
+  });
+  const so = (e: Partial<typeof TODO_EQUIPAMENTO>) => ({
+    maquinas: false,
+    polia: false,
+    halteres: false,
+    barra: false,
+    barraFixa: false,
+    ...e,
+  });
+  it('iniciante usa máquinas e polia; avançado inclui pesos livres', () => {
+    expect(resumoDoTreino(cfg('iniciante')).usa).toBe(
+      'Seu treino agora usa: máquinas e polia (sem pesos livres).',
+    );
+    expect(resumoDoTreino(cfg('avancado')).usa).toMatch(
+      /halteres.*barra livre.*\(pesos livres incluídos\)/,
+    );
+  });
+  it('com todo o equipamento, nenhum nível fica quase igual a outro', () => {
+    for (const n of NIVEIS) expect(resumoDoTreino(cfg(n)).parecido).toBeNull();
+  });
+  it('só com halteres, o avançado fica quase igual a outro nível e o Perfil avisa', () => {
+    const r = resumoDoTreino(cfg('avancado', so({ halteres: true })));
+    expect(r.parecido).toMatch(/quase iguais/);
+    expect(r.usa).toMatch(/halteres/);
+  });
+  it('semelhança: 1 para o mesmo programa; menor que o limite entre níveis com todo o equipamento', () => {
+    const a = gerar('intermediario', 3, 'abc');
+    expect(semelhancaProgramas(a, a)).toBe(1);
+    expect(semelhancaProgramas(a, gerar('avancado', 3, 'abc'))).toBeLessThan(LIMITE_PARECIDO);
   });
 });

@@ -1,4 +1,5 @@
 import type {
+  Equipamento,
   Config,
   DiaPrograma,
   Exercicio,
@@ -9,6 +10,8 @@ import type {
 } from '../core/tipos';
 import { faixaDoItem, type Faixa } from '../core/faixas';
 import {
+  equipamentoUsado,
+  semelhancaProgramas,
   divisaoEfetiva,
   frequenciaSemanal,
   gerarDivisao,
@@ -48,6 +51,7 @@ interface TextoDivisao {
   nomePorMeta?: Record<string, string>;
   paraQuem: string;
   paraQuemPorMeta?: Record<string, string>;
+  paraQuemPorNivel?: Partial<Record<Nivel, string>>;
 }
 const catalogo = catalogoJson as unknown as {
   textos: Record<TipoDivisao, TextoDivisao>;
@@ -114,10 +118,13 @@ export function nomeDivisao(tipo: TipoDivisao, meta: number): string {
 /** Uma linha: para quem serve + quantas vezes por semana cada grupo principal é treinado. */
 export function explicacaoDivisao(tipo: TipoDivisao, meta: number, nivel: Nivel): string {
   const t = catalogo.textos[tipo];
-  const [min, max] = frequenciaSemanal(modelos[nivel][tipo].dias, meta, grupoDe);
+  // Frequência da divisão GERADA (depois do ajuste de volume), com todo o equipamento.
+  const dias = gerarDivisao(nivel, meta, modelos, exercicios, undefined, { tipo }).dias;
+  const [min, max] = frequenciaSemanal(dias, meta, grupoDe);
   const fmt = (x: number) => String(Math.round(x * 10) / 10).replace('.', ',');
   const freq = Math.abs(max - min) < 0.05 ? `${fmt(min)}×` : `${fmt(min)} a ${fmt(max)}×`;
-  return `${t.paraQuemPorMeta?.[String(meta)] ?? t.paraQuem} Grupos principais: ${freq} por semana.`;
+  const paraQuem = t.paraQuemPorMeta?.[String(meta)] ?? t.paraQuemPorNivel?.[nivel] ?? t.paraQuem;
+  return `${paraQuem} Grupos principais: ${freq} por semana.`;
 }
 export interface PassoAquecimento {
   id: string;
@@ -141,7 +148,11 @@ export function programaAtual(
     Partial<Pick<Config, 'divisao' | 'variacao'>>,
 ): Programa {
   return gerarDivisao(config.nivel, config.metaSemanal, modelos, exercicios, config.equipamentos, {
-    tipo: divisaoEfetiva({ divisao: config.divisao ?? null, metaSemanal: config.metaSemanal }),
+    tipo: divisaoEfetiva({
+      divisao: config.divisao ?? null,
+      metaSemanal: config.metaSemanal,
+      nivel: config.nivel,
+    }),
     variacao: config.variacao ?? 0,
   });
 }
@@ -224,4 +235,42 @@ export function faixasPorNivel(exercicioId: string, tipoPreferido: TipoDivisao):
     const [a, b] = melhor[0].split('-').map(Number) as [number, number];
     return { nivel, faixa: [a, b] as Faixa, origem: 'grupo' as const };
   });
+}
+
+const NOME_EQUIP: Record<Equipamento, string> = {
+  maquinas: 'máquinas',
+  polia: 'polia',
+  halteres: 'halteres',
+  barra: 'barra livre',
+  barraFixa: 'barra fixa',
+};
+const lista = (xs: string[]) =>
+  xs.length <= 1 ? (xs[0] ?? '') : `${xs.slice(0, -1).join(', ')} e ${xs[xs.length - 1]}`;
+
+/** A partir deste índice de exercícios em comum, dois níveis são "quase iguais". */
+export const LIMITE_PARECIDO = 0.8;
+
+/**
+ * Resumo do efeito de nível e equipamento no treino gerado (Perfil): o que ele usa e, se por
+ * falta de equipamento o nível ficar quase igual a outro, um aviso.
+ */
+export function resumoDoTreino(
+  config: Pick<Config, 'nivel' | 'metaSemanal' | 'equipamentos' | 'divisao' | 'variacao'>,
+): { usa: string; parecido: string | null } {
+  const programa = programaAtual(config);
+  const { categorias, corporal } = equipamentoUsado(programa, exercicios, config.equipamentos);
+  const itens = categorias.map((c) => NOME_EQUIP[c]);
+  if (corporal) itens.push('peso corporal');
+  const livres = categorias.includes('halteres') || categorias.includes('barra');
+  const usa = `Seu treino agora usa: ${lista(itens)} (${livres ? 'pesos livres incluídos' : 'sem pesos livres'}).`;
+  let parecido: string | null = null;
+  for (const outro of NIVEIS) {
+    if (outro === config.nivel) continue;
+    const s = semelhancaProgramas(programa, programaAtual({ ...config, nivel: outro }));
+    if (s >= LIMITE_PARECIDO) {
+      parecido = `Com o equipamento marcado, os exercícios do ${NOME_NIVEL[config.nivel]} ficam quase iguais aos do ${NOME_NIVEL[outro]} (${Math.round(s * 100)}% em comum). Mudam séries, repetições e descanso. Marque mais equipamento para ver a diferença.`;
+      break;
+    }
+  }
+  return { usa, parecido };
 }

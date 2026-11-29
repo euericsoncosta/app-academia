@@ -39,6 +39,7 @@ export type PadraoMovimento =
   | 'dobradica-quadril'
   | 'crucifixo'
   | 'elevacao-lateral'
+  | 'abducao-horizontal'
   | 'flexao-cotovelo'
   | 'extensao-cotovelo'
   | 'extensao-joelho'
@@ -103,6 +104,8 @@ export interface ItemTreino {
   descansoSeg: number;
   /** Item de aquecimento: cronometrado, fora das séries e do volume. */
   aquecimento?: boolean;
+  /** Acrescentado pelo ajuste de volume (piso), com parâmetros próprios para o nível. */
+  adicionado?: boolean;
 }
 
 export interface DiaPrograma {
