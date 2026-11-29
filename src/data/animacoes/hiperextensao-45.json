@@ -1,0 +1,75 @@
+{
+  "id": "hiperextensao-45",
+  "descricao": "Hiperextensão no banco 45°: de bruços com o quadril apoiado na almofada e os tornozelos presos, desce o tronco dobrando no quadril e sobe até alinhar o tronco com as pernas, sem arquear a lombar.",
+  "musculos": ["posterior", "gluteos"],
+  "equipamento": [
+    {
+      "peca": "estofado",
+      "pontos": [
+        [128.73, 85.41],
+        [107.51, 106.63]
+      ],
+      "params": { "l": 9 }
+    },
+    {
+      "peca": "estofado",
+      "pontos": [
+        [49.53, 139.15],
+        [45.29, 143.4]
+      ],
+      "params": { "l": 7 },
+      "frente": true
+    },
+    {
+      "peca": "estrutura",
+      "pontos": [
+        [107.51, 106.63],
+        [70, 164]
+      ],
+      "params": { "l": 4 }
+    },
+    {
+      "peca": "estrutura",
+      "pontos": [
+        [61.19, 154.81],
+        [61.19, 164]
+      ],
+      "params": { "l": 4 }
+    },
+    {
+      "peca": "estrutura",
+      "pontos": [
+        [40, 164],
+        [150, 164]
+      ],
+      "params": { "l": 4 }
+    }
+  ],
+  "poses": [
+    {
+      "raiz": [116, 84],
+      "tronco": 62,
+      "cabeca": 0,
+      "bracoProx": { "ombro": 150, "cotovelo": -140, "punho": 0 },
+      "bracoDist": { "ombro": 150, "cotovelo": -140, "punho": 0 },
+      "pernaProx": { "quadril": 73, "joelho": 4, "tornozelo": -94 },
+      "pernaDist": { "quadril": 73, "joelho": 4, "tornozelo": -94 }
+    },
+    {
+      "raiz": [116, 84],
+      "tronco": -45,
+      "cabeca": 0,
+      "bracoProx": { "ombro": 150, "cotovelo": -140, "punho": 0 },
+      "bracoDist": { "ombro": 150, "cotovelo": -140, "punho": 0 },
+      "pernaProx": { "quadril": 180, "joelho": 4, "tornozelo": -94 },
+      "pernaDist": { "quadril": 180, "joelho": 4, "tornozelo": -94 }
+    }
+  ],
+  "trilhos": [],
+  "troncoInclina": {
+    "maxGraus": 110,
+    "justificativa": "Na hiperextensão o movimento é a extensão do quadril: o tronco gira inteiro sobre o quadril, de dobrado até alinhado com as pernas, com a coluna neutra (sem arquear no fim)."
+  },
+  "setaLado": -1,
+  "tempos": { "concentrica": 1.2, "pausaFim": 0.3, "excentrica": 2, "pausaInicio": 0.5 }
+}

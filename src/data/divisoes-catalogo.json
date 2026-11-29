@@ -5,7 +5,12 @@
       "nomePorMeta": {
         "3": "Corpo inteiro A/B/A (alternando)"
       },
-      "paraQuem": "Para quem está começando ou tem pouco tempo: todo treino trabalha o corpo todo. Deixe 1 dia livre entre as sessões."
+      "paraQuem": "Para quem está começando ou tem pouco tempo: todo treino trabalha o corpo todo. Deixe 1 dia livre entre as sessões.",
+      "paraQuemPorNivel": {
+        "iniciante": "Para quem está começando: todo treino trabalha o corpo todo, com tempo para aprender os movimentos. Deixe 1 dia livre entre as sessões.",
+        "intermediario": "Para semanas com pouco tempo: o corpo todo em cada treino, com sessões mais longas. Deixe 1 dia livre entre as sessões.",
+        "avancado": "Para semanas com pouco tempo: o corpo todo em cada treino, em sessões longas. Deixe 1 dia livre entre elas."
+      }
     },
     "abc": {
       "nome": "ABC: empurrar, puxar e pernas",
@@ -16,11 +21,21 @@
       "paraQuem": "Para quem prefere treinos focados: cada dia trabalha um conjunto de músculos.",
       "paraQuemPorMeta": {
         "6": "Os mesmos três treinos focados, duas vezes na semana."
+      },
+      "paraQuemPorNivel": {
+        "iniciante": "Para quem prefere treinos focados: cada dia trabalha um conjunto de músculos.",
+        "intermediario": "Para quem prefere treinos focados, com bastante volume para cada grupo no seu dia.",
+        "avancado": "Para quem prefere treinos focados, com bastante volume para cada grupo no seu dia."
       }
     },
     "ulf": {
       "nome": "Superior, inferior e corpo inteiro",
-      "paraQuem": "Para quem quer treinar os grupos principais 2× por semana em 3 dias. Deixe 1 dia livre antes do corpo inteiro."
+      "paraQuem": "Para quem quer treinar os grupos principais 2× por semana em 3 dias. Deixe 1 dia livre antes do corpo inteiro.",
+      "paraQuemPorNivel": {
+        "iniciante": "Para quem já se adaptou aos treinos e quer separar parte de cima e de baixo. Deixe 1 dia livre antes do corpo inteiro.",
+        "intermediario": "Para treinar os grupos principais 2× por semana em 3 dias, com sessões focadas. Deixe 1 dia livre antes do corpo inteiro.",
+        "avancado": "Para treinar os grupos principais 2× por semana em 3 dias, com sessões focadas. Deixe 1 dia livre antes do corpo inteiro."
+      }
     },
     "ul": {
       "nome": "Superior/inferior ×2",

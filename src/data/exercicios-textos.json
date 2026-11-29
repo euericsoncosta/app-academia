@@ -513,5 +513,35 @@
       "Subir com impulso, sem controle.",
       "Prender a respiração durante a série."
     ]
+  },
+  "face-pull-polia": {
+    "instrucoes": [
+      "Polia na altura do rosto, corda nas duas mãos, um passo para trás.",
+      "Em pé, abdômen firme e cotovelos na altura dos ombros.",
+      "Puxe a corda em direção ao rosto abrindo os cotovelos, soltando o ar.",
+      "Volte devagar até esticar os braços, sem perder a postura."
+    ],
+    "dica": "Pense em afastar as mãos uma da outra no fim do movimento, aproximando as escápulas.",
+    "respiracao": "Solte o ar ao puxar; puxe o ar ao estender os braços.",
+    "erros": [
+      "Usar carga alta e puxar com o corpo, jogando o tronco para trás.",
+      "Deixar os cotovelos caírem abaixo da linha dos ombros.",
+      "Encolher os ombros em direção às orelhas."
+    ]
+  },
+  "hiperextensao-45": {
+    "instrucoes": [
+      "Ajuste a almofada logo abaixo do quadril e prenda os tornozelos no rolo.",
+      "Cruze os braços sobre o peito, com o corpo em linha reta.",
+      "Desça o tronco dobrando no quadril, com a coluna neutra.",
+      "Suba até alinhar o tronco com as pernas, sem passar dessa linha."
+    ],
+    "dica": "O movimento vem do quadril: contraia glúteos e posteriores para subir.",
+    "respiracao": "Puxe o ar ao descer; solte o ar ao subir.",
+    "erros": [
+      "Arquear a lombar passando da linha do corpo no fim da subida.",
+      "Almofada alta demais, travando o movimento do quadril.",
+      "Subir com tranco, jogando o tronco para cima."
+    ]
   }
 }

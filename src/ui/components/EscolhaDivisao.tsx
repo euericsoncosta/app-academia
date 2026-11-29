@@ -11,7 +11,7 @@ interface Props {
 
 /** Divisões da meta, a recomendada primeiro (com selo), cada uma com uma linha de explicação. */
 export function EscolhaDivisao({ meta, nivel, valor, rotuloId, onEscolher }: Props) {
-  const opcoes = divisoesDaMeta(meta);
+  const opcoes = divisoesDaMeta(meta, nivel);
   return (
     <div
       role="radiogroup"

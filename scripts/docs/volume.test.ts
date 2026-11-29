@@ -7,6 +7,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import {
   DIVISOES_POR_META,
+  divisoesDaMeta,
   FAIXAS_VOLUME,
   PISO_META_2,
   GRUPOS,
@@ -72,8 +73,8 @@ function gerarDoc(): string {
   for (const [n, nome] of NIVEIS) {
     l.push(`## ${nome}`, '', `| Meta | Divisão | ${GRUPOS.map((g) => CURTO[g]).join(' | ')} |`);
     l.push(`| --- | --- | ${GRUPOS.map(() => '---:').join(' | ')} |`);
-    for (const [meta, tipos] of Object.entries(DIVISOES_POR_META))
-      for (const [k, tipo] of tipos.entries()) {
+    for (const meta of Object.keys(DIVISOES_POR_META))
+      for (const [k, tipo] of divisoesDaMeta(Number(meta), n).entries()) {
         const p = gerarDivisao(n, Number(meta), modelos, exercicios, TODO_EQUIPAMENTO, { tipo });
         const v = volumeSemanal(p.dias, Number(meta), (id) => exercicio(id)?.grupo);
         const nomeD = nomeDivisao(tipo, Number(meta)) + (k === 0 ? ' (recomendada)' : '');

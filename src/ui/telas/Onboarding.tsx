@@ -46,7 +46,7 @@ export function Onboarding() {
   const [ciente, setCienteLocal] = useState(rascunho.ciente);
   const [escolhida, setEscolhidaLocal] = useState<TipoDivisao | undefined>(rascunho.divisao);
   // Padrão já marcado: a recomendada da meta (ou a escolhida, se existir para a meta).
-  const divisao = divisaoEfetiva({ divisao: escolhida ?? null, metaSemanal: meta });
+  const divisao = divisaoEfetiva({ divisao: escolhida ?? null, metaSemanal: meta, nivel });
   const setDivisao = (v: TipoDivisao) => {
     guardar({ divisao: v });
     setEscolhidaLocal(v);

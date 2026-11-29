@@ -324,6 +324,18 @@
     "auxiliares": ["trapezio"]
   },
   {
+    "id": "face-pull-polia",
+    "nome": "Face pull na polia",
+    "grupo": "ombros",
+    "nivel": "iniciante",
+    "equipamento": "Polia alta com corda",
+    "requer": ["polia"],
+    "padrao": "abducao-horizontal",
+    "musculos": ["deltoide"],
+    "auxiliares": ["trapezio"],
+    "ilustracao": "ombros"
+  },
+  {
     "id": "rosca-halteres",
     "nome": "Rosca com halteres",
     "grupo": "biceps",
@@ -382,6 +394,18 @@
     "ilustracao": "posterior",
     "musculos": ["posterior", "gluteos"],
     "auxiliares": ["lombar"]
+  },
+  {
+    "id": "hiperextensao-45",
+    "nome": "Hiperextensão no banco 45°",
+    "grupo": "posterior",
+    "nivel": "iniciante",
+    "equipamento": "Banco de hiperextensão 45°",
+    "requer": ["maquinas"],
+    "padrao": "dobradica-quadril",
+    "musculos": ["posterior", "gluteos"],
+    "auxiliares": ["lombar"],
+    "ilustracao": "posterior"
   },
   {
     "id": "elevacao-pelvica",

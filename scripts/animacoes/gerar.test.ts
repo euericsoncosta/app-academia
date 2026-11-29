@@ -1696,6 +1696,116 @@ it('gera 17 animações', () => {
       }),
     );
   }
+  // ======================= BLOCO 2g: padrões novos =======================
+  {
+    // Face pull na polia (em pé, polia alta à frente): ombro posterior, cotovelos altos.
+    const A: Vec = [84, 158];
+    const knee = somar(A, direcao(92), -L.canela);
+    const H = somar(knee, direcao(86), -L.coxa);
+    const T = -92;
+    const perna: Perna = { quadril: r1(86 - T), joelho: 6, tornozelo: -92 };
+    const ombro = somar(H, direcao(T), L.tronco);
+    const polia: Vec = [204, 30];
+    const cotoveloAlto: Braco = { ombro: r1(0 - T), cotovelo: -60, punho: 0, proj: [0.3, 0.7, 1] };
+    const pose = (b: Braco): Pose => ({
+      raiz: rv(H),
+      tronco: T,
+      cabeca: 0,
+      bracoProx: b,
+      bracoDist: { ...b },
+      pernaProx: perna,
+      pernaDist: { ...perna },
+    });
+    void ombro;
+    out.push(
+      anim({
+        id: 'face-pull-polia',
+        enquadramento: EM_PE,
+        descricao:
+          'Face pull na polia: em pé, de frente para a polia alta, puxa a corda em direção ao rosto com os cotovelos altos e abertos, aproximando as escápulas, e estende os braços devagar.',
+        musculos: ['deltoide'],
+        equipamento: [
+          P.estrutura([
+            [214, PISO],
+            [214, 20],
+            [200, 20],
+          ]),
+          P.disco(polia, 4, 1),
+          P.estrutura([
+            [196, PISO],
+            [232, PISO],
+          ]),
+          P.cabo(polia, 'maoProx', { ao: 4 }),
+          P.pegada(2, 'maoProx', { ao: 4 }),
+        ],
+        // Início: braços estendidos à frente, na altura dos ombros. Fim: braço na horizontal e
+        // aberto para o lado (projeção curta), antebraço vertical até a altura do rosto.
+        poses: [pose({ ombro: r1(-4 - T), cotovelo: -6, punho: 0 }), pose(cotoveloAlto)],
+        trilhos: [],
+        setaLado: -1,
+      }),
+    );
+  }
+  {
+    // Hiperextensão no banco 45° (deitado de bruços, pernas presas): extensão de quadril até
+    // alinhar o tronco às pernas, sem passar da linha.
+    const H: Vec = [116, 84];
+    const COXA = 135; // pernas descem para a esquerda, a 45°
+    const perna = (T: number): Perna => ({ quadril: r1(COXA - T), joelho: 4, tornozelo: -94 });
+    const braco: Braco = { ombro: 150, cotovelo: -140, punho: 0 }; // braços cruzados no peito
+    const p = (T: number): Pose => ({
+      raiz: H,
+      tronco: T,
+      cabeca: 0,
+      bracoProx: braco,
+      bracoDist: { ...braco },
+      pernaProx: perna(T),
+      pernaDist: { ...perna(T) },
+    });
+    const frente = direcao(COXA - 90); // lado da frente das coxas (para o banco)
+    const quadrilPad = somar(H, frente, 10);
+    const knee = somar(H, direcao(COXA), L.coxa);
+    const tornozelo = somar(knee, direcao(COXA), L.canela);
+    out.push(
+      anim({
+        id: 'hiperextensao-45',
+        descricao:
+          'Hiperextensão no banco 45°: de bruços com o quadril apoiado na almofada e os tornozelos presos, desce o tronco dobrando no quadril e sobe até alinhar o tronco com as pernas, sem arquear a lombar.',
+        musculos: ['posterior', 'gluteos'],
+        equipamento: [
+          P.estofado(
+            [somar(quadrilPad, direcao(COXA), -8), somar(quadrilPad, direcao(COXA), 22)],
+            9,
+          ),
+          P.estofado(
+            [
+              somar(tornozelo, direcao(COXA + 90), 8),
+              somar(somar(tornozelo, direcao(COXA + 90), 8), direcao(COXA), 6),
+            ],
+            7,
+            true,
+          ),
+          P.estrutura([somar(quadrilPad, direcao(COXA), 22), [70, PISO]]),
+          P.estrutura([
+            [tornozelo[0] + 6, tornozelo[1] + 10],
+            [tornozelo[0] + 6, PISO],
+          ]),
+          P.estrutura([
+            [40, PISO],
+            [150, PISO],
+          ]),
+        ],
+        poses: [p(62), p(-45)],
+        trilhos: [],
+        troncoInclina: {
+          maxGraus: 110,
+          justificativa:
+            'Na hiperextensão o movimento é a extensão do quadril: o tronco gira inteiro sobre o quadril, de dobrado até alinhado com as pernas, com a coluna neutra (sem arquear no fim).',
+        },
+        setaLado: -1,
+      }),
+    );
+  }
   const dir = fileURLToPath(new URL('../../src/data/animacoes/', import.meta.url));
   for (const a of out) writeFileSync(`${dir}${a.id}.json`, JSON.stringify(a));
   console.log('gerados', out.length);

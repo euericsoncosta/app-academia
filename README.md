@@ -116,12 +116,16 @@ Tokens em `src/theme/tokens.ts`. Fontes Barlow Condensed e Inter empacotadas via
 
 - **Divisões à escolha** (`src/core/divisao.ts`; textos em `src/data/divisoes-catalogo.json`):
   - Meta 2: corpo inteiro A/B.
-  - Meta 3: corpo inteiro A/B/A (recomendada), ABC (empurrar/puxar/pernas), superior/inferior/corpo inteiro.
+  - Meta 3: corpo inteiro A/B/A (recomendada para iniciante), ABC (empurrar/puxar/pernas),
+    superior/inferior/corpo inteiro (recomendada para intermediário e avançado, `RECOMENDADA_POR_NIVEL`).
   - Meta 4: superior/inferior ×2 (recomendada), ABCD.
   - Meta 5: superior/inferior + empurrar/puxar/pernas (recomendada), ABC em rotação.
   - Meta 6: empurrar/puxar/pernas ×2 (recomendada), ABC ×2.
-  - Escolha no onboarding (a recomendada já marcada) e no Perfil. Cada opção mostra para quem serve e
-    quantas vezes por semana os grupos principais são treinados.
+  - Escolha no onboarding (a recomendada já marcada) e no Perfil. Cada opção mostra para quem serve (texto
+    por nível) e quantas vezes por semana os grupos principais são treinados.
+  - No Perfil, uma linha mostra o equipamento que o treino usa ("pesos livres incluídos" ou não). Se, por
+    falta de equipamento, o nível ficar quase igual a outro (80% dos exercícios em comum), aparece um
+    aviso (`resumoDoTreino`).
   - Mudar de divisão não apaga o histórico. A rotação recomeça no 1º treino (`divisaoDesde`).
   - Quem já usava o app continua na divisão que usava até escolher outra.
 - **Divisões novas** = treinos já existentes do nível recombinados (`compostas` no catálogo): mesmos
@@ -132,8 +136,16 @@ Tokens em `src/theme/tokens.ts`. Fontes Barlow Condensed e Inter empacotadas via
   - nos demais grupos, piso 0 e teto de 6, 9 e 12;
   - acima do teto, as séries caem (até 2), depois saem acessórios. Mais dias por semana significa sessões
     mais curtas, não mais volume;
-  - abaixo do piso, as séries sobem (até 4 por exercício), depois entra um acessório do grupo num dia que
-    já treina esse grupo, sem passar do teto e só com o equipamento marcado;
+  - abaixo do piso, as séries sobem (até 4 por exercício; 5 no avançado). Se não bastar, entra um
+    exercício do grupo:
+    - num dia que já treina esse grupo, ou num dia de corpo inteiro;
+    - de um padrão de movimento que o dia ainda não tem;
+    - com os **parâmetros dele para o nível** (`parametrosAdicionado`: isolado 12–15/60s no iniciante,
+      10–15/60s no intermediário e 10–15/75s no avançado) e pelo menos 3 séries;
+    - sem passar do teto e só com o equipamento marcado. Uma troca por equipamento que muda o papel
+      (multiarticular ↔ isolado) também usa esses parâmetros;
+  - **equilíbrio entre dias** (`equilibrarDias`): no máximo 6 séries de diferença entre o dia mais pesado
+    e o mais leve. Primeiro sobe o dia leve, depois tira do pesado, sempre dentro de piso e teto;
   - **aviso de meta alta** (`avisoMetaAlta`): iniciante com 5 ou 6 dias vê, no onboarding e no Perfil,
     a sugestão de começar com 3 a 4 dias. Não bloqueia a escolha;
   - tabela completa gerada em [`docs/volume-semanal.md`](docs/volume-semanal.md) (`npm run docs:volume`).
@@ -243,7 +255,7 @@ Se um teste precisar sair, explique no PR.
 
 ## Animações dos exercícios (rig 2D)
 
-Todos os exercícios do catálogo (35) são animados por um rig 2D em SVG. Cada exercício é um JSON em
+Todos os exercícios do catálogo (37) são animados por um rig 2D em SVG. Cada exercício é um JSON em
 `src/data/animacoes/` interpretado pelo mesmo motor; nada é desenhado quadro a quadro.
 
 - **`src/core/animacao/`** (TypeScript puro, testado):

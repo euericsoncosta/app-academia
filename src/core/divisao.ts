@@ -115,7 +115,14 @@ function adaptarDia(
     escolhido ??= alternativas(ex.id, catalogo, equip, acima(nivel)).find((a) => !usados.has(a.id));
     if (!escolhido) continue;
     usados.add(escolhido.id);
-    itens.push({ ...item, exercicioId: escolhido.id });
+    // Troca que muda o papel (multiarticular ↔ isolado): o substituto usa os parâmetros dele para
+    // o nível (ex.: stiff → cadeira flexora não herda 8-12 com 120s de descanso).
+    const mudouPapel = escolhido.id !== ex.id && ehPrincipal(escolhido) !== ehPrincipal(ex);
+    itens.push({
+      ...item,
+      ...(mudouPapel ? parametrosAdicionado(escolhido, nivel) : {}),
+      exercicioId: escolhido.id,
+    });
   }
   return { ...dia, itens };
 }
@@ -135,20 +142,39 @@ export const DIVISOES_POR_META: Readonly<Record<number, readonly TipoDivisao[]>>
   6: ['ppl2', 'abc'],
 };
 
-export function divisoesDaMeta(meta: number): readonly TipoDivisao[] {
-  return DIVISOES_POR_META[Math.min(6, Math.max(2, meta))]!;
+/**
+ * Recomendada que muda com o nível (v0.10.1). Meta 3: o iniciante fica no corpo inteiro A/B/A
+ * (frequência alta, pouco volume por sessão, aprende os movimentos); intermediário e avançado vão
+ * para superior/inferior/corpo inteiro: os principais seguem 2× por semana, mas com sessões mais
+ * focadas — no corpo inteiro, o piso maior desses níveis vira sessões longas de corpo todo.
+ */
+export const RECOMENDADA_POR_NIVEL: Readonly<Record<number, Partial<Record<Nivel, TipoDivisao>>>> =
+  {
+    3: { intermediario: 'ulf', avancado: 'ulf' },
+  };
+
+/** Divisões da meta, com a recomendada para o nível primeiro. */
+export function divisoesDaMeta(meta: number, nivel: Nivel = 'iniciante'): readonly TipoDivisao[] {
+  const m = Math.min(6, Math.max(2, meta));
+  const base = DIVISOES_POR_META[m]!;
+  const rec = RECOMENDADA_POR_NIVEL[m]?.[nivel] ?? base[0]!;
+  return [rec, ...base.filter((t) => t !== rec)];
 }
 
-export function divisaoRecomendada(meta: number): TipoDivisao {
-  return divisoesDaMeta(meta)[0]!;
+export function divisaoRecomendada(meta: number, nivel: Nivel = 'iniciante'): TipoDivisao {
+  return divisoesDaMeta(meta, nivel)[0]!;
 }
 
-/** Divisão em uso: a escolhida, se existir para a meta; senão a recomendada. */
-export function divisaoEfetiva(config: { divisao: TipoDivisao | null; metaSemanal: number }) {
-  const opcoes = divisoesDaMeta(config.metaSemanal);
+/** Divisão em uso: a escolhida, se existir para a meta; senão a recomendada para o nível. */
+export function divisaoEfetiva(config: {
+  divisao: TipoDivisao | null;
+  metaSemanal: number;
+  nivel?: Nivel;
+}) {
+  const opcoes = divisoesDaMeta(config.metaSemanal, config.nivel);
   return config.divisao && opcoes.includes(config.divisao)
     ? config.divisao
-    : divisaoRecomendada(config.metaSemanal);
+    : divisaoRecomendada(config.metaSemanal, config.nivel);
 }
 
 // ---------------------------------------------------------------- principais × acessórios
@@ -276,8 +302,52 @@ export function volumeSemanal(
 }
 
 const MIN_SERIES = 2;
-/** Teto de séries de um exercício quando o ajuste precisa SUBIR volume. */
-export const MAX_SERIES = 4;
+/** Exercício ADICIONADO pelo ajuste começa com pelo menos 3 séries. */
+export const MIN_SERIES_ADICIONADO = 3;
+
+const seriesDoDia = (d: DiaPrograma) =>
+  d.itens.reduce((a, i) => a + (i.aquecimento ? 0 : i.series), 0);
+
+/**
+ * Parâmetros próprios de um exercício adicionado pelo ajuste, pelo papel e pelo nível:
+ * isolados com faixa alta e descanso curto; multiarticulares com faixa média e descanso maior.
+ */
+export const PARAMETROS_ADICIONADO: Readonly<
+  Record<
+    Nivel,
+    Record<'isolado' | 'multiarticular', { reps: [number, number]; descansoSeg: number }>
+  >
+> = {
+  iniciante: {
+    isolado: { reps: [12, 15], descansoSeg: 60 },
+    multiarticular: { reps: [10, 12], descansoSeg: 90 },
+  },
+  intermediario: {
+    isolado: { reps: [10, 15], descansoSeg: 60 },
+    multiarticular: { reps: [8, 12], descansoSeg: 90 },
+  },
+  avancado: {
+    isolado: { reps: [10, 15], descansoSeg: 75 },
+    multiarticular: { reps: [8, 12], descansoSeg: 120 },
+  },
+};
+
+export function parametrosAdicionado(
+  ex: Pick<Exercicio, 'padrao'>,
+  nivel: Nivel,
+): { reps: [number, number]; descansoSeg: number } {
+  const p = PARAMETROS_ADICIONADO[nivel][ehPrincipal(ex) ? 'multiarticular' : 'isolado'];
+  return { reps: [p.reps[0], p.reps[1]], descansoSeg: p.descansoSeg };
+}
+/**
+ * Teto de séries de um exercício quando o ajuste precisa SUBIR volume: 4, e 5 no avançado (o
+ * posterior do avançado, treinado 1× por semana no ABC/ABCD, só tem 2 padrões de movimento).
+ */
+export const MAX_SERIES_POR_NIVEL: Readonly<Record<Nivel, number>> = {
+  iniciante: 4,
+  intermediario: 4,
+  avancado: 5,
+};
 
 /**
  * Põe cada grupo dentro da faixa do nível e da meta.
@@ -346,35 +416,137 @@ export function ajustarVolume(
       if (vol() + porSessao > teto + 1e-9) break;
       // 1) sobe séries: o de menos séries primeiro; empate, o principal primeiro
       const sobe = itens
-        .filter((x) => x.i.series < MAX_SERIES)
+        .filter((x) => x.i.series < MAX_SERIES_POR_NIVEL[nivel])
         .sort((a, b) => a.i.series - b.i.series || Number(b.principal) - Number(a.principal))[0];
       if (sobe) {
         sobe.i.series++;
         continue;
       }
-      // 2) adiciona um acessório do grupo no dia (que já treina o grupo) com menos exercícios
+      // 2) adiciona um exercício do grupo num dia que já treina o grupo, ou num dia de corpo
+      //    inteiro (exceção à regra de dias seguidos), o de menos séries primeiro. Só padrões de
+      //    movimento que o dia ainda NÃO tem, com os parâmetros do exercício para o nível (nunca
+      //    os do item que ele complementa) e pelo menos 3 séries.
       const usadosNoPrograma = new Set(res.flatMap((d) => d.itens.map((i) => i.exercicioId)));
-      const dia = [...new Set(itens.map((x) => x.d))].sort(
-        (a, b) => a.itens.length - b.itens.length,
-      )[0];
-      if (!dia) break;
-      const modelo = itens.find((x) => x.d === dia)!.i;
-      const noDia = new Set(dia.itens.map((i) => i.exercicioId));
-      const candidatos = alternativas(modelo.exercicioId, catalogo, equip, nivel)
-        .filter((e) => !noDia.has(e.id))
-        .sort(
-          (a, b) =>
-            Number(ehPrincipal(a)) - Number(ehPrincipal(b)) ||
-            Number(usadosNoPrograma.has(a.id)) - Number(usadosNoPrograma.has(b.id)),
-        );
-      const novo = candidatos[0];
-      if (!novo) break;
-      const falta = Math.ceil((piso - vol()) / porSessao - 1e-9);
-      let series = Math.min(MAX_SERIES, Math.max(MIN_SERIES, falta));
-      while (series > MIN_SERIES && vol() + series * porSessao > teto + 1e-9) series--;
-      if (vol() + series * porSessao > teto + 1e-9) break;
-      dia.itens.push({ ...modelo, exercicioId: novo.id, series });
+      const dias = res
+        .filter((d) => d.corpoInteiro || d.itens.some((i) => grupoDe(i.exercicioId) === g))
+        .sort((a, b) => seriesDoDia(a) - seriesDoDia(b));
+      let adicionou = false;
+      for (const dia of dias) {
+        const padroesDoDia = new Set(dia.itens.map((i) => porId.get(i.exercicioId)?.padrao));
+        const novo = catalogo
+          .filter(
+            (e) =>
+              e.grupo === g &&
+              disponivel(e, equip) &&
+              ORDEM_NIVEL[e.nivel] <= ORDEM_NIVEL[nivel] &&
+              !padroesDoDia.has(e.padrao),
+          )
+          .sort(
+            (a, b) =>
+              Number(ehPrincipal(a)) - Number(ehPrincipal(b)) ||
+              Number(usadosNoPrograma.has(a.id)) - Number(usadosNoPrograma.has(b.id)) ||
+              ORDEM_NIVEL[b.nivel] - ORDEM_NIVEL[a.nivel] ||
+              a.nome.localeCompare(b.nome),
+          )[0];
+        if (!novo) continue;
+        const falta = Math.ceil((piso - vol()) / porSessao - 1e-9);
+        let series = Math.min(MAX_SERIES_POR_NIVEL[nivel], Math.max(MIN_SERIES_ADICIONADO, falta));
+        while (series > MIN_SERIES_ADICIONADO && vol() + series * porSessao > teto + 1e-9) series--;
+        if (vol() + series * porSessao > teto + 1e-9) continue; // 3 séries não cabem no teto
+        dia.itens.push({
+          ...parametrosAdicionado(novo, nivel),
+          exercicioId: novo.id,
+          series,
+          adicionado: true,
+        });
+        adicionou = true;
+        break;
+      }
+      if (!adicionou) break;
     }
+  }
+  return res;
+}
+
+/** Diferença máxima de séries entre o dia mais pesado e o mais leve da mesma divisão. */
+export const DIFERENCA_MAXIMA_SERIES = 6;
+
+/**
+ * Equilibra os dias da divisão (diferença ≤ DIFERENCA_MAXIMA_SERIES), sem sair da faixa:
+ * 1) sobe 1 série no dia mais leve, sem passar do teto do grupo nem do máximo de séries (assim o
+ *    dia pesado não perde acessórios à toa);
+ * 2) senão, tira 1 série do dia mais pesado (acessório/grupo secundário primeiro), sem deixar o
+ *    grupo abaixo do piso nem o exercício abaixo de 2 séries (3 se foi adicionado);
+ * 3) senão, remove do dia mais pesado um acessório (ou exercício adicionado) cujo grupo continua
+ *    no piso.
+ */
+export function equilibrarDias(
+  dias: readonly DiaPrograma[],
+  meta: number,
+  nivel: Nivel,
+  catalogo: readonly Exercicio[],
+): DiaPrograma[] {
+  const porId = new Map(catalogo.map((e) => [e.id, e]));
+  const grupoDe = (id: string) => porId.get(id)?.grupo;
+  const res = dias.map((d) => ({ ...d, itens: d.itens.map((i) => ({ ...i })) }));
+  if (res.length < 2) return res;
+  const porSessao = meta / res.length;
+  const forca = (d: DiaPrograma) => d.itens.filter((i) => !i.aquecimento);
+  for (let guarda = 0; guarda < 300; guarda++) {
+    const ordem = [...res].sort((a, b) => seriesDoDia(a) - seriesDoDia(b));
+    const leve = ordem[0]!;
+    const pesado = ordem[ordem.length - 1]!;
+    if (seriesDoDia(pesado) - seriesDoDia(leve) <= DIFERENCA_MAXIMA_SERIES) break;
+    const vol = volumeSemanal(res, meta, grupoDe);
+    const folgaPiso = (i: ItemTreino, menos: number) => {
+      const g = grupoDe(i.exercicioId)!;
+      return vol[g] - menos * porSessao >= faixaVolume(nivel, g, meta)[0] - 1e-9;
+    };
+    const principal = (i: ItemTreino) => ehPrincipal(porId.get(i.exercicioId)!);
+    const secundario = (i: ItemTreino) => !GRUPOS_PRINCIPAIS.includes(grupoDe(i.exercicioId)!);
+    // 1) sobe 1 série no mais leve (mantém os acessórios do dia pesado)
+    const sobe = forca(leve)
+      .filter((i) => {
+        const g = grupoDe(i.exercicioId)!;
+        return (
+          i.series < MAX_SERIES_POR_NIVEL[nivel] &&
+          vol[g] + porSessao <= faixaVolume(nivel, g, meta)[1] + 1e-9
+        );
+      })
+      .sort((a, b) => a.series - b.series || Number(principal(b)) - Number(principal(a)))[0];
+    if (sobe) {
+      sobe.series++;
+      continue;
+    }
+    // 2) tira 1 série do mais pesado
+    const tira = forca(pesado)
+      .filter(
+        (i) => i.series > (i.adicionado ? MIN_SERIES_ADICIONADO : MIN_SERIES) && folgaPiso(i, 1),
+      )
+      .sort(
+        (a, b) =>
+          Number(principal(a)) - Number(principal(b)) ||
+          Number(secundario(b)) - Number(secundario(a)) ||
+          b.series - a.series,
+      )[0];
+    if (tira) {
+      tira.series--;
+      continue;
+    }
+    // 3) remove um acessório/adicionado do mais pesado (o dia mantém ao menos 2 exercícios)
+    const sai =
+      forca(pesado).length > 2
+        ? forca(pesado)
+            .filter((i) => (!principal(i) || i.adicionado) && folgaPiso(i, i.series))
+            .sort(
+              (a, b) => Number(!!b.adicionado) - Number(!!a.adicionado) || a.series - b.series,
+            )[0]
+        : undefined;
+    if (sai) {
+      pesado.itens = pesado.itens.filter((i) => i !== sai);
+      continue;
+    }
+    break;
   }
   return res;
 }
@@ -420,7 +592,12 @@ export function gerarDivisao(
     nome: modelo.nome,
     nivel,
     diasPorSemana: metaSemanal,
-    dias: ajustarVolume(dias, metaSemanal, nivel, catalogo, equip),
+    dias: equilibrarDias(
+      ajustarVolume(dias, metaSemanal, nivel, catalogo, equip),
+      metaSemanal,
+      nivel,
+      catalogo,
+    ),
   };
 }
 
@@ -451,4 +628,34 @@ export function todasCombinacoesDeEquipamento(): EquipamentoDisponivel[] {
     out.push(e);
   }
   return out;
+}
+
+/** Equipamento que o treino gerado realmente usa (e se há exercícios só com o peso do corpo). */
+export function equipamentoUsado(
+  programa: Pick<Programa, 'dias'>,
+  catalogo: readonly Exercicio[],
+  equip: EquipamentoDisponivel,
+): { categorias: Equipamento[]; corporal: boolean } {
+  const porId = new Map(catalogo.map((e) => [e.id, e]));
+  const usadas = new Set<Equipamento>();
+  let corporal = false;
+  for (const d of programa.dias)
+    for (const i of d.itens) {
+      const ex = porId.get(i.exercicioId);
+      if (!ex || i.aquecimento) continue;
+      if (ex.requer.length === 0) corporal = true;
+      const usado = ex.requer.find((r) => equip[r]);
+      if (usado) usadas.add(usado);
+    }
+  return { categorias: EQUIPAMENTOS.filter((e) => usadas.has(e)), corporal };
+}
+
+/** Exercícios em comum entre dois programas (0 a 1, índice de Jaccard sobre os exercícios). */
+export function semelhancaProgramas(a: Pick<Programa, 'dias'>, b: Pick<Programa, 'dias'>): number {
+  const ids = (p: Pick<Programa, 'dias'>) =>
+    new Set(p.dias.flatMap((d) => d.itens.filter((i) => !i.aquecimento).map((i) => i.exercicioId)));
+  const A = ids(a);
+  const B = ids(b);
+  const uniao = new Set([...A, ...B]).size;
+  return uniao === 0 ? 1 : [...A].filter((x) => B.has(x)).length / uniao;
 }
